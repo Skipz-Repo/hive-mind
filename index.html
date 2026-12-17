@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hive Mind</title>
-<meta name="description" content="Hive Mind is a party quiz on a honeycomb of letters. One host reads clues, two players buzz in from their phones, and each side races to link its edges of the board.">
-<meta name="theme-color" content="#ffc21a">
+<title>Cross Link</title>
+<meta name="description" content="Cross Link is a party quiz on a board of letter tiles. One host reads clues, two players buzz in from their phones, and each side races to link its edges of the board.">
+<meta name="theme-color" content="#0d5c63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -212,6 +212,28 @@ body.fa #host .card,body.fb #host .card{box-shadow:var(--sh)}
 #buzz[data-s=you]{background:var(--honey);color:var(--ink);border:6px solid var(--ink);box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(255,244,210,.7);animation:ring 1s ease-out infinite}
 #buzz[data-s=won]{background:var(--wax);color:var(--ink);border:6px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
 @keyframes ring{to{box-shadow:0 4px 0 var(--ink),0 0 0 26px rgba(255,244,210,0)}}
+
+/* ---- Cross Link theme ---- */
+:root{color-scheme:dark;--ground:#0d5c63;--honey:#ffd23f;--wax:#fff4d2;--ink:#0b1f22;--soft:#4c5f61;--red:#e5452f;--blue:#2f55e8}
+body{background:var(--ground);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 36px),repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 36px);color:var(--wax)}
+body.fa{background-color:var(--red);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 36px),repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 36px)}
+body.fb{background-color:var(--blue);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 36px),repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 36px)}
+input,textarea,.card,.clue,.pill,.score,.status{color:var(--ink)}
+.status.sa,.status.sb{color:var(--wax)}
+.small{color:inherit;opacity:.85}
+.card .small,.clue .small{color:var(--soft);opacity:1}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline-color:var(--honey)}
+.honey,#bRight,#nextBtn{background:var(--honey);color:var(--ink)}
+.toast{background:var(--honey);color:var(--ink)}
+.rules li::before{background:var(--honey)}
+#joinMsg{color:var(--honey)}
+.buzzbox{border-color:var(--wax)}
+.buzzbox.a,.buzzbox.b{border-color:var(--ink)}
+button:disabled,#judgeRow button:disabled{color:rgba(255,244,210,.5);border-color:rgba(255,244,210,.4)}
+.card button:disabled,.clue button:disabled{color:rgba(11,31,34,.45);border-color:rgba(11,31,34,.4)}
+.tools .ghost{background:var(--wax);box-shadow:0 3px 0 var(--ink)}
+.clue{background:var(--wax) repeating-linear-gradient(transparent 0 33px,#e6dcbd 33px 35px);background-position:0 70px}
+.dot{background:#b9b39c}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
 @media(max-width:600px){header{padding:10px 14px;gap:8px;flex-wrap:nowrap}.logo{font-size:18px}.logo svg{width:26px;height:26px}header button{min-height:38px;padding:4px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}.pill{padding:3px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -219,7 +241,7 @@ body.fa #host .card,body.fb #host .card{box-shadow:var(--sh)}
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 37 24" aria-hidden="true"><polygon points="10,2 17.8,6.5 17.8,15.5 10,20 2.2,15.5 2.2,6.5" fill="#d93a25" stroke="#1e1206" stroke-width="2.2" stroke-linejoin="round"/><polygon points="27,5 34.8,9.5 34.8,18.5 27,23 19.2,18.5 19.2,9.5" fill="#2450e0" stroke="#1e1206" stroke-width="2.2" stroke-linejoin="round"/></svg>Hive Mind</div>
+  <div class="logo"><svg viewBox="0 0 34 26" aria-hidden="true"><polygon points="11,2 18.8,6.5 18.8,15.5 11,20 3.2,15.5 3.2,6.5" fill="#e5452f" stroke="#fff4d2" stroke-width="2" stroke-linejoin="round"/><polygon points="22,6 29.8,10.5 29.8,19.5 22,24 14.2,19.5 14.2,10.5" fill="#2f55e8" stroke="#fff4d2" stroke-width="2" stroke-linejoin="round"/></svg>Cross Link</div>
   <div class="grow"></div>
   <span class="pill hidden" id="netPill"><span class="dot" id="netDot"></span><span id="netTxt">Offline</span></span>
   <button class="ghost hidden" id="leaveBtn">Leave</button>
@@ -229,8 +251,8 @@ body.fa #host .card,body.fb #host .card{box-shadow:var(--sh)}
 <!-- HOME -->
 <section id="home">
   <div>
-    <h1 aria-label="Hive Mind">H<span class="i r">i</span>ve<br>M<span class="i b">i</span>nd</h1>
-    <p class="lede">Two phones, one honeycomb. A host reads the clues, the players buzz in, and the first side to build a path across the hive wins.</p>
+    <h1>Cross<br>Link</h1>
+    <p class="lede">Two phones, one board. A host reads the clues, the players buzz in, and the first side to link its two edges wins.</p>
     <div class="homebtns">
       <button class="honey" id="goHost">Host a game</button>
       <button id="goPlay">Join as a player</button>
@@ -2663,7 +2685,7 @@ const BROKERS=params.get('broker')?[params.get('broker')]:['wss://broker.hivemq.
 const NS='hivemind-v1-7q3k';
 const R=5,C=5,N=25;
 const TEAM={a:'Red',b:'Blue'};
-const COL={a:'#d93a25',b:'#2450e0',h:'#fff4d2'};
+const COL={a:'#e5452f',b:'#2f55e8',h:'#fff4d2'};
 const ARROW={a:'↔',b:'↕'};
 const LETTERS='ABCDEFGHIJKLMNOPQRSTUVWYZ';
 
@@ -2840,7 +2862,7 @@ function tone(seq){try{ac=ac||new(window.AudioContext||window.webkitAudioContext
 const SND={a:[[523,.1,'square',.18],[784,.1,'square',.18],[1046,.28,'square',.18]],b:[[392,.1,'square',.18],[587,.1,'square',.18],[784,.28,'square',.18]],ok:[[660,.09],[880,.09],[1320,.32]],no:[[220,.18,'sawtooth',.14],[160,.36,'sawtooth',.14]],win:[[523,.14],[659,.14],[784,.14],[1046,.18],[784,.12],[1046,.6]],open:[[988,.07,'sine',.12],[1318,.12,'sine',.12]],tap:[[700,.05,'sine',.1]]};
 const play=k=>tone(SND[k]);
 function flash(col){const f=$('flash');f.style.background=col;f.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('go')))}
-function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#fff4d2','#1e1206','#ffc21a'];for(let i=0;i<22;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.background=cols[i%3];e.style.animationDelay=(Math.random()*.9)+'s';const z=12+Math.random()*14;e.style.width=z+'px';e.style.height=z*1.12+'px';c.append(e)}document.body.append(c);setTimeout(()=>c.remove(),4200)}
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#fff4d2','#0b1f22','#ffd23f'];for(let i=0;i<22;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.background=cols[i%3];e.style.animationDelay=(Math.random()*.9)+'s';const z=12+Math.random()*14;e.style.width=z+'px';e.style.height=z*1.12+'px';c.append(e)}document.body.append(c);setTimeout(()=>c.remove(),4200)}
 const unlockAudio=()=>tone([[1,.01,'sine',.001]]);
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
 
@@ -2859,19 +2881,19 @@ function winPath(own,t){
   return null;
 }
 function drawBoard(svg,st,opts={}){
-  const K='#1e1206',W='#fff4d2',D={a:'#9c2414',b:'#15339c'},F=5,o=.6,x1=BW-.6,y1=BH-.6;
+  const K='#0b1f22',W='#fff4d2',D={a:'#a52a18',b:'#1a37a8'},F=5,o=.6,x1=BW-.6,y1=BH-.6;
   svg.setAttribute('viewBox',`0 0 ${BW.toFixed(1)} ${(BH+2.6).toFixed(1)}`);
   const own=st.own||'.'.repeat(N),path=st.path||[];
   const poly=(pts,c)=>`<polygon points="${pts}" fill="${c}" stroke="${K}" stroke-width=".8" stroke-linejoin="round"/>`;
   const arr=(x,y,g,z=3.6)=>`<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="${z}" fill="${W}" style="font-family:system-ui,sans-serif;font-weight:700">${g}</text>`;
-  let h=`<rect x="${o}" y="${o+2}" width="${x1-o}" height="${y1-o}" rx="1.2" fill="${K}"/><rect x="${o}" y="${o}" width="${x1-o}" height="${y1-o}" fill="#e89b00"/>`+
+  let h=`<rect x="${o}" y="${o+2}" width="${x1-o}" height="${y1-o}" rx="1.2" fill="${K}"/><rect x="${o}" y="${o}" width="${x1-o}" height="${y1-o}" fill="#083d42"/>`+
     poly(`${o},${o} ${o+F},${o+F} ${o+F},${y1-F} ${o},${y1}`,COL.a)+poly(`${x1},${o} ${x1-F},${o+F} ${x1-F},${y1-F} ${x1},${y1}`,COL.a)+
     poly(`${o},${o} ${x1},${o} ${x1-F},${o+F} ${o+F},${o+F}`,COL.b)+poly(`${o},${y1} ${x1},${y1} ${x1-F},${y1-F} ${o+F},${y1-F}`,COL.b)+
     arr(o+F/2,BH/2,ARROW.a)+arr(x1-F/2,BH/2,ARROW.a)+arr(BW/2,o+F/2,ARROW.b)+arr(BW/2,y1-F/2,ARROW.b);
   for(let i=0;i<N;i++){
     const[x,y]=ctr(i),t=own[i],cur=st.cur===i,blank=t==='.';
     const pick=opts.interactive&&st.phase==='pick'&&blank,idle=blank&&!cur&&opts.dimIdle&&st.phase!=='pick'&&st.phase!=='x';
-    const fill=cur&&blank?'#ffc21a':t==='a'?COL.a:t==='b'?COL.b:idle?'#f3d48a':W;
+    const fill=cur&&blank?'#ffd23f':t==='a'?COL.a:t==='b'?COL.b:idle?'#cfc8ab':W;
     const depth=!blank?2.1:idle?.5:1.3,lift=cur?-2.2:0,sz=HS*.9*(cur?1.08:1),pi=path.indexOf(i);
     h+=`<g class="hx${pick?' pick':''}${pi>=0?' win':''}" data-i="${i}"${pick?` tabindex="0" role="button" aria-label="Letter ${st.letters[i]}"`:''}>`+
       `<polygon points="${hexPts(x,y+depth,sz)}" fill="${blank?K:D[t]}" stroke="${K}" stroke-width=".8" stroke-linejoin="round"/>`+
@@ -2975,7 +2997,7 @@ function renderHost(){
   drawBoard($('hBoard'),S,{interactive:true,dimIdle:true});
   $('sA').textContent='Red '+S.wins.a;$('sB').textContent='Blue '+S.wins.b;
   const has=S.cur>=0,L=has?S.letters[S.cur]:'',won=S.phase==='won';
-  const st={pick:`${TEAM[S.turn]}, pick a letter`,open:S.locked.length?`${TEAM[S.locked[0]]} missed. ${TEAM[other(S.locked[0])]} can steal`:'Hands on buzzers',buzzed:`${S.buzz?.n} is answering`,dead:`Nobody got ${L}. ${TEAM[S.turn]} still picks`,won:`${TEAM[S.win]} takes the hive`}[S.phase];
+  const st={pick:`${TEAM[S.turn]}, pick a letter`,open:S.locked.length?`${TEAM[S.locked[0]]} missed. ${TEAM[other(S.locked[0])]} can steal`:'Hands on buzzers',buzzed:`${S.buzz?.n} is answering`,dead:`Nobody got ${L}. ${TEAM[S.turn]} still picks`,won:`${TEAM[S.win]} makes the link`}[S.phase];
   const sc=S.phase==='pick'?S.turn:S.phase==='buzzed'?S.buzz.t:won?S.win:'';
   $('hStatus').textContent=st;$('hStatus').className='status'+(won?' big':sc?' s'+sc:'');
   const flood=S.phase==='buzzed'?S.buzz.t:won?S.win:'';
@@ -2983,7 +3005,7 @@ function renderHost(){
   
   if(won&&lastHP&&lastHP!=='won')confetti();lastHP=S.phase;
   $('cLetter').textContent=has?L:'?';
-  $('cQ').textContent=has?S.q:won?`${TEAM[S.win]} built a path across the hive. ${TEAM[S.nextTurn||S.turn]} picks first in the next game.`:`Ask ${TEAM[S.turn]} which letter they want, then tap it on the board.`;
+  $('cQ').textContent=has?S.q:won?`${TEAM[S.win]} linked both edges of the board. ${TEAM[S.nextTurn||S.turn]} picks first in the next game.`:`Ask ${TEAM[S.turn]} which letter they want, then tap it on the board.`;
   const hid=hideAns&&has;$('cA').textContent=has?(hid?'•••••':S.a):'—';$('cA').classList.toggle('dots',hid);$('hideAns').textContent=hideAns?'Show answer':'Hide answer';
   $('clueCard').className='clue'+(S.phase==='buzzed'?(S.buzz.t==='a'?' buzzA':' buzzB'):'');
   const bb=$('buzzBox');bb.textContent='';
@@ -3049,7 +3071,7 @@ function playerMsg(sub,d){
   const prev=H;H=d;
   if(prev){
     if(d.phase==='open'&&(prev.phase!=='open'||prev.arm!==d.arm)&&!d.locked?.includes(me.team))play('open');
-    if(d.phase==='buzzed'&&prev.phase!=='buzzed'){play(d.buzz?.t);if(d.buzz?.t===me.team){flash('#fff4d2');try{navigator.vibrate?.(200)}catch{}}else flash('#1e1206')}
+    if(d.phase==='buzzed'&&prev.phase!=='buzzed'){play(d.buzz?.t);if(d.buzz?.t===me.team){flash('#fff4d2');try{navigator.vibrate?.(200)}catch{}}else flash('#0b1f22')}
     if(d.phase==='won'&&prev.phase!=='won'){play(d.win===me.team?'win':'no');if(d.win===me.team)confetti()}
   }
   renderPlayer();
@@ -3070,7 +3092,7 @@ function renderPlayer(){
     case'open':if(locked){disc('lock','LOCKED');msg=`Locked out. ${T(other(me.team))} gets a shot`}else if(myArm===H.arm){disc('wait','SENT');msg='Buzzed! Waiting…'}else{disc('live','BUZZ',true);msg='Buzz when you know it!'}break;
     case'buzzed':if(mine){disc('you','YOU!');msg="You're in! Answer out loud"}else{disc('wait','WAIT');msg=`${H.buzz?.n||T(H.buzz?.t)} is answering`}break;
     case'dead':disc('wait','WAIT');msg='Nobody got that one';break;
-    case'won':if(H.win===me.team){disc('won','WON');msg='You took the hive!'}else{disc('wait','LOST');msg=`${T(H.win)} took the hive`}break;
+    case'won':if(H.win===me.team){disc('won','WON');msg='You made the link!'}else{disc('wait','LOST');msg=`${T(H.win)} made the link`}break;
   }
   st.textContent=msg;document.body.classList.toggle('plock',H.phase==='open'&&locked);
 }
