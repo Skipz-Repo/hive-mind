@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hive Mind</title>
+<meta name="description" content="Hive Mind is a party quiz on a honeycomb of letters. One host reads clues, two players buzz in from their phones, and each side races to link its edges of the board.">
+<meta name="theme-color" content="#1d0f2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d0f2e;--panel:#2b1844;--panel2:#3a2259;--ink:#fff4e3;--dim:#c3b0dc;--honey:#ffb627;--honey2:#ffd166;--coral:#ff5a6e;--mint:#2be3a6;--line:#4d3270}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:700;background:var(--panel2);color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--honey2);outline-offset:2px}
+input,textarea{background:#140a20;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;width:100%}
+h1,h2,h3{margin:0;line-height:1.05}
+.hidden{display:none!important}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:.5px}
+.logo svg{width:30px;height:30px}
+.grow{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;background:var(--panel);font-size:14px;color:var(--dim)}
+.dot{width:10px;height:10px;border-radius:50%;background:#777;flex:none}
+.dot.on{background:var(--mint)}.dot.bad{background:var(--coral)}
+main{max-width:1240px;margin:0 auto;padding:18px}
+.honey{background:var(--honey);color:#2a1500}
+.coralb{background:var(--coral);color:#2a0007}
+.mintb{background:var(--mint);color:#00261a}
+.ghost{background:transparent;border:2px solid var(--line)}
+.small{font-size:14px;color:var(--dim)}
+.card{background:var(--panel);border-radius:20px;padding:18px}
+
+/* home */
+#home{display:grid;gap:24px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;min-height:calc(100vh - 80px)}
+#home h1{font-size:clamp(44px,8vw,84px);font-weight:900;line-height:.95}
+#home h1 span{color:var(--honey)}
+.lede{font-size:18px;color:var(--dim);max-width:34em;margin:14px 0 22px}
+.homebtns{display:flex;gap:12px;flex-wrap:wrap}
+.homebtns button{font-size:19px;padding:14px 26px}
+.rules{margin-top:26px;display:grid;gap:10px;max-width:34em}
+.rules div{display:flex;gap:12px;align-items:flex-start}
+.rules b{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--panel2);color:var(--honey);font-size:14px}
+#heroBoard{width:100%;max-width:560px;justify-self:center}
+@media(max-width:820px){#home{grid-template-columns:minmax(0,1fr);min-height:0}#heroBoard{order:-1;max-width:380px}}
+
+/* join */
+.join{max-width:460px;margin:24px auto;display:grid;gap:16px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.teams button{min-height:72px;font-size:20px;border:3px solid transparent}
+.teams button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+label{display:grid;gap:6px;font-weight:500}
+#codeIn{text-transform:uppercase;letter-spacing:6px;font-size:24px;font-weight:900;text-align:center}
+
+/* host */
+#host{display:grid;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){#host{grid-template-columns:minmax(0,1fr)}}
+.boardwrap{position:relative}
+.board{width:100%;display:block;user-select:none}
+.board g.hx{cursor:default}
+.board g.hx.pick{cursor:pointer}
+.board g.hx.pick:hover polygon{filter:brightness(1.12)}
+.board text{font-weight:900;pointer-events:none}
+.turnbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.score{display:flex;gap:8px}
+.score span{padding:6px 14px;border-radius:12px;font-weight:900;font-size:18px}
+.status{font-size:22px;font-weight:700}
+.panel{display:grid;gap:14px}
+.clue{background:var(--panel);border-radius:22px;padding:20px;display:grid;gap:12px;border:3px solid transparent;transition:border-color .2s}
+.clue.buzzA{border-color:var(--coral)}.clue.buzzB{border-color:var(--mint)}
+.clue .lt{width:64px;height:72px;display:grid;place-items:center;background:var(--honey);color:#2a1500;font-weight:900;font-size:36px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.clue .q{font-size:clamp(20px,2.4vw,28px);line-height:1.25;font-weight:500}
+.ans{display:flex;gap:10px;align-items:center;background:#140a20;border-radius:14px;padding:10px 14px}
+.ans b{font-size:20px;color:var(--honey2)}
+.ans .blur{filter:blur(8px)}
+.buzzbox{border-radius:18px;padding:16px;text-align:center;font-size:24px;font-weight:900;background:var(--panel2);min-height:64px;display:grid;place-items:center}
+.buzzbox.a{background:var(--coral);color:#2a0007;animation:pop .35s}
+.buzzbox.b{background:var(--mint);color:#00261a;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>button{flex:1 1 auto}
+.big{font-size:20px;min-height:60px}
+.roster{display:grid;gap:6px}
+.roster div{display:flex;gap:8px;align-items:center;font-size:15px}
+.invite{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.invite img{width:112px;height:112px;border-radius:10px;background:#fff;image-rendering:pixelated}
+.code{font-size:34px;font-weight:900;letter-spacing:6px;color:var(--honey)}
+.link{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.localpads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.localpads button{min-height:84px;font-size:20px}
+details summary{cursor:pointer;color:var(--dim);font-weight:500;min-height:32px}
+
+/* player */
+#player{max-width:520px;margin:-6px auto 0;display:grid;gap:10px;justify-items:center;text-align:center}
+#pBoard{max-width:min(340px,30vh)}
+#player main,#player{padding-top:0}
+.pstat{font-size:21px;font-weight:700;min-height:2.6em;line-height:1.2;display:grid;place-items:center}
+.pletter{font-size:18px;color:var(--dim)}
+.pletter b{font-size:30px;color:var(--honey)}
+#buzz{width:min(72vw,31vh,320px);aspect-ratio:1;border-radius:50%;font-size:44px;font-weight:900;letter-spacing:2px;border:10px solid rgba(255,255,255,.18);box-shadow:0 14px 0 rgba(0,0,0,.35),inset 0 -12px 0 rgba(0,0,0,.18);transition:transform .08s}
+#buzz:active:not(:disabled){transform:translateY(6px);box-shadow:0 8px 0 rgba(0,0,0,.35),inset 0 -12px 0 rgba(0,0,0,.18)}
+#buzz.armed{animation:glow 1.1s infinite}
+#buzz:disabled{opacity:.35}
+@keyframes glow{50%{box-shadow:0 14px 0 rgba(0,0,0,.35),0 0 50px 8px currentColor,inset 0 -12px 0 rgba(0,0,0,.18)}}
+.me{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.flash{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.flash.go{opacity:.5;transition:none}
+
+.modal{position:fixed;inset:0;background:rgba(10,4,18,.8);display:grid;place-items:center;padding:16px;z-index:9}
+.modal .card{width:min(680px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}
+.modal textarea{min-height:240px;font-family:ui-monospace,monospace;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--honey);color:#2a1500;padding:10px 18px;border-radius:12px;font-weight:700;z-index:10}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="15,1 27,8 27,22 15,29 3,22 3,8" fill="#ffb627"/><polygon points="15,8 21,11.5 21,18.5 15,22 9,18.5 9,11.5" fill="#1d0f2e"/></svg>Hive Mind</div>
+  <div class="grow"></div>
+  <span class="pill" id="netPill"><span class="dot" id="netDot"></span><span id="netTxt">Offline</span></span>
+  <button class="ghost hidden" id="leaveBtn">Leave</button>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home">
+  <div>
+    <h1>Hive<br><span>Mind</span></h1>
+    <p class="lede">A buzzer quiz on a honeycomb of letters. The host reads the clues, two players ring in from their phones, and each side races to build an unbroken path across the hive.</p>
+    <div class="homebtns">
+      <button class="honey" id="goHost">Host a game</button>
+      <button id="goPlay">Join as a player</button>
+    </div>
+    <div class="rules">
+      <div><b>1</b><span>The host opens this page on a laptop, tablet or TV and taps <em>Host a game</em>. Players scan the code with their phones.</span></div>
+      <div><b>2</b><span>The team in control picks a letter. Every answer starts with that letter.</span></div>
+      <div><b>3</b><span>First to buzz answers. Right wins the hex; wrong hands the other side a free shot.</span></div>
+      <div><b>4</b><span><span style="color:var(--coral)">Coral</span> links left to right. <span style="color:var(--mint)">Mint</span> links top to bottom. First unbroken path wins.</span></div>
+    </div>
+  </div>
+  <svg id="heroBoard" class="board" aria-hidden="true"></svg>
+</section>
+
+<!-- JOIN -->
+<section id="join" class="join hidden">
+  <h2 style="font-size:36px">Join a game</h2>
+  <label>Game code<input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"></label>
+  <label>Your name<input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="e.g. Sam"></label>
+  <div>
+    <div style="font-weight:500;margin-bottom:6px">Your side</div>
+    <div class="teams">
+      <button class="coralb" id="tA" aria-pressed="true">Coral<br><span style="font-size:13px;font-weight:500">left ↔ right</span></button>
+      <button class="mintb" id="tB" aria-pressed="false">Mint<br><span style="font-size:13px;font-weight:500">top ↕ bottom</span></button>
+    </div>
+  </div>
+  <button class="honey big" id="joinBtn">Join</button>
+  <p class="small" id="joinMsg"></p>
+</section>
+
+<!-- HOST -->
+<section id="host" class="hidden">
+  <div>
+    <div class="turnbar">
+      <div class="status" id="hStatus">Coral to pick a letter</div>
+      <div class="score"><span class="coralb" id="sA">0</span><span class="mintb" id="sB">0</span></div>
+    </div>
+    <div class="boardwrap"><svg id="hBoard" class="board" role="group" aria-label="Game board"></svg></div>
+    <p class="small">Tap a gold hex to ask its clue. Games won are shown top right.</p>
+  </div>
+  <div class="panel">
+    <div class="clue" id="clueCard">
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="lt" id="cLetter">?</div>
+        <div class="q" id="cQ">Ask the team in control to pick a letter.</div>
+      </div>
+      <div class="ans" id="ansRow"><span class="small">Answer</span><b id="cA" class="grow">—</b><button class="ghost" id="hideAns" style="min-height:40px;padding:6px 12px">Hide</button></div>
+    </div>
+    <div class="buzzbox" id="buzzBox">Buzzers locked</div>
+    <div class="row" id="judgeRow">
+      <button class="mintb big" id="bRight">✓ Right</button>
+      <button class="coralb big" id="bWrong">✗ Wrong</button>
+    </div>
+    <div class="row">
+      <button id="bNewQ">New question</button>
+      <button id="bBack">Back to board</button>
+      <button id="bUndo">Undo</button>
+    </div>
+    <div class="card invite">
+      <img id="qr" alt="QR code to join this game">
+      <div>
+        <div class="small">Players scan or go to the link and enter</div>
+        <div class="code" id="hCode">----</div>
+        <div class="link" id="hLink"></div>
+        <button id="copyLink" style="margin-top:6px;min-height:40px">Copy link</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px">Players</div>
+      <div class="roster" id="roster"><span class="small">Nobody has joined yet.</span></div>
+    </div>
+    <details class="card">
+      <summary>On-screen buzzers (no phones)</summary>
+      <p class="small">Use these, or keys <b>Z</b> for Coral and <b>M</b> for Mint, if phones can't connect.</p>
+      <div class="localpads"><button class="coralb" id="lA">Coral</button><button class="mintb" id="lB">Mint</button></div>
+    </details>
+    <div class="row">
+      <button id="bNewGame">New game</button>
+      <button id="bClues">Your own clues</button>
+      <button class="ghost" id="bResetMatch">Reset scores</button>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYER -->
+<section id="player" class="hidden">
+  <div class="me"><span class="pill" id="pMe"></span><span class="pill" id="pCode"></span></div>
+  <svg id="pBoard" class="board" aria-hidden="true"></svg>
+  <div class="pletter" id="pLetter">&nbsp;</div>
+  <div class="pstat" id="pStat">Waiting for the host…</div>
+  <button id="buzz" disabled>BUZZ</button>
+</section>
+</main>
+
+<div class="modal hidden" id="clueModal">
+  <div class="card">
+    <h3 style="font-size:24px">Your own clues</h3>
+    <p class="small">One per line: <b>letter | question | answer</b>. Yours are asked before the built-in ones. Saved on this device.</p>
+    <textarea id="clueText" placeholder="P | What P is the capital of France? | Paris"></textarea>
+    <div class="row"><button class="honey" id="clueSave">Save</button><button id="clueCancel">Cancel</button></div>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script>/*MQTT*/</script>
+<script>/*QR*/</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const params=new URLSearchParams(location.search);
+const BROKERS=params.get('broker')?[params.get('broker')]:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const NS='hivemind-v1-7q3k';
+const R=5,C=5,N=25;
+const TEAM={a:'Coral',b:'Mint'};
+const COL={a:'#ff5a6e',b:'#2be3a6',h:'#ffb627'};
+const LETTERS='ABCDEFGHIJKLMNOPQRSTUVWYZ';
+
+/* ---------- clues ---------- */
+const BUILTIN=`A|What A is the capital city of Greece?|Athens
+A|What A is the longest mountain range on land, running down South America?|Andes
+A|What A is the continent that is home to Egypt, Kenya and Nigeria?|Africa
+A|What A is the smallest unit of a chemical element?|Atom
+A|What A is the green fruit mashed to make guacamole?|Avocado
+A|What A is the alphabet's first letter in the Greek alphabet?|Alpha
+B|What B is the insect that makes honey?|Bee
+B|What B is the capital city of Germany?|Berlin
+B|What B were the Liverpool band of John, Paul, George and Ringo?|Beatles
+B|What B is the organ inside your skull that you think with?|Brain
+B|What B is the largest country in South America?|Brazil
+B|What B is the long yellow fruit you peel before eating?|Banana
+C|What C is the capital city of Egypt?|Cairo
+C|What C is the capital city of Australia?|Canberra
+C|What C is the humped animal known as the ship of the desert?|Camel
+C|What C is the board game of kings, queens and checkmate?|Chess
+C|What C is the orange root vegetable rabbits are said to love?|Carrot
+C|What C is the country whose capital is Ottawa?|Canada
+D|What D is the hardest natural substance, often set in rings?|Diamond
+D|What D is the capital city of Ireland?|Dublin
+D|What D is the flightless bird from Mauritius that went extinct in the 1600s?|Dodo
+D|What D is the mythical winged creature that breathes fire?|Dragon
+D|What D is the clever sea mammal that clicks and whistles?|Dolphin
+D|What D is the country whose capital is Copenhagen?|Denmark
+E|What E is the tallest mountain on Earth?|Everest
+E|What E is the largest land animal alive today?|Elephant
+E|What E is the country home to the Pyramids of Giza?|Egypt
+E|What E is the scientist famous for the equation E = mc²?|Einstein
+E|What E is the bird of prey on the Great Seal of the United States?|Eagle
+E|What E is the line of latitude that runs around the middle of the Earth?|Equator
+F|What F is the country whose capital is Paris?|France
+F|What F is the amphibian that starts life as a tadpole?|Frog
+F|What F is the pink wading bird famous for standing on one leg?|Flamingo
+F|What F is the country whose capital is Helsinki?|Finland
+F|What F is the tiny jumping insect that pets can pick up?|Flea
+F|What F is the season also known as autumn in North America?|Fall
+G|What G is the tallest animal in the world?|Giraffe
+G|What G is the precious yellow metal with the chemical symbol Au?|Gold
+G|What G is the force that keeps our feet on the ground?|Gravity
+G|What G is the largest of the great apes?|Gorilla
+G|What G is the fruit that grows in bunches on vines and is used to make wine?|Grapes
+G|What G is the country whose capital is Athens?|Greece
+H|What H is the lightest chemical element?|Hydrogen
+H|What H is the US state made up of volcanic islands in the Pacific?|Hawaii
+H|What H is the organ that pumps blood around your body?|Heart
+H|What H is the large African animal whose name means river horse?|Hippopotamus
+H|What H is the sweet golden food made by bees?|Honey
+H|What H is the shape with six sides, like the cells of this board?|Hexagon
+I|What I is the country shaped like a boot?|Italy
+I|What I is the country whose capital is New Delhi?|India
+I|What I is the dome-shaped shelter built from blocks of snow?|Igloo
+I|What I is the ocean between Africa and Australia?|Indian
+I|What I is the country whose capital is Dublin?|Ireland
+I|What I is the island country whose capital is Reykjavik?|Iceland
+J|What J is the largest planet in our solar system?|Jupiter
+J|What J is the country whose capital is Tokyo?|Japan
+J|What J is the name for a baby kangaroo?|Joey
+J|What J is the month named after Julius Caesar?|July
+J|What J is the big spotted cat of the Americas that shares its name with a car brand?|Jaguar
+J|What J is the fruit spread you might put on toast alongside peanut butter?|Jam
+K|What K is the Australian animal that hops and carries its young in a pouch?|Kangaroo
+K|What K is the capital city of Nepal?|Kathmandu
+K|What K is the fuzzy brown fruit with bright green flesh?|Kiwi
+K|What K is the toy you fly on a string in the wind?|Kite
+K|What K is the male ruler of a kingdom?|King
+K|What K is the East African country whose capital is Nairobi?|Kenya
+L|What L is the capital city of the United Kingdom?|London
+L|What L is the big cat known as the king of the jungle?|Lion
+L|What L is the sour yellow citrus fruit?|Lemon
+L|What L is the first name of the artist who painted the Mona Lisa?|Leonardo
+L|What L is the flash of light in the sky during a thunderstorm?|Lightning
+L|What L is the capital city of Portugal?|Lisbon
+M|What M is the planet known as the Red Planet?|Mars
+M|What M is Earth's only natural satellite?|Moon
+M|What M is the capital city of Spain?|Madrid
+M|What M is the planet closest to the Sun?|Mercury
+M|What M is the composer of The Magic Flute, first name Wolfgang?|Mozart
+M|What M is the country whose capital is Mexico City?|Mexico
+N|What N is the longest river in Africa?|Nile
+N|What N is the planet farthest from the Sun?|Neptune
+N|What N is the country whose capital is Oslo?|Norway
+N|What N is the city nicknamed the Big Apple?|New York
+N|What N is the home a bird builds from twigs?|Nest
+N|What N is the country home to Kathmandu?|Nepal
+O|What O is both a fruit and a colour?|Orange
+O|What O is the black-and-white sea mammal also called the killer whale?|Orca
+O|What O is the night bird famous for hooting?|Owl
+O|What O is the sea creature with eight arms?|Octopus
+O|What O is the gas we need to breathe to stay alive?|Oxygen
+O|What O is the capital city of Canada?|Ottawa
+P|What P is the black-and-white bear that eats bamboo?|Panda
+P|What P is the capital city of France?|Paris
+P|What P is the largest ocean on Earth?|Pacific
+P|What P is the flightless bird that lives in Antarctica?|Penguin
+P|What P is the Greek letter used for the ratio of a circle's circumference to its diameter?|Pi
+P|What P is the country whose capital is Lisbon?|Portugal
+Q|What Q is a female monarch?|Queen
+Q|What Q is the country that hosted the 2022 FIFA World Cup?|Qatar
+Q|What Q is the bed cover sewn from patches of fabric?|Quilt
+Q|What Q is the Canadian province where French is the main language?|Quebec
+Q|What Q is the crystal mineral that keeps time in many watches?|Quartz
+Q|What Q is the small game bird whose name also means to shrink back in fear?|Quail
+R|What R is the country whose capital is Moscow?|Russia
+R|What R is the capital city of Italy?|Rome
+R|What R is the arc of colours you can see after rain?|Rainbow
+R|What R is the red-breasted bird that shares its name with Batman's sidekick?|Robin
+R|What R is the large horned animal of Africa and Asia?|Rhinoceros
+R|What R is the precious red gemstone?|Ruby
+S|What S is the star at the centre of our solar system?|Sun
+S|What S is the planet famous for its rings?|Saturn
+S|What S is the eight-legged creature that spins webs?|Spider
+S|What S is the largest hot desert in the world, in North Africa?|Sahara
+S|What S is the country whose capital is Madrid?|Spain
+S|What S is the number of sides on a hexagon?|Six
+T|What T is the largest cat, with orange fur and black stripes?|Tiger
+T|What T is the capital city of Japan?|Tokyo
+T|What T is the ocean liner that sank on its first voyage in 1912?|Titanic
+T|What T is the red fruit used to make ketchup?|Tomato
+T|What T is the slow land reptile that carries its shell on its back?|Tortoise
+T|What T is the country whose capital is Bangkok?|Thailand
+U|What U is the planet that spins on its side?|Uranus
+U|What U is the mythical horse with a single horn?|Unicorn
+U|What U is the thing you open to keep dry in the rain?|Umbrella
+U|What U is the country whose capital is Kyiv?|Ukraine
+U|What U is the South American country whose capital is Montevideo?|Uruguay
+U|What U is the Pixar film where a house is carried away by balloons?|Up
+V|What V is the mountain that can erupt with lava?|Volcano
+V|What V is the hottest planet in our solar system?|Venus
+V|What V is the Italian city famous for its canals and gondolas?|Venice
+V|What V is the four-stringed instrument played with a bow under the chin?|Violin
+V|What V is the capital city of Austria?|Vienna
+V|What V is the bald-headed bird that feeds on dead animals?|Vulture
+W|What W is the largest animal ever known, the blue ...?|Whale
+W|What W is the capital city of the United States?|Washington
+W|What W is the wild animal that howls and is the ancestor of the dog?|Wolf
+W|What W is the substance with the chemical formula H₂O?|Water
+W|What W is the country whose capital is Cardiff?|Wales
+W|What W is the bird that drills into tree trunks with its beak?|Woodpecker
+Y|What Y is the colour of a ripe banana?|Yellow
+Y|What Y is the long-haired ox of the Himalayas?|Yak
+Y|What Y is the 365 days it takes the Earth to go round the Sun?|Year
+Y|What Y is the currency of Japan?|Yen
+Y|What Y is the practice from India of stretching poses and breathing?|Yoga
+Y|What Y is the yellow middle of an egg?|Yolk
+Z|What Z is the African animal like a horse with black and white stripes?|Zebra
+Z|What Z is the number that comes before one?|Zero
+Z|What Z is the place where you can visit wild animals in a city?|Zoo
+Z|What Z is the fastener with interlocking teeth on a jacket?|Zip
+Z|What Z is the country whose capital is Harare?|Zimbabwe
+Z|What Z is the belt of twelve star signs, from Aries to Pisces?|Zodiac`;
+const parse=t=>t.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(p=>p.length>=3&&/^[A-Za-z]$/.test(p[0])&&p[1]&&p[2]).map(p=>({L:p[0].toUpperCase(),q:p[1],a:p[2]}));
+const BANK=parse(BUILTIN);
+let custom=store.get('hive.custom','');
+function pickClue(L,avoid){
+  const used=new Set(store.get('hive.used',[]));
+  const mine=parse(custom).filter(c=>c.L===L), base=BANK.filter(c=>c.L===L);
+  let pool=[...mine,...base].filter(c=>c.q!==avoid);
+  let fresh=pool.filter(c=>!used.has(c.q));
+  if(!fresh.length){pool.forEach(c=>used.delete(c.q));fresh=pool}
+  const firstMine=fresh.filter(c=>mine.includes(c));
+  const from=firstMine.length?firstMine:fresh;
+  const c=from[Math.floor(Math.random()*from.length)]||{q:'No clue for '+L+'. Make one up!',a:'(host decides)'};
+  used.add(c.q);store.set('hive.used',[...used].slice(-400));
+  return {q:c.q,a:c.a};
+}
+
+/* ---------- sound ---------- */
+let ac;
+function tone(seq){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime+.01;for(const[f,d,ty='triangle',v=.22]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d*.85}}catch{}}
+const SND={a:[[523,.1,'square',.18],[784,.1,'square',.18],[1046,.28,'square',.18]],b:[[392,.1,'square',.18],[587,.1,'square',.18],[784,.28,'square',.18]],ok:[[660,.09],[880,.09],[1320,.32]],no:[[220,.18,'sawtooth',.14],[160,.36,'sawtooth',.14]],win:[[523,.14],[659,.14],[784,.14],[1046,.18],[784,.12],[1046,.6]],open:[[988,.07,'sine',.12],[1318,.12,'sine',.12]],tap:[[700,.05,'sine',.1]]};
+const play=k=>tone(SND[k]);
+function flash(col){const f=$('flash');f.style.background=col;f.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('go')))}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
+
+/* ---------- board ---------- */
+const S3=Math.sqrt(3),HS=10,HW=S3*HS,PAD=8;
+const BW=PAD*2+HW*C+HW/2,BH=PAD*2+HS*2+(R-1)*1.5*HS;
+const rc=i=>[Math.floor(i/C),i%C];
+const ctr=i=>{const[r,c]=rc(i);return[PAD+HW/2+c*HW+(r%2?HW/2:0),PAD+HS+r*1.5*HS]};
+const hexPts=(x,y,s)=>[...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k-30);return(x+s*Math.cos(a)).toFixed(2)+','+(y+s*Math.sin(a)).toFixed(2)}).join(' ');
+function nbrs(i){const[r,c]=rc(i),o=r%2?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];return o.map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&a<R&&b>=0&&b<C).map(([a,b])=>a*C+b)}
+function winPath(own,t){
+  const start=[],isEnd=i=>{const[r,c]=rc(i);return t==='a'?c===C-1:r===R-1};
+  for(let i=0;i<N;i++){const[r,c]=rc(i);if(own[i]===t&&(t==='a'?c===0:r===0))start.push(i)}
+  const prev=new Map(start.map(i=>[i,-1])),q=[...start];
+  while(q.length){const i=q.shift();if(isEnd(i)){const p=[];for(let k=i;k!==-1;k=prev.get(k))p.push(k);return p}for(const n of nbrs(i))if(own[n]===t&&!prev.has(n)){prev.set(n,i);q.push(n)}}
+  return null;
+}
+function drawBoard(svg,st,opts={}){
+  svg.setAttribute('viewBox',`0 0 ${BW.toFixed(1)} ${BH.toFixed(1)}`);
+  const own=st.own||'.'.repeat(N),path=new Set(st.path||[]);
+  let h=`<rect x="0.5" y="${PAD}" width="4" height="${BH-PAD*2}" rx="2" fill="${COL.a}"/><rect x="${BW-4.5}" y="${PAD}" width="4" height="${BH-PAD*2}" rx="2" fill="${COL.a}"/><rect x="${PAD}" y="0.5" width="${BW-PAD*2}" height="4" rx="2" fill="${COL.b}"/><rect x="${PAD}" y="${BH-4.5}" width="${BW-PAD*2}" height="4" rx="2" fill="${COL.b}"/>`;
+  for(let i=0;i<N;i++){
+    const[x,y]=ctr(i),o=own[i],cur=st.cur===i,fill=o==='a'?COL.a:o==='b'?COL.b:COL.h;
+    const pick=opts.interactive&&st.phase==='pick'&&o==='.';
+    h+=`<g class="hx${pick?' pick':''}" data-i="${i}"${pick?` tabindex="0" role="button" aria-label="Letter ${st.letters[i]}"`:''}>`+
+      `<polygon points="${hexPts(x,y,HS*.95)}" fill="${fill}" stroke="${cur?'#fff':path.has(i)?'#fff4e3':'#1d0f2e'}" stroke-width="${cur?1.6:path.has(i)?1.4:.6}"${o==='.'&&!cur&&st.phase!=='pick'&&opts.dimIdle?' opacity=".55"':''}/>`+
+      `<text x="${x.toFixed(2)}" y="${(y+.4).toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="8.4" fill="${o==='.'?'#2a1500':o==='a'?'#2a0007':'#00261a'}">${st.letters[i]}</text></g>`;
+  }
+  svg.innerHTML=h;
+}
+const shuffled=()=>{const a=LETTERS.split('');for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.join('')};
+drawBoard($('heroBoard'),{letters:shuffled(),own:'..a..b.a...bba..a.b..a...',cur:12,phase:'x'});
+
+/* ---------- network (MQTT over secure websockets) ---------- */
+let cli=null,base='',onMsg=()=>{},netOk=false;
+function setNet(s,txt){netOk=s==='on';$('netDot').className='dot'+(s==='on'?' on':s==='bad'?' bad':'');$('netTxt').textContent=txt}
+function connect(code,bIdx,handlers){
+  return new Promise(res=>{
+    if(!window.mqtt){setNet('bad','No connection library');return res(false)}
+    base=`${NS}/${code}`;onMsg=handlers.msg;
+    let i=bIdx||0,settled=false;
+    const tryOne=()=>{
+      setNet('','Connecting…');
+      const c=mqtt.connect(BROKERS[i],{clientId:'hm_'+Math.random().toString(36).slice(2,12),clean:true,keepalive:20,reconnectPeriod:2000,connectTimeout:7000});
+      const fail=setTimeout(()=>{if(!settled){c.end(true);i++;if(i<BROKERS.length)tryOne();else{settled=true;setNet('bad','Offline');res(false)}}},8000);
+      c.on('connect',()=>{clearTimeout(fail);cli=c;setNet('on','Live');c.subscribe(base+'/#',{qos:1});if(!settled){settled=true;res(i)}handlers.up&&handlers.up()});
+      c.on('reconnect',()=>setNet('','Reconnecting…'));
+      c.on('offline',()=>setNet('bad','Offline'));
+      c.on('message',(t,p)=>{let d;try{d=JSON.parse(p.toString())}catch{return}onMsg(t.slice(base.length+1),d)});
+    };
+    tryOne();
+  });
+}
+const send=(sub,d,retain=false)=>{try{cli&&cli.connected&&cli.publish(base+'/'+sub,JSON.stringify(d),{qos:1,retain})}catch{}};
+function disconnect(){try{cli&&cli.end(true)}catch{}cli=null;setNet('','Offline')}
+
+/* ---------- views ---------- */
+let role=null;
+function show(v){for(const s of['home','join','host','player'])$(s).classList.toggle('hidden',s!==v);$('leaveBtn').classList.toggle('hidden',v==='home');window.scrollTo(0,0)}
+$('leaveBtn').onclick=()=>{disconnect();role=null;clearInterval(hb);store.set('hive.role',null);history.replaceState(null,'',location.pathname);show('home')};
+
+/* =================== HOST =================== */
+let S=null,undo=[],players=new Map(),bIdx=0,hideAns=false;
+const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
+function freshGame(prev){return{code:prev?.code||newCode(),letters:shuffled(),own:'.'.repeat(N),cur:-1,q:'',a:'',arm:0,phase:'pick',buzz:null,locked:[],turn:prev?.nextTurn||(Math.random()<.5?'a':'b'),wins:prev?.wins||{a:0,b:0},win:null,path:[],v:Date.now()}}
+const pub=()=>({letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
+function save(){S.v=Date.now();store.set('hive.host',S);send('state',pub(),true);renderHost()}
+function snap(){undo.push(JSON.stringify(S));if(undo.length>60)undo.shift()}
+async function startHost(resume){
+  role='host';S=resume||freshGame();undo=[];players.clear();
+  store.set('hive.role','host');show('host');renderHost();
+  const r=await connect(S.code,0,{msg:hostMsg,up:()=>send('state',pub(),true)});
+  bIdx=r===false?0:r;renderInvite();
+  if(r===false)toast('Could not reach the buzzer server. Use the on-screen buzzers.');
+  send('state',pub(),true);
+}
+function renderInvite(){
+  const url=location.origin+location.pathname+'?join='+S.code+(bIdx?'&b='+bIdx:'');
+  $('hCode').textContent=S.code;$('hLink').textContent=url;
+  try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').src=q.createDataURL(5,2)}catch{$('qr').classList.add('hidden')}
+}
+function hostMsg(sub,d){
+  if(role!=='host'||!d||typeof d!=='object')return;
+  if(sub==='hello'||sub==='bye'){
+    const id=String(d.pid||'').slice(0,20);if(!id)return;
+    if(sub==='bye')players.delete(id);else players.set(id,{name:String(d.name||'Player').slice(0,16),team:d.team==='b'?'b':'a',seen:Date.now()});
+    if(sub==='hello'&&d.need)send('state',pub(),true);
+    renderRoster();
+  }else if(sub==='buzz'){
+    const id=String(d.pid||'').slice(0,20);
+    const p=players.get(id)||{name:String(d.name||'Player').slice(0,16),team:d.team==='b'?'b':'a'};
+    p.seen=Date.now();if(id)players.set(id,p);
+    tryBuzz(p.team,p.name,d.arm);
+  }
+}
+function tryBuzz(team,name,arm){
+  if(S.phase!=='open'||arm!==S.arm||S.locked.includes(team))return;
+  snap();S.phase='buzzed';S.buzz={t:team,n:name};play(team);flash(COL[team]);save();
+}
+function openHex(i,keepQ){
+  snap();S.cur=i;const c=pickClue(S.letters[i],keepQ);S.q=c.q;S.a=c.a;S.locked=[];S.buzz=null;S.arm++;S.phase='open';play('open');save();
+}
+function judge(right){
+  if(S.phase!=='buzzed')return;snap();
+  const t=S.buzz.t;
+  if(right){
+    S.own=S.own.slice(0,S.cur)+t+S.own.slice(S.cur+1);S.turn=t;S.buzz=null;
+    const p=winPath(S.own,t);
+    if(p){S.phase='won';S.win=t;S.path=p;S.wins={...S.wins,[t]:S.wins[t]+1};S.nextTurn=t==='a'?'b':'a';S.cur=-1;play('win')}
+    else{S.phase='pick';S.cur=-1;play('ok')}
+  }else{
+    S.locked=[...S.locked,t];S.buzz=null;play('no');
+    if(S.locked.length>=2)S.phase='dead';else{S.arm++;S.phase='open'}
+  }
+  save();
+}
+function renderHost(){
+  if(!S)return;
+  drawBoard($('hBoard'),{...S,own:S.own},{interactive:true,dimIdle:true});
+  $('sA').textContent=S.wins.a;$('sB').textContent=S.wins.b;
+  const st={pick:`${TEAM[S.turn]} to pick a letter`,open:'Buzzers are live',buzzed:`${TEAM[S.buzz?.t]} rang in`,dead:'Nobody got it',won:`${TEAM[S.win]} wins the game!`}[S.phase];
+  $('hStatus').textContent=st;$('hStatus').style.color=S.phase==='pick'?(S.turn==='a'?'var(--coral)':'var(--mint)'):S.phase==='won'?COL[S.win]:'';
+  const has=S.cur>=0;
+  $('cLetter').textContent=has?S.letters[S.cur]:'?';
+  $('cQ').textContent=has?S.q:S.phase==='won'?`${TEAM[S.win]} built a path across the hive. Start a new game when you're ready.`:`Ask ${TEAM[S.turn]} which letter they want, then tap it on the board.`;
+  $('cA').textContent=has?S.a:'—';$('cA').classList.toggle('blur',hideAns&&has);$('hideAns').textContent=hideAns?'Show':'Hide';
+  $('clueCard').className='clue'+(S.phase==='buzzed'?(S.buzz.t==='a'?' buzzA':' buzzB'):'');
+  const bb=$('buzzBox');
+  if(S.phase==='buzzed'){bb.className='buzzbox '+S.buzz.t;bb.textContent=`${S.buzz.n} (${TEAM[S.buzz.t]}) rang in first`}
+  else if(S.phase==='open'){bb.className='buzzbox';bb.textContent=S.locked.length?`Over to ${TEAM[S.locked[0]==='a'?'b':'a']}: buzzers live`:'Buzzers live: read the clue'}
+  else if(S.phase==='dead'){bb.className='buzzbox';bb.textContent='Both sides missed. Ask a new question or go back.'}
+  else if(S.phase==='won'){bb.className='buzzbox';bb.textContent='';const nb=document.createElement('button');nb.className='honey big';nb.textContent='Start the next game';nb.onclick=()=>$('bNewGame').click();bb.append(nb)}
+  else{bb.className='buzzbox';bb.textContent='Buzzers locked'}
+  $('bRight').disabled=$('bWrong').disabled=S.phase!=='buzzed';
+  $('bNewQ').disabled=!has;$('bBack').disabled=!has;$('bUndo').disabled=!undo.length;
+  $('lA').disabled=!(S.phase==='open'&&!S.locked.includes('a'));$('lB').disabled=!(S.phase==='open'&&!S.locked.includes('b'));
+}
+function renderRoster(){
+  const now=Date.now(),list=[...players.values()].filter(p=>now-p.seen<30000);
+  const el=$('roster');el.textContent='';
+  if(!list.length){const s=document.createElement('span');s.className='small';s.textContent='Nobody has joined yet.';el.append(s);return}
+  for(const p of list.sort((x,y)=>x.team.localeCompare(y.team))){const d=document.createElement('div'),dot=document.createElement('span'),n=document.createElement('span'),t=document.createElement('span');dot.className='dot';dot.style.background=COL[p.team];n.textContent=p.name;t.className='small';t.textContent=TEAM[p.team];d.append(dot,n,t);el.append(d)}
+}
+setInterval(()=>{if(role==='host')renderRoster()},5000);
+$('hBoard').addEventListener('click',e=>{const g=e.target.closest('g.pick');if(g&&S.phase==='pick')openHex(+g.dataset.i)});
+$('hBoard').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g.pick')){e.preventDefault();openHex(+e.target.dataset.i)}});
+$('bRight').onclick=()=>judge(true);$('bWrong').onclick=()=>judge(false);
+$('bNewQ').onclick=()=>{if(S.cur>=0)openHex(S.cur,S.q)};
+$('bBack').onclick=()=>{snap();S.cur=-1;S.phase='pick';S.buzz=null;S.locked=[];save()};
+$('bUndo').onclick=()=>{const u=undo.pop();if(u){S=JSON.parse(u);save()}};
+$('bNewGame').onclick=()=>{snap();const next=S.phase==='won'?S.nextTurn:S.turn;S={...freshGame({code:S.code,wins:S.wins,nextTurn:next})};save()};
+$('bResetMatch').onclick=()=>{snap();S.wins={a:0,b:0};save()};
+$('hideAns').onclick=()=>{hideAns=!hideAns;renderHost()};
+$('lA').onclick=()=>tryBuzz('a','Coral (on screen)',S.arm);$('lB').onclick=()=>tryBuzz('b','Mint (on screen)',S.arm);
+addEventListener('keydown',e=>{if(role!=='host'||e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();if(k==='z')tryBuzz('a','Coral (keyboard)',S.arm);if(k==='m')tryBuzz('b','Mint (keyboard)',S.arm)});
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('hLink').textContent);toast('Link copied')}catch{toast('Copy the link by hand')}};
+$('bClues').onclick=()=>{$('clueText').value=custom;$('clueModal').classList.remove('hidden');$('clueText').focus()};
+$('clueCancel').onclick=()=>$('clueModal').classList.add('hidden');
+$('clueSave').onclick=()=>{custom=$('clueText').value;store.set('hive.custom',custom);$('clueModal').classList.add('hidden');toast(parse(custom).length+' of your clues saved')};
+
+/* =================== PLAYER =================== */
+let me=store.get('hive.me',{name:'',team:'a',pid:''}),H=null,myArm=-1,hb=0,lastPhase='';
+if(!me.pid)me.pid=Math.random().toString(36).slice(2,12);
+function setTeam(t){me.team=t;$('tA').setAttribute('aria-pressed',t==='a');$('tB').setAttribute('aria-pressed',t==='b')}
+$('tA').onclick=()=>setTeam('a');$('tB').onclick=()=>setTeam('b');
+async function startPlayer(){
+  const code=$('codeIn').value.trim().toUpperCase().replace(/[^A-Z]/g,'');
+  const name=$('nameIn').value.trim().slice(0,16);
+  if(code.length!==4){$('joinMsg').textContent='Enter the 4-letter code on the host screen.';return}
+  if(!name){$('joinMsg').textContent='Add your name so the host knows who rang in.';return}
+  me={...me,name,code};store.set('hive.me',me);store.set('hive.role','player');
+  role='player';H=null;myArm=-1;show('player');renderPlayer();
+  $('pMe').textContent=`${name} · ${TEAM[me.team]}`;$('pMe').style.color=COL[me.team];$('pCode').textContent='Game '+code;
+  const b=$('buzz');b.style.background=COL[me.team];b.style.color=me.team==='a'?'#2a0007':'#00261a';
+  const r=await connect(code,+params.get('b')||0,{msg:playerMsg,up:hello});
+  if(r===false){$('pStat').textContent="Can't reach the buzzer server. Check your connection and rejoin."}
+  hello(true);clearInterval(hb);hb=setInterval(()=>hello(!H),10000);
+}
+function hello(need){send('hello',{pid:me.pid,name:me.name,team:me.team,need:!!need})}
+function playerMsg(sub,d){
+  if(role!=='player'||sub!=='state'||!d||typeof d!=='object'||typeof d.letters!=='string')return;
+  if(H&&d.v<H.v)return;
+  const prev=H;H=d;
+  if(prev){
+    if(d.phase==='open'&&(prev.phase!=='open'||prev.arm!==d.arm)&&!d.locked?.includes(me.team))play('open');
+    if(d.phase==='buzzed'&&prev.phase!=='buzzed'){play(d.buzz?.t);if(d.buzz?.t===me.team)try{navigator.vibrate?.(200)}catch{}}
+    if(d.phase==='won'&&prev.phase!=='won')play(d.win===me.team?'win':'no');
+  }
+  renderPlayer();
+}
+function renderPlayer(){
+  const b=$('buzz'),st=$('pStat');
+  if(!H){drawBoard($('pBoard'),{letters:' '.repeat(N),own:'.'.repeat(N),cur:-1,phase:'x'});b.disabled=true;b.classList.remove('armed');st.textContent=netOk?'Waiting for the host…':'Connecting…';$('pLetter').innerHTML='&nbsp;';return}
+  drawBoard($('pBoard'),H,{dimIdle:true});
+  $('pLetter').textContent='';
+  if(H.L){$('pLetter').append('Letter ');const bb=document.createElement('b');bb.textContent=H.L;$('pLetter').append(bb)}else $('pLetter').innerHTML='&nbsp;';
+  const locked=(H.locked||[]).includes(me.team),T=t=>TEAM[t]||'';
+  let armed=false,msg='';
+  switch(H.phase){
+    case'pick':msg=H.turn===me.team?'Your side picks the next letter':`${T(H.turn)} picks the next letter`;break;
+    case'open':if(locked)msg='Locked out on this one';else if(myArm===H.arm)msg='Buzzed! Waiting…';else{armed=true;msg='Buzz when you know it!'}break;
+    case'buzzed':msg=H.buzz?.t===me.team?(H.buzz.n===me.name?'You rang in first! Answer now':`${H.buzz.n} rang in for your side`):`${H.buzz?.n||T(H.buzz?.t)} (${T(H.buzz?.t)}) rang in first`;break;
+    case'dead':msg='Nobody got that one';break;
+    case'won':msg=H.win===me.team?'Your side wins! 🎉':`${T(H.win)} wins this game`;break;
+  }
+  b.disabled=!armed;b.classList.toggle('armed',armed);st.textContent=msg;
+}
+$('buzz').addEventListener('pointerdown',e=>{e.preventDefault();doBuzz()});
+$('buzz').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();doBuzz()}});
+function doBuzz(){
+  if(!H||H.phase!=='open'||myArm===H.arm||(H.locked||[]).includes(me.team))return;
+  myArm=H.arm;send('buzz',{pid:me.pid,name:me.name,team:me.team,arm:H.arm,t:Date.now()});
+  play('tap');try{navigator.vibrate?.(60)}catch{}renderPlayer();
+}
+addEventListener('pagehide',()=>{if(role==='player')send('bye',{pid:me.pid})});
+
+/* =================== start =================== */
+$('goHost').onclick=()=>{const s=store.get('hive.host',null);startHost(s&&s.code&&Date.now()-s.v<6*3600e3?s:null)};
+$('goPlay').onclick=()=>{show('join');setTeam(me.team);$('nameIn').value=me.name||'';$('codeIn').value=me.code||'';$('codeIn').focus()};
+$('joinBtn').onclick=startPlayer;
+for(const id of['codeIn','nameIn'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter')startPlayer()});
+const j=params.get('join');
+if(j){show('join');setTeam(me.team);$('codeIn').value=j.toUpperCase().slice(0,4);$('nameIn').value=me.name||'';(me.name?$('joinBtn'):$('nameIn')).focus()}
+}
+</script>
+</body>
+</html>
