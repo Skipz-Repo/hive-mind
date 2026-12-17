@@ -1,6 +1,6 @@
-# Hive Mind
+# Cross Link
 
-A buzzer quiz on a honeycomb of letters, for one host and two players.
+A buzzer quiz on a board of letter tiles, for one host and two players.
 
 **Play:** https://skipz-repo.github.io/hive-mind/
 
