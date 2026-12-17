@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--honey:#ffc21a;--comb:#f0ad00;--wax:#fff4d2;--ink:#1e1206;--red:#f2442e;--blue:#2257ff;--soft:#6b4a12;--sh:0 5px 0 var(--ink)}
+:root{color-scheme:light;--honey:#ffc21a;--comb:#f0ad00;--wax:#fff4d2;--ink:#1e1206;--soft:#6b4a12;--sh:0 5px 0 var(--ink)}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{margin:0;background:var(--honey) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 66 0 50V18L28 2l28 16v32zm0 31V66' fill='none' stroke='%23f0ad00' stroke-width='2'/%3E%3C/svg%3E");color:var(--ink);font:17px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:background-color .25s}
@@ -31,8 +31,8 @@ header{display:flex;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap
 .dot.on{background:#1fc46b}.dot.bad{background:var(--red)}
 main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
 .honey{background:var(--ink);color:var(--honey)}
-.coralb{background:var(--red);color:#fff}
-.mintb{background:var(--blue);color:#fff}
+.coralb{background:var(--red);color:var(--wax)}
+.mintb{background:var(--blue);color:var(--wax)}
 .ghost{background:transparent;box-shadow:none}
 .small{font-size:14px;color:var(--soft)}
 .card{background:var(--wax);border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:var(--sh)}
@@ -99,7 +99,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 .tools button{min-height:44px;font-size:15px;padding:6px 16px}
 
 /* player: the whole phone becomes the team paddle */
-body.pa{background:var(--red)}body.pb{background:var(--blue)}body.pa,body.pb{background-image:none;color:#fff}
+body.pa,body.pb{color:var(--wax)}
 body.pa .pill,body.pb .pill{color:var(--ink)}
 body.pa header button,body.pb header button{color:var(--ink)}
 body.plock{background-color:#7d7466!important}
@@ -121,16 +121,107 @@ body.plock{background-color:#7d7466!important}
 .modal .card{width:min(680px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}
 .modal textarea{min-height:240px;font-family:ui-monospace,monospace;font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--honey);padding:12px 20px;border-radius:99px;font-weight:700;z-index:10}
+
+/* ---- review pass ---- */
+:root{--red:#d93a25;--blue:#2450e0;--tray:#e89b00}
+body.fa{background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 66 0 50V18L28 2l28 16v32zm0 31V66' fill='none' stroke='%23c2321f' stroke-width='2'/%3E%3C/svg%3E")}
+body.fb{background-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 66 0 50V18L28 2l28 16v32zm0 31V66' fill='none' stroke='%231f45c4' stroke-width='2'/%3E%3C/svg%3E")}
+body.fa .logo,body.fb .logo{color:var(--wax)}
+body.plock{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.16) 0 14px,transparent 14px 28px)!important}
+#leaveBtn{background:var(--wax)}
+button:disabled{opacity:1;background:transparent;color:rgba(30,18,6,.45);border:3px dashed rgba(30,18,6,.4);box-shadow:none;transform:none}
+.logo svg{width:44px;height:28px}
+#home h1 .i{position:relative;display:inline-block}
+#home h1 .i::before,#home h1 .i::after{content:"";position:absolute;left:50%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#home h1 .i::before{top:.045em;width:.36em;height:.4em;margin-left:-.18em;background:var(--ink)}
+#home h1 .i::after{top:.075em;width:.28em;height:.31em;margin-left:-.14em}
+#home h1 .i.r::after{background:var(--red)}#home h1 .i.b::after{background:var(--blue)}
+@media(max-width:820px){#heroBoard{order:0;max-width:300px}#home h1{font-size:clamp(56px,19vw,96px)}}
+#heroBoard{overflow:visible}
+
+/* join */
+.teams button[aria-pressed=false]{opacity:1;box-shadow:none;transform:translateY(4px)}
+.teams button[aria-pressed=true]{transform:rotate(-2deg);box-shadow:0 7px 0 var(--ink);position:relative}
+.teams button[aria-pressed=true]::after{content:"\2713";position:absolute;top:-12px;right:-10px;width:34px;height:34px;border-radius:50%;background:var(--wax);color:var(--ink);border:3px solid var(--ink);display:grid;place-items:center;font:700 18px/1 Lexend,sans-serif}
+.teams button span{font-size:15px;font-weight:700}
+#joinMsg{color:var(--ink);font-weight:700;font-size:16px;margin:0;min-height:1.5em}
+.lab{font-weight:700;margin-bottom:8px}
+
+/* host */
+.boardwrap{position:relative}
+.turnbar{align-items:flex-end}
+.status{display:inline-block;background:var(--wax);border:3px solid var(--ink);border-radius:12px;padding:8px 18px;box-shadow:0 4px 0 var(--ink);transform:rotate(-1.5deg);font-size:clamp(20px,2.5vw,30px)}
+.status.big{font-size:clamp(26px,3.6vw,46px);border-width:4px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg);margin:4px 0 10px;animation:slam .45s cubic-bezier(.2,1.6,.4,1)}
+.status.sa{background:var(--red);color:var(--wax)}.status.sb{background:var(--blue);color:var(--wax)}
+.score{background:var(--wax);border:3px solid var(--ink);border-radius:14px;padding:6px 8px;box-shadow:0 4px 0 var(--ink);gap:6px}
+.score .cap{all:unset;font-size:12px;font-weight:700;padding:0 4px;max-width:4.2em;line-height:1.1}
+.score span{box-shadow:none;border-width:2px;font-size:18px;padding:6px 10px;color:var(--wax);white-space:nowrap}
+.board .hx:focus{outline:none}
+.board .hx:focus-visible .face>polygon:first-child{stroke-width:2.2;stroke:#fff}
+.board .hx.win .face{animation:chip .5s cubic-bezier(.2,1.8,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes chip{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.banner{position:absolute;left:50%;top:0;z-index:3;transform:translate(-50%,-45%) rotate(-4deg);background:var(--wax);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:.18em .5em .22em;font:400 clamp(26px,4.6vw,64px)/1 "Bowlby One",Impact,sans-serif;white-space:nowrap;animation:bslam .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes bslam{0%{transform:translate(-50%,-45%) rotate(-12deg) scale(1.6);opacity:0}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.confetti i{position:absolute;top:-30px;width:18px;height:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(600deg)}}
+.buzzbox{height:92px;min-height:0;padding:8px 14px;font:700 clamp(17px,2vw,21px)/1.2 Lexend,sans-serif;overflow:hidden}
+.buzzbox.a,.buzzbox.b{transform:rotate(-1.2deg);border-width:4px;box-shadow:6px 6px 0 var(--ink);color:var(--wax);display:block;align-content:center}
+.buzzbox b{display:block;font:400 clamp(30px,3.6vw,46px)/1 "Bowlby One",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buzzbox span{display:block;font-size:15px;margin-top:4px}
+#judgeRow button,#nextBtn{min-height:76px;border-radius:18px;font:400 26px/1 "Bowlby One",Impact,sans-serif}
+#bRight{background:var(--ink);color:var(--honey)}
+#bWrong{background:var(--wax);color:var(--ink)}
+#judgeRow button:disabled{background:transparent;color:rgba(30,18,6,.4)}
+#nextBtn{width:100%;background:var(--ink);color:var(--honey)}
+.minor{margin-top:6px}
+.minor button,.tools button{min-height:44px;font-size:15px;padding:6px 16px;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+.minor button:disabled,.tools button:disabled{box-shadow:none}
+.ans .dots{letter-spacing:4px}
+#hideAns{min-height:48px;padding:6px 16px;font-size:15px}
+.warn{background:var(--ink);color:var(--honey);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;margin-top:8px}
+#host.inviting .invite{order:-1;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+#host.inviting .invite img{width:min(220px,60vw);height:auto;aspect-ratio:1}
+#host.inviting .code{font-size:56px}
+body.fa #host .card,body.fb #host .card{box-shadow:var(--sh)}
+@media(max-width:900px){
+  #host{gap:16px}
+  #host .panel{display:contents}
+  #host.asking>div:first-child{order:2}
+  #host.asking .panel>.card,#host.asking .panel>details,#host.asking .panel>.tools{order:3}
+  #judgeRow,#nextRow{position:sticky;bottom:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  #judgeRow{flex-wrap:nowrap}
+  #judgeRow button{flex:1 1 0;padding:8px 10px;font-size:22px}
+  .turnbar{align-items:center}
+  .ans{flex-wrap:wrap}
+  .minor{margin-top:0}
+}
+
+/* player */
+#player{min-height:calc(100dvh - 96px);grid-template-rows:auto auto auto 1fr auto;gap:8px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.pletter{line-height:1}
+.me{display:grid;gap:1px;background:var(--wax);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 16px 6px;box-shadow:0 4px 0 var(--ink);transform:rotate(-2deg)}
+.me b{font:400 19px/1.1 "Bowlby One",Impact,sans-serif}
+.me span{font-size:13px;font-weight:700}
+#pBoard{max-width:min(220px,17vh);background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.pstat{font:700 clamp(21px,6vw,30px)/1.15 Lexend,sans-serif;min-height:2.3em;align-self:center}
+#pRetry{background:var(--wax)}
+#buzz{width:min(70vw,31vh,340px);touch-action:manipulation;user-select:none;-webkit-user-select:none;font-size:clamp(40px,13vw,60px);opacity:1}
+#buzz:disabled{opacity:1;background:transparent;color:var(--wax);border:5px dashed var(--wax);box-shadow:none;transform:translateY(10px)}
+#buzz[data-s=lock]{font-size:clamp(26px,8.4vw,40px)}
+#buzz[data-s=you]{background:var(--honey);color:var(--ink);border:6px solid var(--ink);box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(255,244,210,.7);animation:ring 1s ease-out infinite}
+#buzz[data-s=won]{background:var(--wax);color:var(--ink);border:6px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+@keyframes ring{to{box-shadow:0 4px 0 var(--ink),0 0 0 26px rgba(255,244,210,0)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
 @media(max-width:600px){header{padding:10px 14px;gap:8px;flex-wrap:nowrap}.logo{font-size:18px}.logo svg{width:26px;height:26px}header button{min-height:38px;padding:4px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}.pill{padding:3px 10px;font-size:13px}}
-body.pa .logo,body.pb .logo{font-size:0;gap:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="15,1 27,8 27,22 15,29 3,22 3,8" fill="#1e1206"/><polygon points="15,8 21,11.5 21,18.5 15,22 9,18.5 9,11.5" fill="#ffc21a"/></svg>Hive Mind</div>
+  <div class="logo"><svg viewBox="0 0 37 24" aria-hidden="true"><polygon points="10,2 17.8,6.5 17.8,15.5 10,20 2.2,15.5 2.2,6.5" fill="#d93a25" stroke="#1e1206" stroke-width="2.2" stroke-linejoin="round"/><polygon points="27,5 34.8,9.5 34.8,18.5 27,23 19.2,18.5 19.2,9.5" fill="#2450e0" stroke="#1e1206" stroke-width="2.2" stroke-linejoin="round"/></svg>Hive Mind</div>
   <div class="grow"></div>
-  <span class="pill" id="netPill"><span class="dot" id="netDot"></span><span id="netTxt">Offline</span></span>
+  <span class="pill hidden" id="netPill"><span class="dot" id="netDot"></span><span id="netTxt">Offline</span></span>
   <button class="ghost hidden" id="leaveBtn">Leave</button>
 </header>
 
@@ -138,17 +229,17 @@ body.pa .logo,body.pb .logo{font-size:0;gap:0}
 <!-- HOME -->
 <section id="home">
   <div>
-    <h1>Hive<br>Mind</h1>
-    <p class="lede">The buzzer quiz played on a honeycomb. One host reads the clues, two phones become buzzers, and each side races to build a path across the hive.</p>
+    <h1 aria-label="Hive Mind">H<span class="i r">i</span>ve<br>M<span class="i b">i</span>nd</h1>
+    <p class="lede">Two phones, one honeycomb. A host reads the clues, the players buzz in, and the first side to build a path across the hive wins.</p>
     <div class="homebtns">
       <button class="honey" id="goHost">Host a game</button>
       <button id="goPlay">Join as a player</button>
     </div>
     <ul class="rules">
-      <li>The host opens this page on a laptop or TV. Players scan the code with their phones.</li>
+      <li>The host opens this page on a laptop or tablet and reads the clues out. Players scan the code with their phones.</li>
       <li>Every answer starts with the letter on the hex you pick.</li>
       <li>First to buzz answers. A miss hands the other side a free shot.</li>
-      <li><b>Red</b> joins left to right, <b>Blue</b> joins top to bottom.</li>
+      <li><b>Red</b> joins left to right ↔, <b>Blue</b> joins top to bottom ↕.</li>
     </ul>
   </div>
   <svg id="heroBoard" class="board" aria-hidden="true"></svg>
@@ -156,29 +247,28 @@ body.pa .logo,body.pb .logo{font-size:0;gap:0}
 
 <!-- JOIN -->
 <section id="join" class="join hidden">
-  <h2 style="font-size:36px">Join a game</h2>
+  <h2>Join a game</h2>
   <label>Game code<input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"></label>
   <label>Your name<input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="e.g. Sam"></label>
   <div>
-    <div style="font-weight:500;margin-bottom:6px">Your side</div>
+    <div class="lab">Your side</div>
     <div class="teams">
-      <button class="coralb" id="tA" aria-pressed="true">Red<br><span style="font-size:13px;font-weight:500">left ↔ right</span></button>
-      <button class="mintb" id="tB" aria-pressed="false">Blue<br><span style="font-size:13px;font-weight:500">top ↕ bottom</span></button>
+      <button class="coralb" id="tA" aria-pressed="false">Red<br><span>left ↔ right</span></button>
+      <button class="mintb" id="tB" aria-pressed="false">Blue<br><span>top ↕ bottom</span></button>
     </div>
   </div>
-  <button class="honey big" id="joinBtn">Join</button>
-  <p class="small" id="joinMsg"></p>
+  <p id="joinMsg" role="alert"></p>
+  <button class="honey big" id="joinBtn">Join game</button>
 </section>
 
 <!-- HOST -->
 <section id="host" class="hidden">
   <div>
     <div class="turnbar">
-      <div class="status" id="hStatus">Red to pick a letter</div>
-      <div class="score"><span class="coralb" id="sA">0</span><span class="mintb" id="sB">0</span></div>
+      <div class="status" id="hStatus" aria-live="polite">Pick a letter</div>
+      <div class="score"><div class="cap">Games won</div><span class="coralb" id="sA">Red 0</span><span class="mintb" id="sB">Blue 0</span></div>
     </div>
-    <div class="boardwrap"><svg id="hBoard" class="board" role="group" aria-label="Game board"></svg></div>
-    <p class="small">Tap a hex to ask its clue. The two numbers are games won.</p>
+    <div class="boardwrap"><svg id="hBoard" class="board" role="group" aria-label="Game board"></svg><div class="banner hidden" id="winBanner"></div></div>
   </div>
   <div class="panel">
     <div class="clue" id="clueCard">
@@ -186,14 +276,15 @@ body.pa .logo,body.pb .logo{font-size:0;gap:0}
         <div class="lt" id="cLetter">?</div>
         <div class="q" id="cQ">Ask the team in control to pick a letter.</div>
       </div>
-      <div class="ans" id="ansRow"><span class="small">Answer</span><b id="cA" class="grow">—</b><button class="ghost" id="hideAns" style="min-height:40px;padding:6px 12px">Hide</button></div>
+      <div class="ans" id="ansRow"><span class="small">Answer</span><b id="cA" class="grow">—</b><button class="ghost" id="hideAns">Hide answer</button></div>
     </div>
-    <div class="buzzbox" id="buzzBox">Buzzers locked</div>
+    <div class="buzzbox" id="buzzBox" aria-live="polite">Buzzers locked</div>
     <div class="row" id="judgeRow">
-      <button class="mintb big" id="bRight">✓ Right</button>
-      <button class="coralb big" id="bWrong">✗ Wrong</button>
+      <button id="bRight" title="Key: R">✓ Right</button>
+      <button id="bWrong" title="Key: W">✗ Wrong</button>
     </div>
-    <div class="row">
+    <div id="nextRow" class="hidden"><button id="nextBtn">Start the next game</button></div>
+    <div class="row minor">
       <button id="bNewQ">New question</button>
       <button id="bBack">Back to board</button>
       <button id="bUndo">Undo</button>
@@ -201,19 +292,19 @@ body.pa .logo,body.pb .logo{font-size:0;gap:0}
     <div class="card invite">
       <img id="qr" alt="QR code to join this game">
       <div>
-        <div class="small">Players scan or go to the link and enter</div>
+        <div class="small">Players scan this, or open the link and enter</div>
         <div class="code" id="hCode">----</div>
         <div class="link" id="hLink"></div>
         <button id="copyLink" style="margin-top:6px;min-height:40px">Copy link</button>
       </div>
     </div>
     <div class="card">
-      <div style="font-weight:700;margin-bottom:8px">Players</div>
+      <div class="lab">Players</div>
       <div class="roster" id="roster"><span class="small">Nobody has joined yet.</span></div>
     </div>
     <details class="card">
       <summary>On-screen buzzers (no phones)</summary>
-      <p class="small">Use these, or keys <b>Z</b> for Red and <b>M</b> for Blue, if phones can't connect.</p>
+      <p class="small">Use these, or keys <b>Z</b> for Red and <b>M</b> for Blue, if phones can't connect. Keys <b>R</b> and <b>W</b> judge Right and Wrong.</p>
       <div class="localpads"><button class="coralb" id="lA">Red</button><button class="mintb" id="lB">Blue</button></div>
     </details>
     <div class="tools">
@@ -226,11 +317,12 @@ body.pa .logo,body.pb .logo{font-size:0;gap:0}
 
 <!-- PLAYER -->
 <section id="player" class="hidden">
-  <div class="me"><span class="pill" id="pMe"></span><span class="pill" id="pCode"></span></div>
+  <div class="me"><b id="pMe"></b><span id="pCode"></span></div>
   <svg id="pBoard" class="board" aria-hidden="true"></svg>
   <div class="pletter" id="pLetter">&nbsp;</div>
-  <div class="pstat" id="pStat">Waiting for the host…</div>
-  <button id="buzz" disabled>BUZZ</button>
+  <div class="pstat" id="pStat" aria-live="polite">Waiting for the host…</div>
+  <button id="pRetry" class="hidden">Change code</button>
+  <button id="buzz" disabled>WAIT</button>
 </section>
 </main>
 
@@ -2571,7 +2663,8 @@ const BROKERS=params.get('broker')?[params.get('broker')]:['wss://broker.hivemq.
 const NS='hivemind-v1-7q3k';
 const R=5,C=5,N=25;
 const TEAM={a:'Red',b:'Blue'};
-const COL={a:'#f2442e',b:'#2257ff',h:'#fff4d2'};
+const COL={a:'#d93a25',b:'#2450e0',h:'#fff4d2'};
+const ARROW={a:'↔',b:'↕'};
 const LETTERS='ABCDEFGHIJKLMNOPQRSTUVWYZ';
 
 /* ---------- clues ---------- */
@@ -2747,6 +2840,8 @@ function tone(seq){try{ac=ac||new(window.AudioContext||window.webkitAudioContext
 const SND={a:[[523,.1,'square',.18],[784,.1,'square',.18],[1046,.28,'square',.18]],b:[[392,.1,'square',.18],[587,.1,'square',.18],[784,.28,'square',.18]],ok:[[660,.09],[880,.09],[1320,.32]],no:[[220,.18,'sawtooth',.14],[160,.36,'sawtooth',.14]],win:[[523,.14],[659,.14],[784,.14],[1046,.18],[784,.12],[1046,.6]],open:[[988,.07,'sine',.12],[1318,.12,'sine',.12]],tap:[[700,.05,'sine',.1]]};
 const play=k=>tone(SND[k]);
 function flash(col){const f=$('flash');f.style.background=col;f.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('go')))}
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#fff4d2','#1e1206','#ffc21a'];for(let i=0;i<22;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.background=cols[i%3];e.style.animationDelay=(Math.random()*.9)+'s';const z=12+Math.random()*14;e.style.width=z+'px';e.style.height=z*1.12+'px';c.append(e)}document.body.append(c);setTimeout(()=>c.remove(),4200)}
+const unlockAudio=()=>tone([[1,.01,'sine',.001]]);
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
 
 /* ---------- board ---------- */
@@ -2764,19 +2859,26 @@ function winPath(own,t){
   return null;
 }
 function drawBoard(svg,st,opts={}){
-  svg.setAttribute('viewBox',`0 0 ${BW.toFixed(1)} ${(BH+1.5).toFixed(1)}`);
-  const own=st.own||'.'.repeat(N),path=new Set(st.path||[]),K='#1e1206';
-  const bar=(x,y,w,h,c)=>`<rect x="${x}" y="${y+1}" width="${w}" height="${h}" rx="2.2" fill="${K}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.2" fill="${c}" stroke="${K}" stroke-width=".8"/>`;
-  let h=bar(.6,PAD,4.4,BH-PAD*2,COL.a)+bar(BW-5,PAD,4.4,BH-PAD*2,COL.a)+bar(PAD,.6,BW-PAD*2,4.4,COL.b)+bar(PAD,BH-5,BW-PAD*2,4.4,COL.b);
+  const K='#1e1206',W='#fff4d2',D={a:'#9c2414',b:'#15339c'},F=5,o=.6,x1=BW-.6,y1=BH-.6;
+  svg.setAttribute('viewBox',`0 0 ${BW.toFixed(1)} ${(BH+2.6).toFixed(1)}`);
+  const own=st.own||'.'.repeat(N),path=st.path||[];
+  const poly=(pts,c)=>`<polygon points="${pts}" fill="${c}" stroke="${K}" stroke-width=".8" stroke-linejoin="round"/>`;
+  const arr=(x,y,g,z=3.6)=>`<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="${z}" fill="${W}" style="font-family:system-ui,sans-serif;font-weight:700">${g}</text>`;
+  let h=`<rect x="${o}" y="${o+2}" width="${x1-o}" height="${y1-o}" rx="1.2" fill="${K}"/><rect x="${o}" y="${o}" width="${x1-o}" height="${y1-o}" fill="#e89b00"/>`+
+    poly(`${o},${o} ${o+F},${o+F} ${o+F},${y1-F} ${o},${y1}`,COL.a)+poly(`${x1},${o} ${x1-F},${o+F} ${x1-F},${y1-F} ${x1},${y1}`,COL.a)+
+    poly(`${o},${o} ${x1},${o} ${x1-F},${o+F} ${o+F},${o+F}`,COL.b)+poly(`${o},${y1} ${x1},${y1} ${x1-F},${y1-F} ${o+F},${y1-F}`,COL.b)+
+    arr(o+F/2,BH/2,ARROW.a)+arr(x1-F/2,BH/2,ARROW.a)+arr(BW/2,o+F/2,ARROW.b)+arr(BW/2,y1-F/2,ARROW.b);
   for(let i=0;i<N;i++){
-    const[x,y]=ctr(i),o=own[i],cur=st.cur===i,fill=cur&&o==='.'?'#ffc21a':o==='a'?COL.a:o==='b'?COL.b:COL.h;
-    const pick=opts.interactive&&st.phase==='pick'&&o==='.',idle=o==='.'&&!cur&&opts.dimIdle&&st.phase!=='pick'&&st.phase!=='x';
-    const lift=cur?-1.6:0,sz=HS*.9;
-    h+=`<g class="hx${pick?' pick':''}" data-i="${i}"${pick?` tabindex="0" role="button" aria-label="Letter ${st.letters[i]}"`:''}${idle?' opacity=".5"':''}>`+
-      `<polygon points="${hexPts(x,y+1.3,sz)}" fill="${K}"/>`+
-      `<g class="face" transform="translate(0 ${lift})"><polygon points="${hexPts(x,y,sz)}" fill="${fill}" stroke="${K}" stroke-width="${cur?1.3:.8}" stroke-linejoin="round"/>`+
-      (path.has(i)?`<polygon points="${hexPts(x,y,sz*.72)}" fill="none" stroke="#fff4d2" stroke-width="1.1" stroke-linejoin="round"/>`:'')+
-      `<text x="${x.toFixed(2)}" y="${(y+.5).toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="8" fill="${o==='.'?K:'#fff'}">${st.letters[i]}</text></g></g>`;
+    const[x,y]=ctr(i),t=own[i],cur=st.cur===i,blank=t==='.';
+    const pick=opts.interactive&&st.phase==='pick'&&blank,idle=blank&&!cur&&opts.dimIdle&&st.phase!=='pick'&&st.phase!=='x';
+    const fill=cur&&blank?'#ffc21a':t==='a'?COL.a:t==='b'?COL.b:idle?'#f3d48a':W;
+    const depth=!blank?2.1:idle?.5:1.3,lift=cur?-2.2:0,sz=HS*.9*(cur?1.08:1),pi=path.indexOf(i);
+    h+=`<g class="hx${pick?' pick':''}${pi>=0?' win':''}" data-i="${i}"${pick?` tabindex="0" role="button" aria-label="Letter ${st.letters[i]}"`:''}>`+
+      `<polygon points="${hexPts(x,y+depth,sz)}" fill="${blank?K:D[t]}" stroke="${K}" stroke-width=".8" stroke-linejoin="round"/>`+
+      `<g class="face" transform="translate(0 ${lift})"${pi>=0?` style="animation-delay:${pi*80}ms"`:''}><polygon points="${hexPts(x,y,sz)}" fill="${fill}" stroke="${K}" stroke-width="${cur?1.3:.8}" stroke-linejoin="round"/>`+
+      (pi>=0?`<polygon points="${hexPts(x,y,sz*.74)}" fill="none" stroke="${W}" stroke-width="1" stroke-linejoin="round"/>`:'')+
+      `<text x="${x.toFixed(2)}" y="${(y+(blank?.5:-.7)).toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="${blank?8:6.6}" fill="${blank?K:W}"${idle?' fill-opacity=".45"':''}>${st.letters[i]}</text>`+
+      (blank?'':arr(x,y+4.3,ARROW[t],3))+`</g></g>`;
   }
   svg.innerHTML=h;
 }
@@ -2808,11 +2910,11 @@ function disconnect(){try{cli&&cli.end(true)}catch{}cli=null;setNet('','Offline'
 
 /* ---------- views ---------- */
 let role=null;
-function show(v){document.body.classList.remove('pa','pb','plock');for(const s of['home','join','host','player'])$(s).classList.toggle('hidden',s!==v);$('leaveBtn').classList.toggle('hidden',v==='home');window.scrollTo(0,0)}
-$('leaveBtn').onclick=()=>{disconnect();role=null;clearInterval(hb);store.set('hive.role',null);history.replaceState(null,'',location.pathname);show('home')};
+function show(v){document.body.classList.remove('pa','pb','fa','fb','plock');$('netPill').classList.toggle('hidden',v==='home'||v==='join');for(const s of['home','join','host','player'])$(s).classList.toggle('hidden',s!==v);$('leaveBtn').classList.toggle('hidden',v==='home');window.scrollTo(0,0)}
+$('leaveBtn').onclick=()=>{if((role==='host'||(role==='player'&&H))&&!confirm(role==='host'?'Leave and end this game for everyone?':'Leave this game?'))return;if(role==='player')send('bye',{pid:me.pid});disconnect();role=null;clearInterval(hb);store.set('hive.role',null);history.replaceState(null,'',location.pathname);show('home')};
 
 /* =================== HOST =================== */
-let S=null,undo=[],players=new Map(),bIdx=0,hideAns=false;
+let S=null,undo=[],players=new Map(),bIdx=0,hideAns=store.get('hive.hideAns',false),lastHP='';
 const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
 function freshGame(prev){return{code:prev?.code||newCode(),letters:shuffled(),own:'.'.repeat(N),cur:-1,q:'',a:'',arm:0,phase:'pick',buzz:null,locked:[],turn:prev?.nextTurn||(Math.random()<.5?'a':'b'),wins:prev?.wins||{a:0,b:0},win:null,path:[],v:Date.now()}}
 const pub=()=>({letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
@@ -2866,32 +2968,40 @@ function judge(right){
   }
   save();
 }
+const other=t=>t==='a'?'b':'a';
+const livePlayers=()=>{const now=Date.now();return[...players.values()].filter(p=>now-p.seen<30000)};
 function renderHost(){
   if(!S)return;
-  drawBoard($('hBoard'),{...S,own:S.own},{interactive:true,dimIdle:true});
-  $('sA').textContent=S.wins.a;$('sB').textContent=S.wins.b;
-  const st={pick:`${TEAM[S.turn]} to pick a letter`,open:'Buzzers are live',buzzed:`${TEAM[S.buzz?.t]} rang in`,dead:'Nobody got it',won:`${TEAM[S.win]} wins the game!`}[S.phase];
-  $('hStatus').textContent=st;$('hStatus').style.color=S.phase==='pick'?(S.turn==='a'?'var(--red)':'var(--blue)'):S.phase==='won'?COL[S.win]:'';
-  const has=S.cur>=0;
-  $('cLetter').textContent=has?S.letters[S.cur]:'?';
-  $('cQ').textContent=has?S.q:S.phase==='won'?`${TEAM[S.win]} built a path across the hive. Start a new game when you're ready.`:`Ask ${TEAM[S.turn]} which letter they want, then tap it on the board.`;
-  $('cA').textContent=has?S.a:'—';$('cA').classList.toggle('blur',hideAns&&has);$('hideAns').textContent=hideAns?'Show':'Hide';
+  drawBoard($('hBoard'),S,{interactive:true,dimIdle:true});
+  $('sA').textContent='Red '+S.wins.a;$('sB').textContent='Blue '+S.wins.b;
+  const has=S.cur>=0,L=has?S.letters[S.cur]:'',won=S.phase==='won';
+  const st={pick:`${TEAM[S.turn]}, pick a letter`,open:S.locked.length?`${TEAM[S.locked[0]]} missed. ${TEAM[other(S.locked[0])]} can steal`:'Hands on buzzers',buzzed:`${S.buzz?.n} is answering`,dead:`Nobody got ${L}. ${TEAM[S.turn]} still picks`,won:`${TEAM[S.win]} takes the hive`}[S.phase];
+  const sc=S.phase==='pick'?S.turn:S.phase==='buzzed'?S.buzz.t:won?S.win:'';
+  $('hStatus').textContent=st;$('hStatus').className='status'+(won?' big':sc?' s'+sc:'');
+  const flood=S.phase==='buzzed'?S.buzz.t:won?S.win:'';
+  document.body.classList.toggle('fa',flood==='a');document.body.classList.toggle('fb',flood==='b');
+  
+  if(won&&lastHP&&lastHP!=='won')confetti();lastHP=S.phase;
+  $('cLetter').textContent=has?L:'?';
+  $('cQ').textContent=has?S.q:won?`${TEAM[S.win]} built a path across the hive. ${TEAM[S.nextTurn||S.turn]} picks first in the next game.`:`Ask ${TEAM[S.turn]} which letter they want, then tap it on the board.`;
+  const hid=hideAns&&has;$('cA').textContent=has?(hid?'•••••':S.a):'—';$('cA').classList.toggle('dots',hid);$('hideAns').textContent=hideAns?'Show answer':'Hide answer';
   $('clueCard').className='clue'+(S.phase==='buzzed'?(S.buzz.t==='a'?' buzzA':' buzzB'):'');
-  const bb=$('buzzBox');
-  if(S.phase==='buzzed'){bb.className='buzzbox '+S.buzz.t;bb.textContent=`${S.buzz.n} (${TEAM[S.buzz.t]}) rang in first`}
-  else if(S.phase==='open'){bb.className='buzzbox';bb.textContent=S.locked.length?`Over to ${TEAM[S.locked[0]==='a'?'b':'a']}: buzzers live`:'Buzzers live: read the clue'}
-  else if(S.phase==='dead'){bb.className='buzzbox';bb.textContent='Both sides missed. Ask a new question or go back.'}
-  else if(S.phase==='won'){bb.className='buzzbox';bb.textContent='';const nb=document.createElement('button');nb.className='honey big';nb.textContent='Start the next game';nb.onclick=()=>$('bNewGame').click();bb.append(nb)}
-  else{bb.className='buzzbox';bb.textContent='Buzzers locked'}
+  const bb=$('buzzBox');bb.textContent='';
+  if(S.phase==='buzzed'){bb.className='buzzbox '+S.buzz.t;const n=document.createElement('b'),sub=document.createElement('span');n.textContent=S.buzz.n;sub.textContent=`rang in first for ${TEAM[S.buzz.t]}`;bb.append(n,sub)}
+  else{bb.className='buzzbox';bb.textContent=S.phase==='open'?(S.locked.length?`Buzzers live for ${TEAM[other(S.locked[0])]} only`:'Buzzers live. Read the clue'):S.phase==='dead'?'Both sides missed. Ask a new question or go back to the board.':won?`${TEAM[S.win]} wins. Games: Red ${S.wins.a}, Blue ${S.wins.b}`:'Buzzers locked'}
   $('bRight').disabled=$('bWrong').disabled=S.phase!=='buzzed';
+  $('judgeRow').classList.toggle('hidden',won);$('nextRow').classList.toggle('hidden',!won);
   $('bNewQ').disabled=!has;$('bBack').disabled=!has;$('bUndo').disabled=!undo.length;
   $('lA').disabled=!(S.phase==='open'&&!S.locked.includes('a'));$('lB').disabled=!(S.phase==='open'&&!S.locked.includes('b'));
+  $('host').classList.toggle('asking',has);
+  $('host').classList.toggle('inviting',S.phase==='pick'&&!/[ab]/.test(S.own)&&livePlayers().length<2);
 }
 function renderRoster(){
-  const now=Date.now(),list=[...players.values()].filter(p=>now-p.seen<30000);
-  const el=$('roster');el.textContent='';
-  if(!list.length){const s=document.createElement('span');s.className='small';s.textContent='Nobody has joined yet.';el.append(s);return}
-  for(const p of list.sort((x,y)=>x.team.localeCompare(y.team))){const d=document.createElement('div'),dot=document.createElement('span'),n=document.createElement('span'),t=document.createElement('span');dot.className='dot';dot.style.background=COL[p.team];n.textContent=p.name;t.className='small';t.textContent=TEAM[p.team];d.append(dot,n,t);el.append(d)}
+  const list=livePlayers(),el=$('roster');el.textContent='';
+  if(!list.length){const e=document.createElement('span');e.className='small';e.textContent='Nobody has joined yet.';el.append(e)}
+  for(const p of list.sort((x,y)=>x.team.localeCompare(y.team))){const d=document.createElement('div'),dot=document.createElement('span'),n=document.createElement('span'),t=document.createElement('span');dot.className='dot';dot.style.background=COL[p.team];n.textContent=p.name;t.className='small';t.textContent=TEAM[p.team]+' '+ARROW[p.team];d.append(dot,n,t);el.append(d)}
+  if(list.length>1&&list.every(p=>p.team===list[0].team)){const w=document.createElement('div');w.className='warn';w.textContent=`Everyone is on ${TEAM[list[0].team]}. One player should tap Leave and rejoin as ${TEAM[other(list[0].team)]}.`;el.append(w)}
+  if(S){const inv=S.phase==='pick'&&!/[ab]/.test(S.own)&&list.length<2;$('host').classList.toggle('inviting',inv)}
 }
 setInterval(()=>{if(role==='host')renderRoster()},5000);
 $('hBoard').addEventListener('click',e=>{const g=e.target.closest('g.pick');if(g&&S.phase==='pick')openHex(+g.dataset.i)});
@@ -2901,32 +3011,36 @@ $('bNewQ').onclick=()=>{if(S.cur>=0)openHex(S.cur,S.q)};
 $('bBack').onclick=()=>{snap();S.cur=-1;S.phase='pick';S.buzz=null;S.locked=[];save()};
 $('bUndo').onclick=()=>{const u=undo.pop();if(u){S=JSON.parse(u);save()}};
 $('bNewGame').onclick=()=>{snap();const next=S.phase==='won'?S.nextTurn:S.turn;S={...freshGame({code:S.code,wins:S.wins,nextTurn:next})};save()};
-$('bResetMatch').onclick=()=>{snap();S.wins={a:0,b:0};save()};
-$('hideAns').onclick=()=>{hideAns=!hideAns;renderHost()};
+$('bResetMatch').onclick=()=>{snap();S.wins={a:0,b:0};save();toast('Scores reset')};
+$('hideAns').onclick=()=>{hideAns=!hideAns;store.set('hive.hideAns',hideAns);renderHost()};
+$('nextBtn').onclick=()=>$('bNewGame').click();
 $('lA').onclick=()=>tryBuzz('a','Red (on screen)',S.arm);$('lB').onclick=()=>tryBuzz('b','Blue (on screen)',S.arm);
-addEventListener('keydown',e=>{if(role!=='host'||e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();if(k==='z')tryBuzz('a','Red (keyboard)',S.arm);if(k==='m')tryBuzz('b','Blue (keyboard)',S.arm)});
+addEventListener('keydown',e=>{if(role!=='host'||e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();if(k==='z')tryBuzz('a','Red (keyboard)',S.arm);if(k==='m')tryBuzz('b','Blue (keyboard)',S.arm);if(k==='r')judge(true);if(k==='w')judge(false)});
 $('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('hLink').textContent);toast('Link copied')}catch{toast('Copy the link by hand')}};
 $('bClues').onclick=()=>{$('clueText').value=custom;$('clueModal').classList.remove('hidden');$('clueText').focus()};
 $('clueCancel').onclick=()=>$('clueModal').classList.add('hidden');
 $('clueSave').onclick=()=>{custom=$('clueText').value;store.set('hive.custom',custom);$('clueModal').classList.add('hidden');toast(parse(custom).length+' of your clues saved')};
 
 /* =================== PLAYER =================== */
-let me=store.get('hive.me',{name:'',team:'a',pid:''}),H=null,myArm=-1,hb=0,lastPhase='';
+let me=store.get('hive.me',{name:'',team:'',pid:''}),H=null,myArm=-1,hb=0,lastPhase='';
 if(!me.pid)me.pid=Math.random().toString(36).slice(2,12);
-function setTeam(t){me.team=t;$('tA').setAttribute('aria-pressed',t==='a');$('tB').setAttribute('aria-pressed',t==='b')}
+function setTeam(t){me.team=t;if(t)$('joinMsg').textContent='';$('tA').setAttribute('aria-pressed',t==='a');$('tB').setAttribute('aria-pressed',t==='b')}
 $('tA').onclick=()=>setTeam('a');$('tB').onclick=()=>setTeam('b');
 async function startPlayer(){
   const code=$('codeIn').value.trim().toUpperCase().replace(/[^A-Z]/g,'');
   const name=$('nameIn').value.trim().slice(0,16);
   if(code.length!==4){$('joinMsg').textContent='Enter the 4-letter code on the host screen.';return}
   if(!name){$('joinMsg').textContent='Add your name so the host knows who rang in.';return}
+  if(me.team!=='a'&&me.team!=='b'){$('joinMsg').textContent='Pick Red or Blue first.';return}
+  unlockAudio();
   me={...me,name,code};store.set('hive.me',me);store.set('hive.role','player');
   role='player';H=null;myArm=-1;show('player');renderPlayer();
-  $('pMe').textContent=`${name} · ${TEAM[me.team]}`;$('pCode').textContent='Game '+code;
-  document.body.classList.add(me.team==='a'?'pa':'pb');
+  $('pMe').textContent=name;$('pCode').textContent=`${TEAM[me.team]} ${ARROW[me.team]} · Game ${code}`;$('pRetry').classList.add('hidden');
+  document.body.classList.add(me.team==='a'?'pa':'pb',me.team==='a'?'fa':'fb');
   const r=await connect(code,+params.get('b')||0,{msg:playerMsg,up:hello});
   if(r===false){$('pStat').textContent="Can't reach the buzzer server. Check your connection and rejoin."}
   hello(true);clearInterval(hb);hb=setInterval(()=>hello(!H),10000);
+  setTimeout(()=>{if(role==='player'&&!H&&me.code===code&&netOk){$('pStat').textContent=`No game found for ${code}. Check the code on the host screen.`;$('pRetry').classList.remove('hidden')}},7000);
 }
 function hello(need){send('hello',{pid:me.pid,name:me.name,team:me.team,need:!!need})}
 function playerMsg(sub,d){
@@ -2935,28 +3049,32 @@ function playerMsg(sub,d){
   const prev=H;H=d;
   if(prev){
     if(d.phase==='open'&&(prev.phase!=='open'||prev.arm!==d.arm)&&!d.locked?.includes(me.team))play('open');
-    if(d.phase==='buzzed'&&prev.phase!=='buzzed'){play(d.buzz?.t);if(d.buzz?.t===me.team)try{navigator.vibrate?.(200)}catch{}}
-    if(d.phase==='won'&&prev.phase!=='won')play(d.win===me.team?'win':'no');
+    if(d.phase==='buzzed'&&prev.phase!=='buzzed'){play(d.buzz?.t);if(d.buzz?.t===me.team){flash('#fff4d2');try{navigator.vibrate?.(200)}catch{}}else flash('#1e1206')}
+    if(d.phase==='won'&&prev.phase!=='won'){play(d.win===me.team?'win':'no');if(d.win===me.team)confetti()}
   }
   renderPlayer();
 }
 function renderPlayer(){
   const b=$('buzz'),st=$('pStat');
-  if(!H){drawBoard($('pBoard'),{letters:' '.repeat(N),own:'.'.repeat(N),cur:-1,phase:'x'});b.disabled=true;b.classList.remove('armed');st.textContent=netOk?'Waiting for the host…':'Connecting…';$('pLetter').innerHTML='&nbsp;';return}
-  drawBoard($('pBoard'),H,{dimIdle:true});
+  const disc=(k,label,armed)=>{b.dataset.s=k;b.textContent=label;b.disabled=!armed;b.classList.toggle('armed',!!armed);b.setAttribute('aria-label',armed?'Buzz':label)};
+  if(!H){drawBoard($('pBoard'),{letters:' '.repeat(N),own:'.'.repeat(N),cur:-1,phase:'x'});disc('wait','WAIT');st.textContent=netOk?'Waiting for the host…':'Connecting…';$('pLetter').innerHTML='&nbsp;';return}
+  $('pRetry').classList.add('hidden');
+  drawBoard($('pBoard'),H);
+  $('pCode').textContent=`${TEAM[me.team]} ${ARROW[me.team]} · Game ${me.code} · ${H.wins?.[me.team]??0}–${H.wins?.[other(me.team)]??0}`;
   $('pLetter').textContent='';
   if(H.L){$('pLetter').append('Letter ');const bb=document.createElement('b');bb.textContent=H.L;$('pLetter').append(bb)}else $('pLetter').innerHTML='&nbsp;';
-  const locked=(H.locked||[]).includes(me.team),T=t=>TEAM[t]||'';
-  let armed=false,msg='';
+  const locked=(H.locked||[]).includes(me.team),T=t=>TEAM[t]||'',mine=H.buzz?.t===me.team;
+  let msg='';
   switch(H.phase){
-    case'pick':msg=H.turn===me.team?'Your side picks the next letter':`${T(H.turn)} picks the next letter`;break;
-    case'open':if(locked)msg='Locked out on this one';else if(myArm===H.arm)msg='Buzzed! Waiting…';else{armed=true;msg='Buzz when you know it!'}break;
-    case'buzzed':msg=H.buzz?.t===me.team?(H.buzz.n===me.name?'You rang in first! Answer now':`${H.buzz.n} rang in for your side`):`${H.buzz?.n||T(H.buzz?.t)} (${T(H.buzz?.t)}) rang in first`;break;
-    case'dead':msg='Nobody got that one';break;
-    case'won':msg=H.win===me.team?'Your side wins! 🎉':`${T(H.win)} wins this game`;break;
+    case'pick':disc('wait','WAIT');msg=H.turn===me.team?'Your pick! Call out a letter':`${T(H.turn)} is picking a letter`;break;
+    case'open':if(locked){disc('lock','LOCKED');msg=`Locked out. ${T(other(me.team))} gets a shot`}else if(myArm===H.arm){disc('wait','SENT');msg='Buzzed! Waiting…'}else{disc('live','BUZZ',true);msg='Buzz when you know it!'}break;
+    case'buzzed':if(mine){disc('you','YOU!');msg="You're in! Answer out loud"}else{disc('wait','WAIT');msg=`${H.buzz?.n||T(H.buzz?.t)} is answering`}break;
+    case'dead':disc('wait','WAIT');msg='Nobody got that one';break;
+    case'won':if(H.win===me.team){disc('won','WON');msg='You took the hive!'}else{disc('wait','LOST');msg=`${T(H.win)} took the hive`}break;
   }
-  b.disabled=!armed;b.classList.toggle('armed',armed);st.textContent=msg;document.body.classList.toggle('plock',H.phase==='open'&&locked);
+  st.textContent=msg;document.body.classList.toggle('plock',H.phase==='open'&&locked);
 }
+$('pRetry').onclick=()=>{disconnect();role=null;clearInterval(hb);show('join');setTeam(me.team);$('codeIn').focus()};
 $('buzz').addEventListener('pointerdown',e=>{e.preventDefault();doBuzz()});
 $('buzz').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();doBuzz()}});
 function doBuzz(){
@@ -2967,7 +3085,7 @@ function doBuzz(){
 addEventListener('pagehide',()=>{if(role==='player')send('bye',{pid:me.pid})});
 
 /* =================== start =================== */
-$('goHost').onclick=()=>{const s=store.get('hive.host',null);startHost(s&&s.code&&Date.now()-s.v<6*3600e3?s:null)};
+$('goHost').onclick=()=>{unlockAudio();const s=store.get('hive.host',null);startHost(s&&s.code&&Date.now()-s.v<6*3600e3?s:null)};
 $('goPlay').onclick=()=>{show('join');setTeam(me.team);$('nameIn').value=me.name||'';$('codeIn').value=me.code||'';$('codeIn').focus()};
 $('joinBtn').onclick=startPlayer;
 for(const id of['codeIn','nameIn'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter')startPlayer()});
