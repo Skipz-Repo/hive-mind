@@ -234,6 +234,22 @@ button:disabled,#judgeRow button:disabled{color:rgba(255,244,210,.5);border-colo
 .tools .ghost{background:var(--wax);box-shadow:0 3px 0 var(--ink)}
 .clue{background:var(--wax) repeating-linear-gradient(transparent 0 33px,#e6dcbd 33px 35px);background-position:0 70px}
 .dot{background:#b9b39c}
+
+/* ---- TV board ---- */
+body.tvmode main{max-width:1800px}
+#tv{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;align-items:center}
+#tvBoard{width:100%;max-width:calc((100vh - 210px)*1.12);margin:0 auto}
+#tvStatus{font-size:clamp(24px,3.2vw,52px);margin-bottom:16px}
+.tvside{display:grid;gap:20px}
+#tv .score span{font-size:clamp(18px,1.8vw,30px)}
+#tv .score .cap{font-size:14px}
+#tv .clue .q{font-size:clamp(22px,2.5vw,40px)}
+#tv .buzzbox{height:auto;min-height:110px}
+#tv .buzzbox b{font-size:clamp(34px,4.4vw,72px)}
+#tv .buzzbox span{font-size:clamp(15px,1.4vw,22px)}
+#tv .invite img{width:clamp(110px,11vw,180px);height:auto;aspect-ratio:1}
+@media(max-width:900px){#tv{grid-template-columns:minmax(0,1fr)}#tvBoard{max-width:100%}}
+.homebtns .third{flex-basis:100%;display:flex}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
 @media(max-width:600px){header{padding:10px 14px;gap:8px;flex-wrap:nowrap}.logo{font-size:18px}.logo svg{width:26px;height:26px}header button{min-height:38px;padding:4px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}.pill{padding:3px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -256,6 +272,7 @@ button:disabled,#judgeRow button:disabled{color:rgba(255,244,210,.5);border-colo
     <div class="homebtns">
       <button class="honey" id="goHost">Host a game</button>
       <button id="goPlay">Join as a player</button>
+      <div class="third"><button id="goTV">Show the board on a TV</button></div>
     </div>
     <ul class="rules">
       <li>The host opens this page on a laptop or tablet and reads the clues out. Players scan the code with their phones.</li>
@@ -271,9 +288,9 @@ button:disabled,#judgeRow button:disabled{color:rgba(255,244,210,.5);border-colo
 <section id="join" class="join hidden">
   <h2>Join a game</h2>
   <label>Game code<input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"></label>
-  <label>Your name<input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="e.g. Sam"></label>
+  <label id="nameLab">Your name<input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="e.g. Sam"></label>
   <div>
-    <div class="lab">Your side</div>
+    <div class="lab">Your side</div><!--side-->
     <div class="teams">
       <button class="coralb" id="tA" aria-pressed="false">Red<br><span>left ↔ right</span></button>
       <button class="mintb" id="tB" aria-pressed="false">Blue<br><span>top ↕ bottom</span></button>
@@ -314,7 +331,7 @@ button:disabled,#judgeRow button:disabled{color:rgba(255,244,210,.5);border-colo
     <div class="card invite">
       <img id="qr" alt="QR code to join this game">
       <div>
-        <div class="small">Players scan this, or open the link and enter</div>
+        <div class="small">Players scan this, or open the link and enter the code. For a TV, open the site there and choose "Show the board on a TV".</div>
         <div class="code" id="hCode">----</div>
         <div class="link" id="hLink"></div>
         <button id="copyLink" style="margin-top:6px;min-height:40px">Copy link</button>
@@ -333,6 +350,31 @@ button:disabled,#judgeRow button:disabled{color:rgba(255,244,210,.5);border-colo
       <button id="bNewGame">New game</button>
       <button id="bClues">Your own clues</button>
       <button class="ghost" id="bResetMatch">Reset scores</button>
+    </div>
+  </div>
+</section>
+
+<!-- TV -->
+<section id="tv" class="hidden">
+  <div>
+    <div class="status" id="tvStatus" aria-live="polite">Waiting for the host…</div>
+    <svg id="tvBoard" class="board" aria-hidden="true"></svg>
+  </div>
+  <div class="tvside">
+    <div class="score" style="justify-self:start"><div class="cap">Games won</div><span class="coralb" id="tvA">Red 0</span><span class="mintb" id="tvB">Blue 0</span></div>
+    <div class="clue hidden" id="tvClue">
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="lt" id="tvLetter">?</div>
+        <div class="q" id="tvQ"></div>
+      </div>
+    </div>
+    <div class="buzzbox hidden" id="tvBuzz"></div>
+    <div class="card invite">
+      <img id="tvQr" alt="QR code to join this game">
+      <div>
+        <div class="small">Players scan to join, or enter</div>
+        <div class="code" id="tvCode">----</div>
+      </div>
     </div>
   </div>
 </section>
@@ -616,14 +658,14 @@ function disconnect(){try{cli&&cli.end(true)}catch{}cli=null;setNet('','Offline'
 
 /* ---------- views ---------- */
 let role=null;
-function show(v){document.body.classList.remove('pa','pb','fa','fb','plock');$('netPill').classList.toggle('hidden',v==='home'||v==='join');for(const s of['home','join','host','player'])$(s).classList.toggle('hidden',s!==v);$('leaveBtn').classList.toggle('hidden',v==='home');window.scrollTo(0,0)}
+function show(v){document.body.classList.remove('pa','pb','fa','fb','plock');$('netPill').classList.toggle('hidden',v==='home'||v==='join');document.body.classList.toggle('tvmode',v==='tv');for(const s of['home','join','host','player','tv'])$(s).classList.toggle('hidden',s!==v);$('leaveBtn').classList.toggle('hidden',v==='home');window.scrollTo(0,0)}
 $('leaveBtn').onclick=()=>{if((role==='host'||(role==='player'&&H))&&!confirm(role==='host'?'Leave and end this game for everyone?':'Leave this game?'))return;if(role==='player')send('bye',{pid:me.pid});disconnect();role=null;clearInterval(hb);store.set('hive.role',null);history.replaceState(null,'',location.pathname);show('home')};
 
 /* =================== HOST =================== */
 let S=null,undo=[],players=new Map(),bIdx=0,hideAns=store.get('hive.hideAns',false),lastHP='';
 const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
 function freshGame(prev){return{code:prev?.code||newCode(),letters:shuffled(),own:'.'.repeat(N),cur:-1,q:'',a:'',arm:0,phase:'pick',buzz:null,locked:[],turn:prev?.nextTurn||(Math.random()<.5?'a':'b'),wins:prev?.wins||{a:0,b:0},win:null,path:[],v:Date.now()}}
-const pub=()=>({letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
+const pub=()=>({q:S.cur>=0?S.q:'',letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
 function save(){S.v=Date.now();store.set('hive.host',S);send('state',pub(),true);renderHost()}
 function snap(){undo.push(JSON.stringify(S));if(undo.length>60)undo.shift()}
 async function startHost(resume){
@@ -641,6 +683,7 @@ function renderInvite(){
 }
 function hostMsg(sub,d){
   if(role!=='host'||!d||typeof d!=='object')return;
+  if(sub==='hello'&&d.tv){send('state',pub(),true);return}
   if(sub==='hello'||sub==='bye'){
     const id=String(d.pid||'').slice(0,20);if(!id)return;
     if(sub==='bye')players.delete(id);else players.set(id,{name:String(d.name||'Player').slice(0,16),team:d.team==='b'?'b':'a',seen:Date.now()});
@@ -780,7 +823,7 @@ function renderPlayer(){
   }
   st.textContent=msg;document.body.classList.toggle('plock',H.phase==='open'&&locked);
 }
-$('pRetry').onclick=()=>{disconnect();role=null;clearInterval(hb);show('join');setTeam(me.team);$('codeIn').focus()};
+$('pRetry').onclick=()=>{disconnect();role=null;clearInterval(hb);joinView('player')};
 $('buzz').addEventListener('pointerdown',e=>{e.preventDefault();doBuzz()});
 $('buzz').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();doBuzz()}});
 function doBuzz(){
@@ -792,11 +835,66 @@ addEventListener('pagehide',()=>{if(role==='player')send('bye',{pid:me.pid})});
 
 /* =================== start =================== */
 $('goHost').onclick=()=>{unlockAudio();const s=store.get('hive.host',null);startHost(s&&s.code&&Date.now()-s.v<6*3600e3?s:null)};
-$('goPlay').onclick=()=>{show('join');setTeam(me.team);$('nameIn').value=me.name||'';$('codeIn').value=me.code||'';$('codeIn').focus()};
-$('joinBtn').onclick=startPlayer;
-for(const id of['codeIn','nameIn'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter')startPlayer()});
-const j=params.get('join');
-if(j){show('join');setTeam(me.team);$('codeIn').value=j.toUpperCase().slice(0,4);$('nameIn').value=me.name||'';(me.name?$('joinBtn'):$('nameIn')).focus()}
+/* =================== TV board =================== */
+let TV=null,joinMode='player';
+function joinView(mode,code){
+  joinMode=mode;show('join');const tv=mode==='tv';
+  $('join').querySelector('h2').textContent=tv?'TV board':'Join a game';
+  $('nameLab').classList.toggle('hidden',tv);$('tA').closest('div').parentElement.classList.toggle('hidden',tv);
+  $('joinBtn').textContent=tv?'Show the board':'Join game';
+  setTeam(me.team);$('joinMsg').textContent=tv?'Enter the code shown on the host\'s screen.':'';$('nameIn').value=me.name||'';$('codeIn').value=(code||me.code||'').toUpperCase().slice(0,4);
+  (tv||!$('codeIn').value?$('codeIn'):me.name?$('joinBtn'):$('nameIn')).focus();
+}
+async function startTV(){
+  const code=$('codeIn').value.trim().toUpperCase().replace(/[^A-Z]/g,'');
+  if(code.length!==4){$('joinMsg').textContent='Enter the 4-letter code on the host screen.';return}
+  unlockAudio();role='tv';TV=null;me={...me,code};store.set('hive.me',me);show('tv');
+  $('tvCode').textContent=code;renderTV();
+  const b=+params.get('b')||0,url=location.origin+location.pathname+'?join='+code+(b?'&b='+b:'');
+  try{const q=qrcode(0,'M');q.addData(url);q.make();$('tvQr').src=q.createDataURL(6,2)}catch{$('tvQr').classList.add('hidden')}
+  const hi=()=>send('hello',{tv:1});
+  const r=await connect(code,b,{msg:tvMsg,up:hi});
+  if(r===false){$('tvStatus').textContent="Can't reach the buzzer server. Check the connection and try again.";return}
+  hi();setTimeout(()=>{if(role==='tv'&&!TV)$('tvStatus').textContent=`No game found for ${code}. Check the code on the host screen.`},7000);
+}
+function tvMsg(sub,d){
+  if(role!=='tv'||sub!=='state'||!d||typeof d!=='object'||typeof d.letters!=='string')return;
+  if(TV&&d.v<TV.v)return;
+  const prev=TV;TV=d;
+  if(prev){
+    if(d.phase==='open'&&(prev.phase!=='open'||prev.arm!==d.arm))play('open');
+    if(d.phase==='buzzed'&&prev.phase!=='buzzed'){play(d.buzz?.t);flash(COL[d.buzz?.t]||'#fff4d2')}
+    if(prev.phase==='buzzed'&&d.phase==='pick'&&d.own!==prev.own)play('ok');
+    if(prev.phase==='buzzed'&&(d.phase==='open'||d.phase==='dead'))play('no');
+    if(d.phase==='won'&&prev.phase!=='won'){play('win');confetti()}
+  }
+  renderTV();
+}
+function renderTV(){
+  const d=TV;
+  if(!d){drawBoard($('tvBoard'),{letters:' '.repeat(N),own:'.'.repeat(N),cur:-1,phase:'x'});return}
+  drawBoard($('tvBoard'),d,{dimIdle:true});
+  const T=t=>TEAM[t]||'',won=d.phase==='won',lk=d.locked||[];
+  $('tvA').textContent='Red '+(d.wins?.a??0);$('tvB').textContent='Blue '+(d.wins?.b??0);
+  const st={pick:`${T(d.turn)}, pick a letter`,open:lk.length?`${T(lk[0])} missed. ${T(other(lk[0]))} can steal`:'Hands on buzzers',buzzed:`${d.buzz?.n||''} is answering`,dead:`Nobody got ${d.L||'it'}. ${T(d.turn)} still picks`,won:`${T(d.win)} makes the link`}[d.phase]||'';
+  const sc=d.phase==='pick'?d.turn:d.phase==='buzzed'?d.buzz?.t:'';
+  $('tvStatus').textContent=st;$('tvStatus').className='status'+(won?' big':sc?' s'+sc:'');
+  const flood=d.phase==='buzzed'?d.buzz?.t:won?d.win:'';
+  document.body.classList.toggle('fa',flood==='a');document.body.classList.toggle('fb',flood==='b');
+  const has=d.cur>=0&&!!d.L;
+  $('tvClue').classList.toggle('hidden',!has);$('tvLetter').textContent=d.L||'?';$('tvQ').textContent=typeof d.q==='string'?d.q:'';
+  $('tvClue').className='clue'+(has?'':' hidden')+(d.phase==='buzzed'?(d.buzz?.t==='a'?' buzzA':' buzzB'):'');
+  const bb=$('tvBuzz');bb.textContent='';
+  if(d.phase==='buzzed'&&d.buzz){bb.className='buzzbox '+(d.buzz.t==='b'?'b':'a');const n=document.createElement('b'),sub=document.createElement('span');n.textContent=d.buzz.n;sub.textContent=`rang in first for ${T(d.buzz.t)}`;bb.append(n,sub)}
+  else bb.className='buzzbox hidden';
+}
+
+$('goPlay').onclick=()=>joinView('player');
+$('goTV').onclick=()=>joinView('tv');
+$('joinBtn').onclick=()=>joinMode==='tv'?startTV():startPlayer();
+for(const id of['codeIn','nameIn'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
+const j=params.get('join'),tvc=params.get('tv');
+if(tvc)joinView('tv',tvc);else if(j)joinView('player',j);
 }
 </script>
 </body>
