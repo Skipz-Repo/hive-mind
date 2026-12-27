@@ -273,6 +273,9 @@ body.tvmode main{max-width:1800px}
 @keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(-4deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .confetti{z-index:45}
+.topic{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--wax)}
+.topic select{flex:1;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:var(--wax);color:var(--ink);font:700 17px Lexend,sans-serif;padding:6px 14px}
+.tvtopic{justify-self:start;font:700 clamp(18px,1.9vw,30px)/1.2 Lexend,sans-serif;color:var(--ink);background:var(--honey);border:3px solid var(--ink);border-radius:999px;padding:8px 22px}
 .ans b.grow{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}#hideAns{flex:none;margin-left:auto}
 @media(prefers-reduced-motion:reduce){.cheer .rays,.cheer .hexL,.cheer .word,.cd.up{animation:none}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
@@ -371,6 +374,7 @@ body.tvmode main{max-width:1800px}
       <p class="small">Use these, or keys <b>Z</b> for Red and <b>M</b> for Blue, if phones can't connect. Keys <b>R</b> and <b>W</b> judge Right and Wrong.</p>
       <div class="localpads"><button class="coralb" id="lA">Red</button><button class="mintb" id="lB">Blue</button></div>
     </details>
+    <label class="topic">Topic<select id="topicSel"></select></label>
     <div class="tools">
       <button id="bNewGame">New game</button>
       <button id="bClues">Your own clues</button>
@@ -387,6 +391,7 @@ body.tvmode main{max-width:1800px}
   </div>
   <div class="tvside">
     <div class="score" style="justify-self:start"><div class="cap">Games won</div><span class="coralb" id="tvA">Red 0</span><span class="mintb" id="tvB">Blue 0</span></div>
+    <div class="tvtopic hidden" id="tvTopic"></div>
     <div class="tvletter hidden" id="tvClue"><div class="lt" id="tvLetter">?</div><div>Letter in play.<br>The host reads the clue.</div></div>
     <div class="buzzbox hidden" id="tvBuzz"></div>
     <div class="card invite">
@@ -587,11 +592,113 @@ Z|What Z is the fastener with interlocking teeth on a jacket?|Zip
 Z|What Z is the country whose capital is Harare?|Zimbabwe
 Z|What Z is the belt of twelve star signs, from Aries to Pisces?|Zodiac`;
 const parse=t=>t.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(p=>p.length>=3&&/^[A-Za-z]$/.test(p[0])&&p[1]&&p[2]).map(p=>({L:p[0].toUpperCase(),q:p[1],a:p[2]}));
-const BANK=parse(BUILTIN);
+const POP=`A|What A is the James Cameron film set on the moon Pandora?|Avatar
+A|What A is the British singer of "Hello" and "Rolling in the Deep"?|Adele
+A|What A is the Marvel superhero team that includes Iron Man and Thor?|Avengers
+A|What A is the Disney hero who finds a genie in a lamp?|Aladdin
+B|What B is the Dark Knight who protects Gotham City?|Batman
+B|What B is the "Single Ladies" singer who started out in Destiny's Child?|Beyoncé
+B|What B is the doll played by Margot Robbie in a 2023 hit film?|Barbie
+B|What B is the Liverpool band of John, Paul, George and Ringo?|Beatles
+C|What C is the band fronted by Chris Martin, known for "Yellow"?|Coldplay
+C|What C is Han Solo's furry Wookiee co-pilot?|Chewbacca
+C|What C is the fairy-tale heroine who loses a glass slipper?|Cinderella
+C|What C is the one-name singer of "Believe"?|Cher
+D|What D is the Canadian rapper behind "Hotline Bling"?|Drake
+D|What D is the headmaster of Hogwarts?|Dumbledore
+D|What D is the entertainment company whose mascot is Mickey Mouse?|Disney
+D|What D is the forgetful blue fish in "Finding Nemo"?|Dory
+E|What E is the queen with ice powers in "Frozen"?|Elsa
+E|What E is the rapper also known as Slim Shady?|Eminem
+E|What E is the singer known as the King of Rock and Roll?|Elvis
+E|What E is a small picture, like a smiley face, used in text messages?|Emoji
+F|What F is the sitcom about six pals who hang out at Central Perk?|Friends
+F|What F is the battle royale video game famous for its dances?|Fortnite
+F|What F is the Disney film that features the song "Let It Go"?|Frozen
+F|What F is the hobbit who carries the One Ring to Mordor?|Frodo
+G|What G is the grey wizard in "The Lord of the Rings"?|Gandalf
+G|What G is the music award shaped like an old gramophone?|Grammy
+G|What G is the giant monster of Japanese cinema who stomps through Tokyo?|Godzilla
+G|What G is the creature who calls the One Ring "my precious"?|Gollum
+H|What H is the school for witches and wizards attended by Harry Potter?|Hogwarts
+H|What H is the green Marvel giant that Bruce Banner turns into?|Hulk
+H|What H is the hip-hop stage musical about an American founding father?|Hamilton
+H|What H is the Simpson dad who says "D'oh!"?|Homer
+I|What I is the photo-sharing app owned by Meta?|Instagram
+I|What I is the Christopher Nolan film about dreams within dreams?|Inception
+I|What I is the Pixar family of superheroes in red suits?|Incredibles
+I|What I is the Apple smartphone first released in 2007?|iPhone
+J|What J is the clown-faced arch-enemy of Batman?|Joker
+J|What J is the 1975 Steven Spielberg film about a great white shark?|Jaws
+J|What J is the film about a board game that comes to life?|Jumanji
+J|What J is a lightsaber-wielding knight in "Star Wars"?|Jedi
+K|What K is the frog who leads the Muppets?|Kermit
+K|What K is the surname of reality TV sisters Kim, Khloé and Kourtney?|Kardashian
+K|What K is the first name of the heroine of "The Hunger Games"?|Katniss
+K|What K is singing along to a backing track with the lyrics on a screen?|Karaoke
+L|What L is the Danish toy brick with its own hit movies?|Lego
+L|What L is Mario's taller brother, who wears green?|Luigi
+L|What L is the Disney film about a cub named Simba?|Lion King
+L|What L is the "Poker Face" and "Bad Romance" singer?|Lady Gaga
+M|What M is the blocky building game with Creepers?|Minecraft
+M|What M is the "Like a Virgin" singer known as the Queen of Pop?|Madonna
+M|What M is Nintendo's moustached plumber in a red cap?|Mario
+M|What M is the 1999 film where Neo chooses between a red pill and a blue pill?|Matrix
+N|What N is the streaming service behind "Stranger Things"?|Netflix
+N|What N is the lost clownfish in a Pixar film?|Nemo
+N|What N is the Japanese company that makes the Switch console?|Nintendo
+N|What N is Kurt Cobain's band, known for "Smells Like Teen Spirit"?|Nirvana
+O|What O is the golden statuette handed out at the Academy Awards?|Oscar
+O|What O is the snowman who likes warm hugs in "Frozen"?|Olaf
+O|What O is the first name of talk show host Winfrey?|Oprah
+O|What O is the 2023 Christopher Nolan film about the father of the atomic bomb?|Oppenheimer
+P|What P is the yellow electric mouse who travels with Ash?|Pikachu
+P|What P is the animation studio that made "Toy Story"?|Pixar
+P|What P is the singer of "Purple Rain"?|Prince
+P|What P is the yellow arcade character who eats dots and runs from ghosts?|Pac-Man
+Q|What Q is the band fronted by Freddie Mercury?|Queen
+Q|What Q is the broomstick sport played in the Harry Potter stories?|Quidditch
+Q|What Q is the first name of film director Tarantino?|Quentin
+Q|What Q is the chess opening that names a Netflix series starring Anya Taylor-Joy?|Queen's Gambit
+R|What R is the "Umbrella" singer from Barbados?|Rihanna
+R|What R is the boxer played by Sylvester Stallone?|Rocky
+R|What R is the Pixar film about a rat who becomes a chef in Paris?|Ratatouille
+R|What R is the online platform where players build and play each other's games?|Roblox
+S|What S is the green ogre who lives in a swamp?|Shrek
+S|What S is the Swedish music streaming app with a green logo?|Spotify
+S|What S is the cartoon family that lives in Springfield?|Simpsons
+S|What S is the hero whose secret identity is Clark Kent?|Superman
+T|What T is the app known for short dance and lip-sync videos?|TikTok
+T|What T is the 1997 film in which Jack and Rose meet on a doomed ship?|Titanic
+T|What T is the Marvel god of thunder who carries a hammer?|Thor
+T|What T is the puzzle video game of falling blocks?|Tetris
+U|What U is the R&B singer of "Yeah!"?|Usher
+U|What U is the Pixar film in which a house floats away on balloons?|Up
+U|What U is the sea witch in "The Little Mermaid"?|Ursula
+U|What U is the card game where you shout its name when you have one card left?|Uno
+V|What V is the dark wizard known as He Who Must Not Be Named?|Voldemort
+V|What V is the masked "Star Wars" villain who says "I am your father"?|Vader
+V|What V is the Marvel alien symbiote played by Tom Hardy?|Venom
+V|What V is the fashion magazine long edited by Anna Wintour?|Vogue
+W|What W is the X-Men hero with metal claws?|Wolverine
+W|What W is the Addams Family daughter who got her own Netflix series?|Wednesday
+W|What W is the African nation that is home to Black Panther?|Wakanda
+W|What W is the musical about the witches of Oz, featuring "Defying Gravity"?|Wicked
+Y|What Y is the small green Jedi master who speaks in a backwards way?|Yoda
+Y|What Y is the video site where creators ask you to like and subscribe?|YouTube
+Y|What Y is the green dinosaur that Mario rides?|Yoshi
+Y|What Y is the Kevin Costner ranch drama named after a national park?|Yellowstone
+Z|What Z is the princess in Nintendo's "Legend of" games?|Zelda
+Z|What Z is the star of "Euphoria" who plays MJ in the Spider-Man films?|Zendaya
+Z|What Z is the Disney film about a rabbit police officer in a city of animals?|Zootopia
+Z|What Z is an undead creature, like those in "The Walking Dead"?|Zombie`;
+const TOPICS={general:{name:'General knowledge',bank:parse(BUILTIN)},pop:{name:'Pop culture',bank:parse(POP)}};
+TOPICS.mix={name:'Mix of everything',bank:[...TOPICS.general.bank,...TOPICS.pop.bank]};
+let topic=store.get('hive.topic','general');if(!TOPICS[topic])topic='general';
 let custom=store.get('hive.custom','');
 function pickClue(L,avoid){
   const used=new Set(store.get('hive.used',[]));
-  const mine=parse(custom).filter(c=>c.L===L), base=BANK.filter(c=>c.L===L);
+  const mine=parse(custom).filter(c=>c.L===L), base=TOPICS[topic].bank.filter(c=>c.L===L);
   let pool=[...mine,...base].filter(c=>c.q!==avoid);
   let fresh=pool.filter(c=>!used.has(c.q));
   if(!fresh.length){pool.forEach(c=>used.delete(c.q));fresh=pool}
@@ -685,7 +792,7 @@ $('leaveBtn').onclick=()=>{if((role==='host'||(role==='player'&&H))&&!confirm(ro
 let S=null,undo=[],players=new Map(),bIdx=0,hideAns=store.get('hive.hideAns',false),lastHP='';
 const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
 function freshGame(prev){return{code:prev?.code||newCode(),letters:shuffled(),own:'.'.repeat(N),cur:-1,q:'',a:'',arm:0,phase:'pick',buzz:null,locked:[],turn:prev?.nextTurn||(Math.random()<.5?'a':'b'),wins:prev?.wins||{a:0,b:0},win:null,path:[],v:Date.now()}}
-const pub=()=>({letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
+const pub=()=>({topic:TOPICS[topic].name,letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
 function save(){S.v=Date.now();store.set('hive.host',S);send('state',pub(),true);renderHost()}
 function snap(){undo.push(JSON.stringify(S));if(undo.length>60)undo.shift()}
 async function startHost(resume){
@@ -811,6 +918,9 @@ $('nextBtn').onclick=()=>$('bNewGame').click();
 $('lA').onclick=()=>tryBuzz('a','Red (on screen)',S.arm);$('lB').onclick=()=>tryBuzz('b','Blue (on screen)',S.arm);
 addEventListener('keydown',e=>{if(role!=='host'||e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();if(k==='z')tryBuzz('a','Red (keyboard)',S.arm);if(k==='m')tryBuzz('b','Blue (keyboard)',S.arm);if(k==='r')judge(true);if(k==='w')judge(false)});
 $('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('hLink').textContent);toast('Link copied')}catch{toast('Copy the link by hand')}};
+for(const k in TOPICS){const o=document.createElement('option');o.value=k;o.textContent=TOPICS[k].name;$('topicSel').append(o)}
+$('topicSel').value=topic;
+$('topicSel').onchange=()=>{topic=$('topicSel').value;store.set('hive.topic',topic);toast('Topic: '+TOPICS[topic].name);if(S)save()};
 $('bClues').onclick=()=>{$('clueText').value=custom;$('clueModal').classList.remove('hidden');$('clueText').focus()};
 $('clueCancel').onclick=()=>$('clueModal').classList.add('hidden');
 $('clueSave').onclick=()=>{custom=$('clueText').value;store.set('hive.custom',custom);$('clueModal').classList.add('hidden');toast(parse(custom).length+' of your clues saved')};
@@ -930,7 +1040,7 @@ function renderTV(){
   const flood=d.phase==='buzzed'?d.buzz?.t:won?d.win:'';
   document.body.classList.toggle('fa',flood==='a');document.body.classList.toggle('fb',flood==='b');
   const has=d.cur>=0&&!!d.L;
-  $('tvLetter').textContent=d.L||'?';
+  $('tvLetter').textContent=d.L||'?';$('tvTopic').textContent=typeof d.topic==='string'?'Topic: '+d.topic:'';$('tvTopic').classList.toggle('hidden',!d.topic);
   $('tvClue').className='tvletter'+(has&&d.phase!=='buzzed'?'':' hidden');
   const bb=$('tvBuzz');bb.textContent='';
   if(d.phase==='buzzed'&&d.buzz){bb.className='buzzbox '+(d.buzz.t==='b'?'b':'a');const n=document.createElement('b'),sub=document.createElement('span');n.textContent=d.buzz.n;sub.textContent=`rang in first for ${T(d.buzz.t)}`;bb.append(n,sub,cdEl())}
