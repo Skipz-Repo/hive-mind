@@ -250,6 +250,31 @@ body.tvmode main{max-width:1800px}
 #tv .invite img{width:clamp(110px,11vw,180px);height:auto;aspect-ratio:1}
 @media(max-width:900px){#tv{grid-template-columns:minmax(0,1fr)}#tvBoard{max-width:100%}}
 .homebtns .third{flex-basis:100%;display:flex}
+
+/* ---- game-night polish: header question, countdown, cheer ---- */
+#host .clue .q{font:800 clamp(25px,6.4vw,36px)/1.18 Lexend,sans-serif;letter-spacing:-.01em}
+.buzzbox{position:relative}
+.buzzbox.a,.buzzbox.b{padding-left:70px;padding-right:70px}
+.cd{position:absolute;right:10px;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;background:var(--wax);color:var(--ink);border:3px solid var(--ink);font:400 28px/1 "Bowlby One",Impact,sans-serif;display:grid;place-items:center;font-style:normal}
+.cd.up{background:var(--honey);animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-6px) rotate(-8deg)}40%{transform:translateX(6px) rotate(8deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#tv .tvletter{display:flex;align-items:center;gap:22px;font:700 clamp(20px,2.2vw,34px)/1.2 Lexend,sans-serif;color:var(--wax)}
+#tv .tvletter .lt{display:grid;place-items:center;background:var(--ink);color:var(--honey);font-family:"Bowlby One",Impact,sans-serif;line-height:1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);width:clamp(90px,9vw,150px);height:clamp(100px,10vw,166px);font-size:clamp(50px,5.4vw,90px);flex:none}
+#tv .buzzbox.a,#tv .buzzbox.b{min-height:clamp(170px,26vh,300px);padding:22px clamp(100px,10vw,170px) 22px 26px;border-width:6px}
+#tv .buzzbox b{font-size:clamp(48px,6.4vw,110px)}
+#tv .buzzbox span{font-size:clamp(18px,1.9vw,30px);margin-top:10px}
+#tv .cd{right:22px;width:clamp(76px,8vw,130px);height:clamp(76px,8vw,130px);margin-top:calc(clamp(76px,8vw,130px)/-2);font-size:clamp(40px,4.4vw,72px);border-width:5px}
+.cheer{position:fixed;inset:0;z-index:40;overflow:hidden;display:grid;place-content:center;justify-items:center;gap:22px;pointer-events:none;background:var(--honey);animation:cheerbg 2.4s both}
+.cheer .rays{position:absolute;left:50%;top:50%;width:240vmax;height:240vmax;margin:-120vmax;background:repeating-conic-gradient(rgba(255,244,210,.6) 0 12deg,transparent 12deg 24deg);animation:spin 9s linear infinite}
+.cheer .hexL{position:relative;width:170px;height:190px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--red);color:#fff;font:400 96px/1 "Bowlby One",Impact,sans-serif;display:grid;place-items:center;animation:pop .7s cubic-bezier(.2,1.7,.4,1) both}
+.cheer.b .hexL{background:var(--blue)}
+.cheer .word{position:relative;font:400 clamp(46px,13vw,84px)/1 "Bowlby One",Impact,sans-serif;color:var(--ink);text-shadow:4px 4px 0 var(--wax);animation:pop .7s .18s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes cheerbg{0%{opacity:0}7%{opacity:1}84%{opacity:1}100%{opacity:0}}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(-4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.confetti{z-index:45}
+.ans b.grow{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}#hideAns{flex:none;margin-left:auto}
+@media(prefers-reduced-motion:reduce){.cheer .rays,.cheer .hexL,.cheer .word,.cd.up{animation:none}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
 @media(max-width:600px){header{padding:10px 14px;gap:8px;flex-wrap:nowrap}.logo{font-size:18px}.logo svg{width:26px;height:26px}header button{min-height:38px;padding:4px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}.pill{padding:3px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -362,12 +387,7 @@ body.tvmode main{max-width:1800px}
   </div>
   <div class="tvside">
     <div class="score" style="justify-self:start"><div class="cap">Games won</div><span class="coralb" id="tvA">Red 0</span><span class="mintb" id="tvB">Blue 0</span></div>
-    <div class="clue hidden" id="tvClue">
-      <div style="display:flex;gap:14px;align-items:center">
-        <div class="lt" id="tvLetter">?</div>
-        <div class="q" id="tvQ"></div>
-      </div>
-    </div>
+    <div class="tvletter hidden" id="tvClue"><div class="lt" id="tvLetter">?</div><div>Letter in play.<br>The host reads the clue.</div></div>
     <div class="buzzbox hidden" id="tvBuzz"></div>
     <div class="card invite">
       <img id="tvQr" alt="QR code to join this game">
@@ -2901,7 +2921,7 @@ function pickClue(L,avoid){
 /* ---------- sound ---------- */
 let ac;
 function tone(seq){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime+.01;for(const[f,d,ty='triangle',v=.22]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d*.85}}catch{}}
-const SND={a:[[523,.1,'square',.18],[784,.1,'square',.18],[1046,.28,'square',.18]],b:[[392,.1,'square',.18],[587,.1,'square',.18],[784,.28,'square',.18]],ok:[[660,.09],[880,.09],[1320,.32]],no:[[220,.18,'sawtooth',.14],[160,.36,'sawtooth',.14]],win:[[523,.14],[659,.14],[784,.14],[1046,.18],[784,.12],[1046,.6]],open:[[988,.07,'sine',.12],[1318,.12,'sine',.12]],tap:[[700,.05,'sine',.1]]};
+const SND={a:[[523,.1,'square',.18],[784,.1,'square',.18],[1046,.28,'square',.18]],b:[[392,.1,'square',.18],[587,.1,'square',.18],[784,.28,'square',.18]],ok:[[660,.09],[880,.09],[1320,.32]],no:[[220,.18,'sawtooth',.14],[160,.36,'sawtooth',.14]],win:[[523,.14],[659,.14],[784,.14],[1046,.18],[784,.12],[1046,.6]],open:[[988,.07,'sine',.12],[1318,.12,'sine',.12]],tap:[[700,.05,'sine',.1]],time:[[330,.11,'square',.16],[330,.11,'square',.16],[233,.45,'square',.16]]};
 const play=k=>tone(SND[k]);
 function flash(col){const f=$('flash');f.style.background=col;f.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('go')))}
 function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#fff4d2','#0b1f22','#ffd23f'];for(let i=0;i<22;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.background=cols[i%3];e.style.animationDelay=(Math.random()*.9)+'s';const z=12+Math.random()*14;e.style.width=z+'px';e.style.height=z*1.12+'px';c.append(e)}document.body.append(c);setTimeout(()=>c.remove(),4200)}
@@ -2981,7 +3001,7 @@ $('leaveBtn').onclick=()=>{if((role==='host'||(role==='player'&&H))&&!confirm(ro
 let S=null,undo=[],players=new Map(),bIdx=0,hideAns=store.get('hive.hideAns',false),lastHP='';
 const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
 function freshGame(prev){return{code:prev?.code||newCode(),letters:shuffled(),own:'.'.repeat(N),cur:-1,q:'',a:'',arm:0,phase:'pick',buzz:null,locked:[],turn:prev?.nextTurn||(Math.random()<.5?'a':'b'),wins:prev?.wins||{a:0,b:0},win:null,path:[],v:Date.now()}}
-const pub=()=>({q:S.cur>=0?S.q:'',letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
+const pub=()=>({letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
 function save(){S.v=Date.now();store.set('hive.host',S);send('state',pub(),true);renderHost()}
 function snap(){undo.push(JSON.stringify(S));if(undo.length>60)undo.shift()}
 async function startHost(resume){
@@ -3011,6 +3031,31 @@ function hostMsg(sub,d){
     p.seen=Date.now();if(id)players.set(id,p);
     tryBuzz(p.team,p.name,d.arm);
   }
+}
+/* 5-second answer clock: each screen starts it when it sees the buzz */
+const ANS=5;let cdKey='',cdAt=0,cdDone=false,cdLast=-2;
+const cdEl=()=>{const e=document.createElement('i');e.className='cd';return e};
+function cdN(st){
+  if(!st||st.phase!=='buzzed'||!st.buzz){cdKey='';return -1}
+  const k=st.arm+':'+st.buzz.t;if(k!==cdKey){cdKey=k;cdAt=Date.now();cdDone=false}
+  return Math.max(0,Math.ceil(ANS-(Date.now()-cdAt)/1000));
+}
+function paintCd(n){
+  cdLast=n;if(n<0)return;
+  for(const e of document.querySelectorAll('.cd')){e.textContent=n;e.classList.toggle('up',!n)}
+  if(role==='player'&&H?.buzz?.t===me.team){$('buzz').textContent=n||'TIME';$('pStat').textContent=n?"You're in! Answer out loud":"Time's up!"}
+  if(!n&&role==='host')$('hStatus').textContent=`Time's up for ${S.buzz.n}`;
+  if(!n&&role==='tv')$('tvStatus').textContent=`Time's up for ${TV.buzz.n}`;
+}
+setInterval(()=>{
+  const st=role==='host'?S:role==='tv'?TV:role==='player'?H:null,n=cdN(st);
+  if(n!==cdLast)paintCd(n);
+  if(n===0&&!cdDone){cdDone=true;if(role!=='player'||st.buzz.t===me.team){play('time');try{role==='player'&&navigator.vibrate?.(300)}catch{}}}
+},100);
+function cheer(text,L,team){
+  const o=document.createElement('div');o.className='cheer '+(team==='b'?'b':'a');
+  for(const[c,t]of[['rays',''],['hexL',L||'✓'],['word',text]]){const e=document.createElement('div');e.className=c;e.textContent=t;o.append(e)}
+  document.body.append(o);setTimeout(()=>o.remove(),2400);
 }
 function tryBuzz(team,name,arm){
   if(S.phase!=='open'||arm!==S.arm||S.locked.includes(team))return;
@@ -3052,13 +3097,13 @@ function renderHost(){
   const hid=hideAns&&has;$('cA').textContent=has?(hid?'•••••':S.a):'—';$('cA').classList.toggle('dots',hid);$('hideAns').textContent=hideAns?'Show answer':'Hide answer';
   $('clueCard').className='clue'+(S.phase==='buzzed'?(S.buzz.t==='a'?' buzzA':' buzzB'):'');
   const bb=$('buzzBox');bb.textContent='';
-  if(S.phase==='buzzed'){bb.className='buzzbox '+S.buzz.t;const n=document.createElement('b'),sub=document.createElement('span');n.textContent=S.buzz.n;sub.textContent=`rang in first for ${TEAM[S.buzz.t]}`;bb.append(n,sub)}
+  if(S.phase==='buzzed'){bb.className='buzzbox '+S.buzz.t;const n=document.createElement('b'),sub=document.createElement('span');n.textContent=S.buzz.n;sub.textContent=`rang in first for ${TEAM[S.buzz.t]}`;bb.append(n,sub,cdEl())}
   else{bb.className='buzzbox';bb.textContent=S.phase==='open'?(S.locked.length?`Buzzers live for ${TEAM[other(S.locked[0])]} only`:'Buzzers live. Read the clue'):S.phase==='dead'?'Both sides missed. Ask a new question or go back to the board.':won?`${TEAM[S.win]} wins. Games: Red ${S.wins.a}, Blue ${S.wins.b}`:'Buzzers locked'}
   $('bRight').disabled=$('bWrong').disabled=S.phase!=='buzzed';
   $('judgeRow').classList.toggle('hidden',won);$('nextRow').classList.toggle('hidden',!won);
   $('bNewQ').disabled=!has;$('bBack').disabled=!has;$('bUndo').disabled=!undo.length;
   $('lA').disabled=!(S.phase==='open'&&!S.locked.includes('a'));$('lB').disabled=!(S.phase==='open'&&!S.locked.includes('b'));
-  $('host').classList.toggle('asking',has);
+  $('host').classList.toggle('asking',has);paintCd(cdN(S));
   $('host').classList.toggle('inviting',S.phase==='pick'&&!/[ab]/.test(S.own)&&livePlayers().length<2);
 }
 function renderRoster(){
@@ -3115,6 +3160,9 @@ function playerMsg(sub,d){
   if(prev){
     if(d.phase==='open'&&(prev.phase!=='open'||prev.arm!==d.arm)&&!d.locked?.includes(me.team))play('open');
     if(d.phase==='buzzed'&&prev.phase!=='buzzed'){play(d.buzz?.t);if(d.buzz?.t===me.team){flash('#fff4d2');try{navigator.vibrate?.(200)}catch{}}else flash('#0b1f22')}
+    const mineB=prev.phase==='buzzed'&&prev.buzz?.t===me.team;
+    if(mineB&&prev.cur>=0&&d.own[prev.cur]===me.team&&prev.own[prev.cur]!==me.team){if(d.phase!=='won')play('ok');cheer(d.phase==='won'?'YOU WIN!':'CORRECT!',prev.L,me.team);confetti();try{navigator.vibrate?.([80,60,80,60,220])}catch{}}
+    else if(mineB&&d.phase!=='buzzed'&&(d.locked||[]).includes(me.team)){play('no');flash('#0b1f22')}
     if(d.phase==='won'&&prev.phase!=='won'){play(d.win===me.team?'win':'no');if(d.win===me.team)confetti()}
   }
   renderPlayer();
@@ -3137,7 +3185,7 @@ function renderPlayer(){
     case'dead':disc('wait','WAIT');msg='Nobody got that one';break;
     case'won':if(H.win===me.team){disc('won','WON');msg='You made the link!'}else{disc('wait','LOST');msg=`${T(H.win)} made the link`}break;
   }
-  st.textContent=msg;document.body.classList.toggle('plock',H.phase==='open'&&locked);
+  st.textContent=msg;document.body.classList.toggle('plock',H.phase==='open'&&locked);paintCd(cdN(H));
 }
 $('pRetry').onclick=()=>{disconnect();role=null;clearInterval(hb);joinView('player')};
 $('buzz').addEventListener('pointerdown',e=>{e.preventDefault();doBuzz()});
@@ -3198,11 +3246,12 @@ function renderTV(){
   const flood=d.phase==='buzzed'?d.buzz?.t:won?d.win:'';
   document.body.classList.toggle('fa',flood==='a');document.body.classList.toggle('fb',flood==='b');
   const has=d.cur>=0&&!!d.L;
-  $('tvClue').classList.toggle('hidden',!has);$('tvLetter').textContent=d.L||'?';$('tvQ').textContent=typeof d.q==='string'?d.q:'';
-  $('tvClue').className='clue'+(has?'':' hidden')+(d.phase==='buzzed'?(d.buzz?.t==='a'?' buzzA':' buzzB'):'');
+  $('tvLetter').textContent=d.L||'?';
+  $('tvClue').className='tvletter'+(has&&d.phase!=='buzzed'?'':' hidden');
   const bb=$('tvBuzz');bb.textContent='';
-  if(d.phase==='buzzed'&&d.buzz){bb.className='buzzbox '+(d.buzz.t==='b'?'b':'a');const n=document.createElement('b'),sub=document.createElement('span');n.textContent=d.buzz.n;sub.textContent=`rang in first for ${T(d.buzz.t)}`;bb.append(n,sub)}
+  if(d.phase==='buzzed'&&d.buzz){bb.className='buzzbox '+(d.buzz.t==='b'?'b':'a');const n=document.createElement('b'),sub=document.createElement('span');n.textContent=d.buzz.n;sub.textContent=`rang in first for ${T(d.buzz.t)}`;bb.append(n,sub,cdEl())}
   else bb.className='buzzbox hidden';
+  paintCd(cdN(d));
 }
 
 $('goPlay').onclick=()=>joinView('player');
