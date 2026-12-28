@@ -222,3 +222,65 @@ Z|What Z is the first name of "High School Musical" star Efron?|Zac
 Z|What Z is the masked swordsman who leaves his initial as his mark?|Zorro
 Z|What Z is the hornbill adviser in "The Lion King"?|Zazu
 Z|What Z is the Ben Stiller comedy about a male model with a look called Blue Steel?|Zoolander
+A|What A is the tiny Marvel hero played by Paul Rudd?|Ant-Man
+A|What A is Disney's Little Mermaid?|Ariel
+B|What B is the fire-breathing turtle king who kidnaps Princess Peach?|Bowser
+B|What B is the book-loving heroine of "Beauty and the Beast"?|Belle
+C|What C is the killer doll in the "Child's Play" films?|Chucky
+C|What C is the loud-mouthed "South Park" kid named Eric?|Cartman
+D|What D is Disney's flying elephant?|Dumbo
+D|What D is the "Say So" singer with a feline stage name?|Doja Cat
+E|What E is the film alien who wants to phone home?|E.T.
+E|What E is the first name of "Shape of You" singer Sheeran?|Ed
+F|What F is the cartoon about the Griffin family of Quahog?|Family Guy
+F|What F is the first name of nightmare villain Krueger?|Freddy
+G|What G is the fantasy series about the fight for the Iron Throne?|Game of Thrones
+G|What G is the villain with an army of Minions in "Despicable Me"?|Gru
+H|What H is the first name of "Star Wars" smuggler Solo?|Han
+H|What H is the Disney film series about singing students Troy and Gabriella?|High School Musical
+I|What I is the first name of "Luther" actor Elba?|Idris
+J|What J is the pirate captain played by Johnny Depp?|Jack Sparrow
+J|What J is the hitman played by Keanu Reeves who avenges his dog?|John Wick
+K|What K is the first name of "Roar" singer Perry?|Katy
+K|What K is the animated film series about a martial arts bear named Po?|Kung Fu Panda
+L|What L is the first name of "Tomb Raider" heroine Croft?|Lara
+L|What L is the Hawaiian girl who adopts the alien Stitch?|Lilo
+M|What M is the Disney heroine who disguises herself as a soldier to save her father?|Mulan
+M|What M are the small yellow henchmen who love bananas?|Minions
+N|What N is the first name of Harry Potter's classmate Longbottom?|Neville
+N|What N is the 2004 comedy that told us to "Vote for Pedro"?|Napoleon Dynamite
+O|What O is the first name of Black Sabbath frontman Osbourne?|Ozzy
+O|What O is the boy band formed on "The X Factor" in 2010?|One Direction
+P|What P is SpongeBob's starfish best friend?|Patrick
+P|What P is the rapper known as "Mr. Worldwide"?|Pitbull
+Q|What Q is the Netflix makeover show hosted by the Fab Five?|Queer Eye
+R|What R is the beeping blue-and-white droid in "Star Wars"?|R2-D2
+R|What R is the scavenger heroine of the "Star Wars" sequel trilogy?|Rey
+S|What S is the Great Dane who solves mysteries for snacks?|Scooby-Doo
+S|What S is the Netflix series set in Hawkins, Indiana?|Stranger Things
+T|What T is the purple Marvel villain who snaps his fingers?|Thanos
+T|What T is Peter Pan's fairy friend?|Tinker Bell
+U|What U is the TV comedy about a fashion magazine assistant named Betty?|Ugly Betty
+U|What U is the Mark Ronson and Bruno Mars hit of 2014?|Uptown Funk
+V|What V is the glitchy racer in "Wreck-It Ralph"?|Vanellope
+V|What V is the daughter who can turn invisible in "The Incredibles"?|Violet
+W|What W is the first name of the honey-loving bear Pooh?|Winnie
+W|What W is the first name of chemistry teacher White in "Breaking Bad"?|Walter
+Y|What Y is the Beatles song and animated film about an underwater vessel?|Yellow Submarine
+Y|What Y is the prequel series to "The Big Bang Theory"?|Young Sheldon
+Z|What Z is the video call app that boomed in 2020?|Zoom
+Z|What Z is the first name of former One Direction singer Malik?|Zayn
+TS|What TS is the singer of "Shake It Off" and "Anti-Hero"?|Taylor Swift
+HP|What HP is the boy wizard with a lightning-bolt scar?|Harry Potter
+SW|What SW is the film saga set in a galaxy far, far away?|Star Wars
+BP|What BP is the Marvel hero who is king of Wakanda?|Black Panther
+MJ|What MJ is the King of Pop, singer of "Thriller"?|Michael Jackson
+TC|What TC is the star of "Top Gun" and "Mission: Impossible"?|Tom Cruise
+JL|What JL is the singer and actor known as J.Lo?|Jennifer Lopez
+DV|What DV is the Sith Lord in the black helmet?|Darth Vader
+MM|What MM is Disney's most famous cartoon character?|Mickey Mouse
+BB|What BB is the series about a chemistry teacher turned drug lord?|Breaking Bad
+KK|What KK is the reality star who founded the brand Skims?|Kim Kardashian
+SM|What SM is Nintendo's plumber, when given his full "super" title?|Super Mario
+TH|What TH is the actor who played Forrest Gump and voiced Woody?|Tom Hanks
+BE|What BE is the singer of "Bad Guy"?|Billie Eilish

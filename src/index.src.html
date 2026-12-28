@@ -273,6 +273,7 @@ body.tvmode main{max-width:1800px}
 @keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(-4deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .confetti{z-index:45}
+.clue .lt.two{font-size:29px}#tv .tvletter .lt.two{font-size:clamp(36px,3.9vw,64px)}.cheer .hexL.two{font-size:66px}
 .topic{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--wax)}
 .topic button{flex:none;min-height:52px}
 .topic select{flex:1;min-width:0;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:var(--wax);color:var(--ink);font:700 17px Lexend,sans-serif;padding:6px 14px}
@@ -305,7 +306,7 @@ body.tvmode main{max-width:1800px}
     </div>
     <ul class="rules">
       <li>The host opens this page on a laptop or tablet and reads the clues out. Players scan the code with their phones.</li>
-      <li>Every answer starts with the letter on the hex you pick.</li>
+      <li>Every answer starts with the letter on the hex you pick. Two letters, like TK, mean a two-word answer.</li>
       <li>First to buzz answers. A miss hands the other side a free shot.</li>
       <li><b>Red</b> joins left to right ↔, <b>Blue</b> joins top to bottom ↕.</li>
     </ul>
@@ -419,7 +420,7 @@ body.tvmode main{max-width:1800px}
 <div class="modal hidden" id="clueModal">
   <div class="card">
     <h3 style="font-size:24px">Your own clues</h3>
-    <p class="small">One per line: <b>letter | question | answer</b>. Yours are asked before the built-in ones. Saved on this device.</p>
+    <p class="small">One per line: <b>letter | question | answer</b>. Use two letters, like TK, for a two-word answer. Yours are asked before the built-in ones. Saved on this device.</p>
     <textarea id="clueText" placeholder="P | What P is the capital of France? | Paris"></textarea>
     <div class="row"><button class="honey" id="clueSave">Save</button><button id="clueCancel">Cancel</button></div>
   </div>
@@ -592,9 +593,9 @@ Z|What Z is the place where you can visit wild animals in a city?|Zoo
 Z|What Z is the fastener with interlocking teeth on a jacket?|Zip
 Z|What Z is the country whose capital is Harare?|Zimbabwe
 Z|What Z is the belt of twelve star signs, from Aries to Pisces?|Zodiac`;
-const parse=t=>t.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(p=>p.length>=3&&/^[A-Za-z]$/.test(p[0])&&p[1]&&p[2]).map(p=>({L:p[0].toUpperCase(),q:p[1],a:p[2]}));
+const parse=t=>t.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(p=>p.length>=3&&/^[A-Za-z]{1,2}$/.test(p[0])&&p[1]&&p[2]).map(p=>({L:p[0].toUpperCase(),q:p[1],a:p[2]}));
 const CLUES=/*CLUES*/{};
-const TOPICS={general:{name:'General knowledge',bank:parse(BUILTIN)}};
+const TOPICS={general:{name:'General knowledge',bank:parse(BUILTIN+'\n'+(CLUES.general2||''))}};
 for(const[k,name]of[['pop','Pop culture'],['sports','Sports'],['nineties','The 90s'],['food','Food and drink'],['holidays','Holidays']])TOPICS[k]={name,bank:parse(CLUES[k]||'')};
 const SINGLE=Object.keys(TOPICS);
 TOPICS.mix={name:'Mix of everything',bank:SINGLE.flatMap(k=>TOPICS[k].bank)};
@@ -604,6 +605,8 @@ function pickClue(L,avoid){
   const used=new Set(store.get('hive.used',[]));
   const mine=parse(custom).filter(c=>c.L===L), base=TOPICS[topic].bank.filter(c=>c.L===L);
   let pool=[...mine,...base].filter(c=>c.q!==avoid);
+  if(!pool.length&&L.length>1)pool=TOPICS.mix.bank.filter(c=>c.L===L&&c.q!==avoid);
+  if(!pool.length&&L.length>1)pool=TOPICS.mix.bank.filter(c=>c.L===L);
   let fresh=pool.filter(c=>!used.has(c.q));
   if(!fresh.length){pool.forEach(c=>used.delete(c.q));fresh=pool}
   const firstMine=fresh.filter(c=>mine.includes(c));
@@ -637,6 +640,7 @@ function winPath(own,t){
   while(q.length){const i=q.shift();if(isEnd(i)){const p=[];for(let k=i;k!==-1;k=prev.get(k))p.push(k);return p}for(const n of nbrs(i))if(own[n]===t&&!prev.has(n)){prev.set(n,i);q.push(n)}}
   return null;
 }
+const lab=(st,i)=>{const t=st.two&&st.two[i];return typeof t==='string'&&/^[A-Z]{2}$/.test(t)?t:String(st.letters[i]||' ').replace(/[^A-Z ]/g,'?')};
 function drawBoard(svg,st,opts={}){
   const K='#0b1f22',W='#fff4d2',D={a:'#a52a18',b:'#1a37a8'},F=5,o=.6,x1=BW-.6,y1=BH-.6;
   svg.setAttribute('viewBox',`0 0 ${BW.toFixed(1)} ${(BH+2.6).toFixed(1)}`);
@@ -652,11 +656,11 @@ function drawBoard(svg,st,opts={}){
     const pick=opts.interactive&&st.phase==='pick'&&blank,idle=blank&&!cur&&opts.dimIdle&&st.phase!=='pick'&&st.phase!=='x';
     const fill=cur&&blank?'#ffd23f':t==='a'?COL.a:t==='b'?COL.b:idle?'#cfc8ab':W;
     const depth=!blank?2.1:idle?.5:1.3,lift=cur?-2.2:0,sz=HS*.9*(cur?1.08:1),pi=path.indexOf(i);
-    h+=`<g class="hx${pick?' pick':''}${pi>=0?' win':''}" data-i="${i}"${pick?` tabindex="0" role="button" aria-label="Letter ${st.letters[i]}"`:''}>`+
+    h+=`<g class="hx${pick?' pick':''}${pi>=0?' win':''}" data-i="${i}"${pick?` tabindex="0" role="button" aria-label="Letter ${lab(st,i)}"`:''}>`+
       `<polygon points="${hexPts(x,y+depth,sz)}" fill="${blank?K:D[t]}" stroke="${K}" stroke-width=".8" stroke-linejoin="round"/>`+
       `<g class="face" transform="translate(0 ${lift})"${pi>=0?` style="animation-delay:${pi*80}ms"`:''}><polygon points="${hexPts(x,y,sz)}" fill="${fill}" stroke="${K}" stroke-width="${cur?1.3:.8}" stroke-linejoin="round"/>`+
       (pi>=0?`<polygon points="${hexPts(x,y,sz*.74)}" fill="none" stroke="${W}" stroke-width="1" stroke-linejoin="round"/>`:'')+
-      `<text x="${x.toFixed(2)}" y="${(y+(blank?.5:-.7)).toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="${blank?8:6.6}" fill="${blank?K:W}"${idle?' fill-opacity=".45"':''}>${st.letters[i]}</text>`+
+      `<text x="${x.toFixed(2)}" y="${(y+(blank?.5:-.7)).toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="${lab(st,i).length>1?(blank?5.9:5):(blank?8:6.6)}" fill="${blank?K:W}"${idle?' fill-opacity=".45"':''}>${lab(st,i)}</text>`+
       (blank?'':arr(x,y+4.3,ARROW[t],3))+`</g></g>`;
   }
   svg.innerHTML=h;
@@ -695,8 +699,17 @@ $('leaveBtn').onclick=()=>{if((role==='host'||(role==='player'&&H))&&!confirm(ro
 /* =================== HOST =================== */
 let S=null,undo=[],players=new Map(),bIdx=0,hideAns=store.get('hive.hideAns',false),lastHP='';
 const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
-function freshGame(prev){return{code:prev?.code||newCode(),letters:shuffled(),own:'.'.repeat(N),cur:-1,q:'',a:'',arm:0,phase:'pick',buzz:null,locked:[],turn:prev?.nextTurn||(Math.random()<.5?'a':'b'),wins:prev?.wins||{a:0,b:0},win:null,path:[],v:Date.now()}}
-const pub=()=>({topic:TOPICS[topic].name,letters:S.letters,own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?S.letters[S.cur]:'',v:S.v});
+function pickTwo(letters){
+  const used=new Set(store.get('hive.used',[])),by={};
+  for(const c of[...parse(custom),...TOPICS[topic].bank])if(c.L.length===2&&letters.includes(c.L[0]))(by[c.L]=by[c.L]||[]).push(c);
+  const combos=Object.keys(by).map(k=>({k,fresh:by[k].some(c=>!used.has(c.q)),r:Math.random()})).sort((a,b)=>(b.fresh-a.fresh)||(a.r-b.r));
+  const two={},firsts=new Set();
+  for(const{k}of combos){if(Object.keys(two).length>=4)break;if(firsts.has(k[0]))continue;firsts.add(k[0]);two[letters.indexOf(k[0])]=k}
+  return two;
+}
+function freshGame(prev){const g=freshGame0(prev);g.two=pickTwo(g.letters);return g}
+function freshGame0(prev){return{code:prev?.code||newCode(),letters:shuffled(),own:'.'.repeat(N),cur:-1,q:'',a:'',arm:0,phase:'pick',buzz:null,locked:[],turn:prev?.nextTurn||(Math.random()<.5?'a':'b'),wins:prev?.wins||{a:0,b:0},win:null,path:[],v:Date.now()}}
+const pub=()=>({topic:TOPICS[topic].name,letters:S.letters,two:S.two||{},own:S.own,cur:S.cur,arm:S.arm,phase:S.phase,buzz:S.buzz,locked:S.locked,turn:S.turn,wins:S.wins,win:S.win,path:S.path,L:S.cur>=0?lab(S,S.cur):'',v:S.v});
 function save(){S.v=Date.now();store.set('hive.host',S);send('state',pub(),true);renderHost()}
 function snap(){undo.push(JSON.stringify(S));if(undo.length>60)undo.shift()}
 async function startHost(resume){
@@ -749,7 +762,7 @@ setInterval(()=>{
 },100);
 function cheer(text,L,team){
   const o=document.createElement('div');o.className='cheer '+(team==='b'?'b':'a');
-  for(const[c,t]of[['rays',''],['hexL',L||'✓'],['word',text]]){const e=document.createElement('div');e.className=c;e.textContent=t;o.append(e)}
+  for(const[c,t]of[['rays',''],['hexL',L||'✓'],['word',text]]){const e=document.createElement('div');e.className=c+(c==='hexL'&&String(t).length>1?' two':'');e.textContent=t;o.append(e)}
   document.body.append(o);setTimeout(()=>o.remove(),2400);
 }
 function tryBuzz(team,name,arm){
@@ -757,7 +770,7 @@ function tryBuzz(team,name,arm){
   snap();S.phase='buzzed';S.buzz={t:team,n:name};play(team);flash(COL[team]);save();
 }
 function openHex(i,keepQ){
-  snap();S.cur=i;const c=pickClue(S.letters[i],keepQ);S.q=c.q;S.a=c.a;S.locked=[];S.buzz=null;S.arm++;S.phase='open';play('open');save();
+  snap();S.cur=i;const c=pickClue(lab(S,i),keepQ);S.q=c.q;S.a=c.a;S.locked=[];S.buzz=null;S.arm++;S.phase='open';play('open');save();
 }
 function judge(right){
   if(S.phase!=='buzzed')return;snap();
@@ -779,7 +792,7 @@ function renderHost(){
   if(!S)return;
   drawBoard($('hBoard'),S,{interactive:true,dimIdle:true});
   $('sA').textContent='Red '+S.wins.a;$('sB').textContent='Blue '+S.wins.b;
-  const has=S.cur>=0,L=has?S.letters[S.cur]:'',won=S.phase==='won';
+  const has=S.cur>=0,L=has?lab(S,S.cur):'',won=S.phase==='won';
   const st={pick:`${TEAM[S.turn]}, pick a letter`,open:S.locked.length?`${TEAM[S.locked[0]]} missed. ${TEAM[other(S.locked[0])]} can steal`:'Hands on buzzers',buzzed:`${S.buzz?.n} is answering`,dead:`Nobody got ${L}. ${TEAM[S.turn]} still picks`,won:`${TEAM[S.win]} makes the link`}[S.phase];
   const sc=S.phase==='pick'?S.turn:S.phase==='buzzed'?S.buzz.t:won?S.win:'';
   $('hStatus').textContent=st;$('hStatus').className='status'+(won?' big':sc?' s'+sc:'');
@@ -787,7 +800,7 @@ function renderHost(){
   document.body.classList.toggle('fa',flood==='a');document.body.classList.toggle('fb',flood==='b');
   
   if(won&&lastHP&&lastHP!=='won')confetti();lastHP=S.phase;
-  $('cLetter').textContent=has?L:'?';
+  $('cLetter').textContent=has?L:'?';$('cLetter').classList.toggle('two',L.length>1);
   $('cQ').textContent=has?S.q:won?`${TEAM[S.win]} linked both edges of the board. ${TEAM[S.nextTurn||S.turn]} picks first in the next game.`:`Ask ${TEAM[S.turn]} which letter they want, then tap it on the board.`;
   const hid=hideAns&&has;$('cA').textContent=has?(hid?'•••••':S.a):'—';$('cA').classList.toggle('dots',hid);$('hideAns').textContent=hideAns?'Show answer':'Hide answer';
   $('clueCard').className='clue'+(S.phase==='buzzed'?(S.buzz.t==='a'?' buzzA':' buzzB'):'');
@@ -875,7 +888,7 @@ function renderPlayer(){
   drawBoard($('pBoard'),H);
   $('pCode').textContent=`${TEAM[me.team]} ${ARROW[me.team]} · Game ${me.code} · ${H.wins?.[me.team]??0}–${H.wins?.[other(me.team)]??0}`;
   $('pLetter').textContent='';
-  if(H.L){$('pLetter').append('Letter ');const bb=document.createElement('b');bb.textContent=H.L;$('pLetter').append(bb)}else $('pLetter').innerHTML='&nbsp;';
+  if(H.L){$('pLetter').append(H.L.length>1?'Letters ':'Letter ');const bb=document.createElement('b');bb.textContent=H.L;$('pLetter').append(bb)}else $('pLetter').innerHTML='&nbsp;';
   const locked=(H.locked||[]).includes(me.team),T=t=>TEAM[t]||'',mine=H.buzz?.t===me.team;
   let msg='';
   switch(H.phase){
@@ -946,7 +959,7 @@ function renderTV(){
   const flood=d.phase==='buzzed'?d.buzz?.t:won?d.win:'';
   document.body.classList.toggle('fa',flood==='a');document.body.classList.toggle('fb',flood==='b');
   const has=d.cur>=0&&!!d.L;
-  $('tvLetter').textContent=d.L||'?';$('tvTopic').textContent=typeof d.topic==='string'?'Topic: '+d.topic:'';$('tvTopic').classList.toggle('hidden',!d.topic);
+  $('tvLetter').textContent=d.L||'?';$('tvLetter').classList.toggle('two',(d.L||'').length>1);$('tvTopic').textContent=typeof d.topic==='string'?'Topic: '+d.topic:'';$('tvTopic').classList.toggle('hidden',!d.topic);
   $('tvClue').className='tvletter'+(has&&d.phase!=='buzzed'?'':' hidden');
   const bb=$('tvBuzz');bb.textContent='';
   if(d.phase==='buzzed'&&d.buzz){bb.className='buzzbox '+(d.buzz.t==='b'?'b':'a');const n=document.createElement('b'),sub=document.createElement('span');n.textContent=d.buzz.n;sub.textContent=`rang in first for ${T(d.buzz.t)}`;bb.append(n,sub,cdEl())}

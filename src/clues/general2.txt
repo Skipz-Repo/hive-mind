@@ -1,0 +1,20 @@
+NY|What NY is the American city nicknamed the Big Apple?|New York
+SA|What SA is the country whose cities include Cape Town and Johannesburg?|South Africa
+NZ|What NZ is the country that is home to the kiwi bird?|New Zealand
+GB|What GB is the island made up of England, Scotland and Wales?|Great Britain
+BH|What BH is a region of space from which not even light can escape?|Black hole
+MW|What MW is the galaxy that contains our solar system?|Milky Way
+RS|What RS is the sea between Africa and Arabia?|Red Sea
+HK|What HK is the Chinese city whose name means "fragrant harbour"?|Hong Kong
+ET|What ET is the Paris landmark built for the 1889 World's Fair?|Eiffel Tower
+GW|What GW is the ancient barrier built across northern China?|Great Wall
+WH|What WH is the Washington home of the US president?|White House
+PO|What PO is the world's largest ocean?|Pacific Ocean
+LA|What LA is the Californian city that is home to Hollywood?|Los Angeles
+AL|What AL is the US president on the five-dollar bill?|Abraham Lincoln
+NP|What NP is the northernmost point on Earth?|North Pole
+DS|What DS is the salty lake between Israel and Jordan where swimmers float?|Dead Sea
+SL|What SL is the New York statue that holds a torch?|Statue of Liberty
+GC|What GC is the mile-deep gorge carved by the Colorado River?|Grand Canyon
+ME|What ME is the world's highest mountain?|Mount Everest
+LV|What LV is the Nevada city famous for its casinos?|Las Vegas

@@ -118,3 +118,52 @@ Z|What Z is the first name of Morris in "Saved by the Bell"?|Zack
 Z|What Z is the clear malt drink that was a 90s fad?|Zima
 Z|What Z is the 100-megabyte disk drive made by Iomega?|Zip
 Z|What Z is the Cranberries song with the line "in your head"?|Zombie
+A|What A is the Swedish group behind "The Sign"?|Ace of Base
+A|What A is the first name of TV lawyer McBeal?|Ally
+B|What B is the British band behind "Song 2"?|Blur
+B|What B is the purple singing dinosaur of children's TV?|Barney
+C|What C is the rapper behind "Gangsta's Paradise"?|Coolio
+C|What C is the first name of PlayStation's orange marsupial, Bandicoot?|Crash
+D|What D is the screeching way most homes connected to the internet?|Dial-up
+D|What D is the 1994 comedy starring Jim Carrey and Jeff Daniels as dim friends?|Dumb and Dumber
+E|What E is the rapper who asked "My Name Is" in 1999?|Eminem
+E|What E is the first name of Tim Burton's hero with scissors for hands?|Edward
+F|What F is the sitcom about six New Yorkers that began in 1994?|Friends
+F|What F is the sitcom about the Tanner family of San Francisco?|Full House
+G|What G is the 1995 James Bond film that became a hit Nintendo 64 game?|GoldenEye
+G|What G is the 1997 film that won Matt Damon and Ben Affleck an Oscar, "... Will Hunting"?|Good
+H|What H is the surname of the "MC" who wore parachute pants?|Hammer
+H|What H is the 1991 film with Robin Williams as a grown-up Peter Pan?|Hook
+I|What I is the sketch show that launched Jim Carrey, "... Color"?|In Living
+J|What J is the 1995 Robin Williams film about a jungle board game?|Jumanji
+K|What K is the duo who wore their clothes backwards and sang "Jump"?|Kris Kross
+K|What K is the "South Park" kid who dies in almost every episode?|Kenny
+L|What L is the first name of "Titanic" star DiCaprio?|Leonardo
+L|What L is the 1994 Disney film that opens with "Circle of Life"?|Lion King
+M|What M is the 1997 film about secret agents who police aliens?|Men in Black
+M|What M is the 1993 film where Robin Williams poses as a Scottish nanny?|Mrs. Doubtfire
+N|What N is the band whose album "Nevermind" came out in 1991?|Nirvana
+N|What N completes the Fran Drescher sitcom title "The ..."?|Nanny
+P|What P is the 1990 romance starring Julia Roberts and Richard Gere?|Pretty Woman
+P|What P is the first name of "Baywatch" star Anderson?|Pamela
+R|What R is the brand name that became the word for inline skates?|Rollerblade
+R|What R is the sitcom about the blue-collar Conner family?|Roseanne
+S|What S is the cartoon family that got their own series in 1989 and ruled the 90s?|Simpsons
+S|What S is the first name of TV's teenage witch?|Sabrina
+T|What T is the 1997 film that won eleven Oscars?|Titanic
+T|What T is the 1995 film that was the first fully computer-animated feature?|Toy Story
+W|What W is the Spice Girls' debut single?|Wannabe
+W|What W is the surname of Chuck Norris's Texas Ranger?|Walker
+BS|What BS is the pop princess of "Oops!... I Did It Again" fame, who debuted in 1998?|Britney Spears
+WS|What WS is the star of "Men in Black" and "Independence Day"?|Will Smith
+KC|What KC is the Nirvana frontman who died in 1994?|Kurt Cobain
+BC|What BC is the US president elected in 1992?|Bill Clinton
+PD|What PD is the "People's Princess" who died in Paris in 1997?|Princess Diana
+MC|What MC is the child star of "Home Alone"?|Macaulay Culkin
+JS|What JS is the talk show host whose audience chanted "Jerry! Jerry!"?|Jerry Springer
+MT|What MT is the boxer who bit Evander Holyfield's ear in 1997?|Mike Tyson
+TB|What TB is the British prime minister elected in 1997?|Tony Blair
+JR|What JR is the star of "Pretty Woman" and "Notting Hill"?|Julia Roberts
+BG|What BG is the Microsoft boss who became the world's richest man?|Bill Gates
+SD|What SD is the rapper of "Gin and Juice"?|Snoop Dogg
+DR|What DR is the Chicago Bulls rebounder famous for his dyed hair?|Dennis Rodman

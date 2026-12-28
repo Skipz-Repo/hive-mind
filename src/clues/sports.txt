@@ -119,3 +119,63 @@ Z|What Z is the machine that resurfaces an ice rink?|Zamboni
 Z|What Z is the surname of French football great Zinedine?|Zidane
 Z|What Z is the kind of defence that guards an area instead of a player?|Zone
 Z|What Z is the first name of NBA forward Williamson?|Zion
+A|What A is the surname of tennis star Andre, husband of Steffi Graf?|Agassi
+A|What A is a pass that leads directly to a score?|Assist
+B|What B is a sand trap on a golf course?|Bunker
+B|What B is the sport of jabs, hooks and rounds?|Boxing
+C|What C is Boston's NBA team?|Celtics
+C|What C is Dallas's NFL team?|Cowboys
+D|What D is the annual event where pro teams pick new players?|Draft
+D|What D is the sport of springboards and platforms?|Diving
+E|What E is Philadelphia's NFL team?|Eagles
+E|What E is the added period when a knockout soccer match ends level?|Extra time
+F|What F is dropping the football while carrying it?|Fumble
+F|What F is an illegal play punished by the referee?|Foul
+G|What G is what a soccer team scores?|Goal
+G|What G is the Wisconsin city whose NFL team is owned by its fans?|Green Bay
+H|What H is the gathering of players to plan the next play?|Huddle
+H|What H is the protective headgear worn in American football?|Helmet
+I|What I is the first name of Japanese baseball hit king Suzuki?|Ichiro
+I|What I is the part of a baseball diamond inside the bases?|Infield
+J|What J is a quick, straight punch in boxing?|Jab
+J|What J is the Turin football club that plays in black and white stripes?|Juventus
+K|What K is the kick that starts a football game?|Kickoff
+K|What K is New York's NBA team at Madison Square Garden?|Knicks
+L|What L is one full circuit of a track?|Lap
+L|What L is the sled sport ridden feet first?|Luge
+M|What M is the surname of Kansas City quarterback Patrick?|Mahomes
+M|What M is the costumed character who cheers on a team?|Mascot
+N|What N is America's professional football league?|NFL
+N|What N is the surname of golfer Jack, the "Golden Bear"?|Nicklaus
+O|What O is the extra period played when a game ends tied?|Overtime
+O|What O is Baltimore's baseball team?|Orioles
+P|What P is the baseball player who throws to the batter?|Pitcher
+P|What P is New England's NFL team?|Patriots
+R|What R is grabbing the ball after a missed basketball shot?|Rebound
+R|What R is Boston's baseball team?|Red Sox
+S|What S is knocking down all ten pins with one ball?|Strike
+S|What S is the trophy awarded to the NHL champions?|Stanley Cup
+T|What T is bringing the ball carrier to the ground?|Tackle
+T|What T is the small peg that holds a golf ball?|Tee
+U|What U is the women's gymnastics apparatus with two bars at different heights?|Uneven bars
+V|What V is hitting the ball before it bounces in tennis?|Volley
+V|What V is the three-letter name of soccer's video review system?|VAR
+W|What W is Golden State's NBA team?|Warriors
+W|What W is a batter's free pass to first base after four balls?|Walk
+Y|What Y is a golfer's attack of nerves when putting?|Yips
+TK|What TK is a boxing win when the referee stops the fight?|Technical knockout
+HR|What HR is a hit that clears the outfield fence in baseball?|Home run
+WC|What WC is football's biggest tournament, held every four years?|World Cup
+MJ|What MJ is the Chicago Bulls legend who wore number 23?|Michael Jordan
+TB|What TB is the quarterback who won seven Super Bowls?|Tom Brady
+LJ|What LJ is the basketball star nicknamed "King James"?|LeBron James
+SW|What SW is the American tennis great with 23 major singles titles?|Serena Williams
+TW|What TW is the golfer who won the Masters aged 21 in 1997?|Tiger Woods
+PK|What PK is a shot from twelve yards awarded for a foul in the box?|Penalty kick
+FG|What FG is a three-point kick through the uprights?|Field goal
+RM|What RM is the Spanish club that plays at the Bernabéu?|Real Madrid
+MU|What MU is the English club that plays at Old Trafford?|Manchester United
+RC|What RC does a soccer referee show to send a player off?|Red card
+UB|What UB is the Jamaican who holds the 100 metres world record?|Usain Bolt
+FK|What FK is awarded in soccer after a foul outside the box?|Free kick
+BJ|What BJ is Toronto's baseball team?|Blue Jays

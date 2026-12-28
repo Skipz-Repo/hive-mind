@@ -112,3 +112,53 @@ Y|What Y are the orange tubers served candied at Thanksgiving?|Yams
 Z|What Z is the set of twelve animals that names each Chinese New Year?|Zodiac
 Z|What Z is Jack Skellington's ghost dog in "The Nightmare Before Christmas"?|Zero
 Z|What Z is the undead Halloween monster that shuffles and groans?|Zombie
+A|What A is the fruit you bob for at Halloween?|Apple
+A|What A is the yearly celebration of a wedding date?|Anniversary
+B|What B completes the name of Britain's November 5th celebration, "... Night"?|Bonfire
+B|What B is the yearly celebration with a cake and candles?|Birthday
+C|What C is the way Santa enters the house?|Chimney
+C|What C is the Mexican-American celebration on May 5th?|Cinco de Mayo
+D|What D is the Mexican holiday honouring lost loved ones with sugar skulls?|Day of the Dead
+D|What D is the general word for baubles, tinsel and lights?|Decorations
+E|What E is the environmental day held on April 22nd?|Earth Day
+E|What E is the Christian feast on January 6th?|Epiphany
+F|What F is a large celebratory meal?|Feast
+F|What F is the American day on June 14th that honours the Stars and Stripes?|Flag Day
+G|What G is a rope of greenery or tinsel hung as a decoration?|Garland
+G|What G is the sound a turkey makes?|Gobble
+H|What H is the greeting card company with its own channel of Christmas movies?|Hallmark
+H|What H is the autumn gathering of crops, celebrated with a festival?|Harvest
+L|What L is the feeling celebrated on Valentine's Day?|Love
+L|What L is the kind of New Year marked with dragon dances and red envelopes?|Lunar
+M|What M is the hour when the new year begins?|Midnight
+M|What M is the spring day on the first of the month with a pole and ribbons?|May Day
+N|What N is the scene of the manger displayed at Christmas?|Nativity
+N|What N is the name for December 31st?|New Year's Eve
+P|What P are the wrapped gifts under the tree?|Presents
+P|What P is the patron saint of Ireland?|Patrick
+R|What R are the animals that pull Santa's sleigh?|Reindeer
+R|What R is tied in a bow around a gift?|Ribbon
+S|What S is the man in the red suit?|Santa
+S|What S is the surname of the miser visited by three ghosts?|Scrooge
+T|What T is raising a glass at midnight on New Year's Eve?|Toast
+W|What W is the decorative covering on a gift, "... paper"?|Wrapping
+W|What W is the turkey bone two people pull for luck?|Wishbone
+SC|What SC is the man who comes down the chimney on Christmas Eve?|Santa Claus
+NY|What NY do people wish each other a happy one of on January 1st?|New Year
+EB|What EB hides chocolate eggs in the garden?|Easter Bunny
+CT|What CT is the decorated fir in the living room in December?|Christmas tree
+GF|What GF is the Friday before Easter?|Good Friday
+CE|What CE is the night of December 24th?|Christmas Eve
+VD|What VD is the holiday on February 14th?|Valentine's Day
+MD|What MD is the Sunday in May that celebrates mums?|Mother's Day
+FD|What FD is the Sunday in June that celebrates dads?|Father's Day
+SP|What SP is the saint celebrated with parades on March 17th?|Saint Patrick
+PP|What PP is the classic dessert of Thanksgiving dinner?|Pumpkin pie
+JF|What JF is the frosty sprite said to nip at your nose?|Jack Frost
+CC|What CC is the tri-coloured Halloween sweet shaped like a kernel?|Candy corn
+ES|What ES is the day the Easter egg hunt usually happens?|Easter Sunday
+HH|What HH is the spooky attraction full of jump scares?|Haunted house
+SN|What SN is the carol that continues "holy night"?|Silent Night
+MC|What MC is Santa's wife?|Mrs. Claus
+EE|What EE is the painted or chocolate treat hunted in spring?|Easter egg
+CM|What CM is the online shopping day after Thanksgiving weekend?|Cyber Monday

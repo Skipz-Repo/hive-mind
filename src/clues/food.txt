@@ -121,3 +121,58 @@ Z|What Z is the green summer squash also called courgette?|Zucchini
 Z|What Z is the tube-shaped pasta often baked with cheese?|Ziti
 Z|What Z is the grated outer peel of a lemon or orange?|Zest
 Z|What Z is the California wine grape that makes a famous "white" rosé?|Zinfandel
+A|What A is the fruit that keeps the doctor away?|Apple
+A|What A is the green fruit with a large stone, spread on toast?|Avocado
+B|What B is the cured pork served in rashers or strips?|Bacon
+B|What B is the green vegetable that looks like a tiny tree?|Broccoli
+C|What C is the dessert with a biscuit base and a cream cheese filling?|Cheesecake
+C|What C is the hairy brown fruit with white flesh and milk inside?|Coconut
+D|What D is the pastry named after people from Copenhagen's country?|Danish
+D|What D is the bright pink cactus fruit with speckled flesh?|Dragon fruit
+E|What E is the Latin American pastry turnover with a savoury filling?|Empanada
+E|What E is the blossom used to make a sweet cordial?|Elderflower
+F|What F is the soft fruit full of tiny seeds, often dried?|Fig
+F|What F is the thick Italian omelette finished in the oven?|Frittata
+G|What G is the breakfast mix of toasted oats, nuts and honey?|Granola
+G|What G is the Italian style of ice cream?|Gelato
+H|What H is the beef patty in a bun?|Hamburger
+H|What H is the fiery root sauce served with roast beef?|Horseradish
+J|What J is the drink squeezed from fruit?|Juice
+J|What J is the small bean-shaped sugar sweet?|Jelly bean
+K|What K is the fizzy fermented tea?|Kombucha
+K|What K is the dark red bean used in chilli?|Kidney bean
+L|What L is the sour yellow citrus fruit?|Lemon
+L|What L is the flat pasta whose name means "little tongues"?|Linguine
+M|What M is the elbow-shaped pasta baked with cheese?|Macaroni
+M|What M is the fungus with varieties called button and portobello?|Mushroom
+N|What N is the chewy sweet made with nuts and whipped egg white?|Nougat
+N|What N is the seaweed sheet wrapped around sushi rolls?|Nori
+O|What O is the vegetable that makes you cry when you chop it?|Onion
+O|What O is the green pod used to thicken gumbo?|Okra
+P|What P is the flat breakfast cake served in a stack?|Pancake
+P|What P is the cinema snack of exploded corn?|Popcorn
+R|What R is the small peppery red root eaten in salads?|Radish
+R|What R is the grain that feeds half the world?|Rice
+S|What S is the red fruit with its seeds on the outside?|Strawberry
+S|What S is the leafy green that makes Popeye strong?|Spinach
+T|What T is the red fruit used for pasta sauce?|Tomato
+T|What T is sliced bread browned by heat?|Toast
+W|What W is the grain ground into most bread flour?|Wheat
+W|What W is the English county that names a dark, tangy bottled sauce?|Worcestershire
+TK|What TK is the chef behind The French Laundry?|Thomas Keller
+PB|What PB is the nutty spread paired with jelly in a sandwich?|Peanut butter
+FF|What FF are the potato sticks served with burgers?|French fries
+CC|What CC is the classic kind of cookie dotted with chocolate?|Chocolate chip
+GR|What GR is the sweary British chef of "Hell's Kitchen"?|Gordon Ramsay
+JC|What JC is the American TV chef who taught the nation French cooking?|Julia Child
+BB|What BB are the tinned legumes in tomato sauce eaten on toast in Britain?|Baked beans
+SP|What SP is the orange-fleshed tuber baked into fries and pies?|Sweet potato
+FT|What FT is bread dipped in egg and fried for breakfast?|French toast
+PP|What PP is the spiced orange dessert of Thanksgiving?|Pumpkin pie
+OJ|What OJ is the citrus drink poured at breakfast?|Orange juice
+CS|What CS is the salad of romaine, croutons and parmesan?|Caesar salad
+FC|What FC is the crispy dish that made Colonel Sanders famous?|Fried chicken
+KL|What KL is the citrus that flavours a famous Florida pie?|Key lime
+HB|What HB are the crispy shredded potatoes served at breakfast?|Hash browns
+GC|What GC is the toasted sandwich often served with tomato soup?|Grilled cheese
+RB|What RB is the sweet fizzy drink used in a float?|Root beer
