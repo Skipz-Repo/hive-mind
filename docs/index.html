@@ -203,10 +203,10 @@ body.fa #host .card,body.fb #host .card{box-shadow:var(--sh)}
 .me{display:grid;gap:1px;background:var(--wax);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 16px 6px;box-shadow:0 4px 0 var(--ink);transform:rotate(-2deg)}
 .me b{font:400 19px/1.1 "Bowlby One",Impact,sans-serif}
 .me span{font-size:13px;font-weight:700}
-#pBoard{max-width:min(220px,17vh);background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+#pBoard{max-width:min(88vw,340px,29vh);background:none;border:0;border-radius:0;padding:0;box-shadow:none}
 .pstat{font:700 clamp(21px,6vw,30px)/1.15 Lexend,sans-serif;min-height:2.3em;align-self:center}
 #pRetry{background:var(--wax)}
-#buzz{width:min(70vw,31vh,340px);touch-action:manipulation;user-select:none;-webkit-user-select:none;font-size:clamp(40px,13vw,60px);opacity:1}
+#buzz{width:min(70vw,27vh,340px);touch-action:manipulation;user-select:none;-webkit-user-select:none;font-size:clamp(40px,13vw,60px);opacity:1}
 #buzz:disabled{opacity:1;background:transparent;color:var(--wax);border:5px dashed var(--wax);box-shadow:none;transform:translateY(10px)}
 #buzz[data-s=lock]{font-size:clamp(26px,8.4vw,40px)}
 #buzz[data-s=you]{background:var(--honey);color:var(--ink);border:6px solid var(--ink);box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(255,244,210,.7);animation:ring 1s ease-out infinite}
@@ -2999,12 +2999,13 @@ function connect(code,bIdx,handlers){
       c.on('connect',()=>{clearTimeout(fail);cli=c;setNet('on','Live');c.subscribe(base+'/#',{qos:1});if(!settled){settled=true;res(i)}handlers.up&&handlers.up()});
       c.on('reconnect',()=>setNet('','Reconnecting…'));
       c.on('offline',()=>setNet('bad','Offline'));
-      c.on('message',(t,p)=>{let d;try{d=JSON.parse(p.toString())}catch{return}onMsg(t.slice(base.length+1),d)});
+      c.on('message',(t,p)=>{let d;try{d=JSON.parse(p.toString())}catch{return}const go=()=>onMsg(t.slice(base.length+1),d);LAG?setTimeout(go,LAG):go()});
     };
     tryOne();
   });
 }
-const send=(sub,d,retain=false)=>{try{cli&&cli.connected&&cli.publish(base+'/'+sub,JSON.stringify(d),{qos:1,retain})}catch{}};
+const LAG=params.get('broker')?(+params.get('lag')||0):0; /* test only: fake a slow connection */
+const send=(sub,d,retain=false)=>{const go=()=>{try{cli&&cli.connected&&cli.publish(base+'/'+sub,JSON.stringify(d),{qos:sub==='buzz'||sub==='ping'||sub==='pong'?0:1,retain})}catch{}};LAG?setTimeout(go,LAG):go()};
 function disconnect(){try{cli&&cli.end(true)}catch{}cli=null;setNet('','Offline')}
 
 /* ---------- views ---------- */
@@ -3046,14 +3047,17 @@ function hostMsg(sub,d){
   if(sub==='hello'&&d.tv){send('state',pub(),true);return}
   if(sub==='hello'||sub==='bye'){
     const id=String(d.pid||'').slice(0,20);if(!id)return;
-    if(sub==='bye')players.delete(id);else players.set(id,{name:String(d.name||'Player').slice(0,16),team:d.team==='b'?'b':'a',seen:Date.now()});
+    if(sub==='bye')players.delete(id);else players.set(id,{name:String(d.name||'Player').slice(0,16),team:d.team==='b'?'b':'a',seen:Date.now(),rtt:players.get(id)?.rtt});
     if(sub==='hello'&&d.need)send('state',pub(),true);
     renderRoster();
+  }else if(sub==='ping'){
+    const id=String(d.pid||'').slice(0,20),p=players.get(id);if(p&&typeof d.rtt==='number')p.rtt=Math.min(4000,Math.max(0,d.rtt));
+    send('pong',{pid:id,t0:d.t0,th:Date.now()});
   }else if(sub==='buzz'){
     const id=String(d.pid||'').slice(0,20);
     const p=players.get(id)||{name:String(d.name||'Player').slice(0,16),team:d.team==='b'?'b':'a'};
     p.seen=Date.now();if(id)players.set(id,p);
-    tryBuzz(p.team,p.name,d.arm);
+    tryBuzz(p.team,p.name,d.arm,d.ht);
   }
 }
 /* 5-second answer clock: each screen starts it when it sees the buzz */
@@ -3081,9 +3085,29 @@ function cheer(text,L,team){
   for(const[c,t]of[['rays',''],['hexL',L||'✓'],['word',text]]){const e=document.createElement('div');e.className=c+(c==='hexL'&&String(t).length>1?' two':'');e.textContent=t;o.append(e)}
   document.body.append(o);setTimeout(()=>o.remove(),2400);
 }
-function tryBuzz(team,name,arm){
+/* First buzz: each phone measures its delay to the host and stamps its buzz with the host's clock,
+   so the host can rank presses by when they happened, not by when they arrived. */
+let pend=null;
+function tryBuzz(team,name,arm,ht){
   if(S.phase!=='open'||arm!==S.arm||S.locked.includes(team))return;
-  snap();S.phase='buzzed';S.buzz={t:team,n:name};play(team);flash(COL[team]);save();
+  const now=Date.now(),at=typeof ht==='number'&&ht<=now+40&&ht>=now-1500?ht:now;
+  if(pend&&pend.arm!==arm){clearTimeout(pend.timer);pend=null}
+  if(!pend)pend={arm,list:[],timer:0};
+  if(pend.list.some(b=>b.team===team))return;
+  pend.list.push({team,name,at});
+  const o=other(team);
+  if(S.locked.includes(o)||pend.list.length>1){clearTimeout(pend.timer);settleBuzz();return}
+  if(pend.list.length===1){
+    const lag=Math.max(0,...livePlayers().filter(p=>p.team===o).map(p=>p.rtt||0))/2;
+    pend.timer=setTimeout(settleBuzz,Math.min(700,Math.max(150,lag+120)));
+  }
+}
+function settleBuzz(){
+  const p=pend;pend=null;if(!p||S.phase!=='open'||p.arm!==S.arm)return;
+  p.list.sort((x,y)=>x.at-y.at);const w=p.list[0],l=p.list[1];
+  snap();S.phase='buzzed';S.buzz={t:w.team,n:w.name};
+  S.margin=l?`${Math.max(.01,(l.at-w.at)/1000).toFixed(2)}s ahead of ${l.name}`:'';
+  play(w.team);flash(COL[w.team]);save();
 }
 function openHex(i,keepQ){
   snap();S.cur=i;const c=pickClue(lab(S,i),keepQ);S.q=c.q;S.a=c.a;S.locked=[];S.buzz=null;S.arm++;S.phase='open';play('open');save();
@@ -3121,7 +3145,7 @@ function renderHost(){
   const hid=hideAns&&has;$('cA').textContent=has?(hid?'•••••':S.a):'—';$('cA').classList.toggle('dots',hid);$('hideAns').textContent=hideAns?'Show answer':'Hide answer';
   $('clueCard').className='clue'+(S.phase==='buzzed'?(S.buzz.t==='a'?' buzzA':' buzzB'):'');
   const bb=$('buzzBox');bb.textContent='';
-  if(S.phase==='buzzed'){bb.className='buzzbox '+S.buzz.t;const n=document.createElement('b'),sub=document.createElement('span');n.textContent=S.buzz.n;sub.textContent=`rang in first for ${TEAM[S.buzz.t]}`;bb.append(n,sub,cdEl())}
+  if(S.phase==='buzzed'){bb.className='buzzbox '+S.buzz.t;const n=document.createElement('b'),sub=document.createElement('span');n.textContent=S.buzz.n;sub.textContent=S.margin?`rang in first, ${S.margin}`:`rang in first for ${TEAM[S.buzz.t]}`;bb.append(n,sub,cdEl())}
   else{bb.className='buzzbox';bb.textContent=S.phase==='open'?(S.locked.length?`Buzzers live for ${TEAM[other(S.locked[0])]} only`:'Buzzers live. Read the clue'):S.phase==='dead'?'Both sides missed. Ask a new question or go back to the board.':won?`${TEAM[S.win]} wins. Games: Red ${S.wins.a}, Blue ${S.wins.b}`:'Buzzers locked'}
   $('bRight').disabled=$('bWrong').disabled=S.phase!=='buzzed';
   $('judgeRow').classList.toggle('hidden',won);$('nextRow').classList.toggle('hidden',!won);
@@ -3176,13 +3200,14 @@ async function startPlayer(){
   role='player';H=null;myArm=-1;show('player');renderPlayer();
   $('pMe').textContent=name;$('pCode').textContent=`${TEAM[me.team]} ${ARROW[me.team]} · Game ${code}`;$('pRetry').classList.add('hidden');
   document.body.classList.add(me.team==='a'?'pa':'pb',me.team==='a'?'fa':'fb');
-  const r=await connect(code,+params.get('b')||0,{msg:playerMsg,up:hello});
+  const r=await connect(code,+params.get('b')||0,{msg:playerMsg,up:()=>{hello();startClock()}});
   if(r===false){$('pStat').textContent="Can't reach the buzzer server. Check your connection and rejoin."}
   hello(true);clearInterval(hb);hb=setInterval(()=>hello(!H),10000);
   setTimeout(()=>{if(role==='player'&&!H&&me.code===code&&netOk){$('pStat').textContent=`No game found for ${code}. Check the code on the host screen.`;$('pRetry').classList.remove('hidden')}},7000);
 }
 function hello(need){send('hello',{pid:me.pid,name:me.name,team:me.team,need:!!need})}
 function playerMsg(sub,d){
+  if(role==='player'&&sub==='pong'){pong(d);return}
   if(role!=='player'||sub!=='state'||!d||typeof d!=='object'||typeof d.letters!=='string')return;
   if(H&&d.v<H.v)return;
   const prev=H;H=d;
@@ -3219,9 +3244,17 @@ function renderPlayer(){
 $('pRetry').onclick=()=>{disconnect();role=null;clearInterval(hb);joinView('player')};
 $('buzz').addEventListener('pointerdown',e=>{e.preventDefault();doBuzz()});
 $('buzz').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();doBuzz()}});
+let clk=null,clkTimer=0;
+const ping=()=>{if(role==='player')send('ping',{pid:me.pid,t0:Date.now(),rtt:clk?clk.rtt:undefined})};
+function pong(d){
+  if(!d||d.pid!==me.pid||typeof d.t0!=='number'||typeof d.th!=='number')return;
+  const t1=Date.now(),rtt=t1-d.t0;if(rtt<0||rtt>5000)return;
+  if(!clk||rtt<=clk.rtt||t1-clk.when>45000)clk={off:d.th-(d.t0+t1)/2,rtt,when:t1};
+}
+function startClock(){clearInterval(clkTimer);clk=null;let n=0;const burst=setInterval(()=>{ping();if(++n>=5)clearInterval(burst)},400);clkTimer=setInterval(ping,7000)}
 function doBuzz(){
   if(!H||H.phase!=='open'||myArm===H.arm||(H.locked||[]).includes(me.team))return;
-  myArm=H.arm;send('buzz',{pid:me.pid,name:me.name,team:me.team,arm:H.arm,t:Date.now()});
+  myArm=H.arm;send('buzz',{pid:me.pid,name:me.name,team:me.team,arm:H.arm,ht:clk?Date.now()+clk.off:undefined});
   play('tap');try{navigator.vibrate?.(60)}catch{}renderPlayer();
 }
 addEventListener('pagehide',()=>{if(role==='player')send('bye',{pid:me.pid})});
