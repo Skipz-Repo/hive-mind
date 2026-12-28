@@ -1,0 +1,121 @@
+A|What A is the boxer who said he would "float like a butterfly, sting like a bee"?|Ali
+A|What A is the sport of shooting arrows at a target?|Archery
+A|What A is a tennis serve the opponent cannot touch?|Ace
+A|What A is the Georgia city that hosts the Masters golf tournament?|Augusta
+A|What A is the London football club nicknamed the Gunners?|Arsenal
+B|What B is the sport of pitchers, bats and home runs?|Baseball
+B|What B is the surname of Jamaican sprint legend Usain?|Bolt
+B|What B is the racket sport played with a shuttlecock?|Badminton
+B|What B is a golf score of one under par?|Birdie
+B|What B is the surname of quarterback Tom, winner of seven Super Bowls?|Brady
+C|What C is the bat-and-ball sport with wickets and overs?|Cricket
+C|What C is the winter sport of sliding stones and sweeping ice?|Curling
+C|What C is the person who carries a golfer's clubs?|Caddie
+C|What C is the home city of the Bulls and the Cubs?|Chicago
+C|What C is the surname of Warriors three-point star Stephen?|Curry
+D|What D is the pub sport where you aim for the bullseye?|Darts
+D|What D is bouncing a basketball as you move?|Dribble
+D|What D is the athletics contest made up of ten events?|Decathlon
+D|What D is the Los Angeles baseball team?|Dodgers
+D|What D is the surname of Serbian tennis champion Novak?|Djokovic
+E|What E is a golf score of two under par?|Eagle
+E|What E is the name for Olympic sports on horseback?|Equestrian
+E|What E is the area of the field where a touchdown is scored?|End zone
+E|What E is the Liverpool football club nicknamed the Toffees?|Everton
+E|What E is the American TV network devoted to sports, home of SportsCenter?|ESPN
+F|What F is the sport fought with foils and sabres?|Fencing
+F|What F is the surname of Swiss tennis great Roger?|Federer
+F|What F is the motor racing series made up of Grands Prix?|Formula One
+F|What F is an unopposed basketball shot awarded after a foul?|Free throw
+F|What F is the world governing body of football?|FIFA
+G|What G is the sport of drivers, irons and putters?|Golf
+G|What G is the sport of Simone Biles?|Gymnastics
+G|What G is the only soccer player allowed to handle the ball?|Goalkeeper
+G|What G is the surname of ice hockey's "Great One", Wayne?|Gretzky
+G|What G is the name for winning all four tennis majors in one year?|Grand Slam
+H|What H is the sport played with sticks and a puck?|Hockey
+H|What H is the track race where runners jump barriers?|Hurdles
+H|What H is three goals by one player in one game?|Hat-trick
+H|What H is the trophy for the best player in college football?|Heisman
+H|What H is the surname of British Formula One champion Lewis?|Hamilton
+I|What I is one of the nine periods of a baseball game?|Inning
+I|What I is the triathlon brand with a 2.4-mile swim, 112-mile ride and a marathon?|Ironman
+I|What I is the US city famous for its 500-mile car race?|Indianapolis
+I|What I is a pass caught by the defence in American football?|Interception
+I|What I is the long-distance sled dog race across Alaska?|Iditarod
+J|What J is the Japanese martial art of throws and holds?|Judo
+J|What J is the surname of Chicago Bulls legend Michael?|Jordan
+J|What J is the spear thrown in athletics?|Javelin
+J|What J is the rider of a racehorse?|Jockey
+J|What J is the numbered shirt a player wears?|Jersey
+K|What K is the martial art whose name means "empty hand"?|Karate
+K|What K is the first name of Lakers legend Bryant?|Kobe
+K|What K is a boxing win when the opponent cannot get up?|Knockout
+K|What K is the small paddled boat used in Olympic slalom?|Kayak
+K|What K is the US state whose Derby is run at Churchill Downs?|Kentucky
+L|What L is the Los Angeles basketball team in purple and gold?|Lakers
+L|What L is the first name of basketball superstar James?|LeBron
+L|What L is the sport played with a netted stick?|Lacrosse
+L|What L is the tennis word for a score of zero?|Love
+L|What L is the English football club that plays at Anfield?|Liverpool
+M|What M is the 26.2-mile running race?|Marathon
+M|What M is the surname of Argentine football star Lionel?|Messi
+M|What M is a do-over shot in a friendly round of golf?|Mulligan
+M|What M is the Argentine legend who scored the "Hand of God" goal?|Maradona
+M|What M is the gold, silver or bronze prize at the Olympics?|Medal
+N|What N is the top professional basketball league in the USA?|NBA
+N|What N is the surname of Spanish "King of Clay" Rafael?|Nadal
+N|What N is stretched across the middle of a tennis court?|Net
+N|What N is America's top stock car racing series?|NASCAR
+N|What N is the sportswear brand with the swoosh logo?|Nike
+O|What O is the global games held every four years under five rings?|Olympics
+O|What O is the soccer rule about being behind the last defender?|Offside
+O|What O is the pole a rower pulls?|Oar
+O|What O is the surname of Japanese two-way baseball star Shohei?|Ohtani
+O|What O is the surname of seven-foot basketball giant Shaquille?|O'Neal
+P|What P is a kick from the spot awarded after a foul in the box?|Penalty
+P|What P is the Brazilian legend who won three World Cups?|Pelé
+P|What P is the surname of swimmer Michael, winner of 23 Olympic golds?|Phelps
+P|What P is the golf club used on the green?|Putter
+P|What P is the sport played on horseback with mallets?|Polo
+Q|What Q is the player who throws the passes in American football?|Quarterback
+Q|What Q is the tournament round played by the last eight?|Quarterfinal
+Q|What Q is the country that hosted the 2022 football World Cup?|Qatar
+Q|What Q is the session that decides the starting grid in Formula One?|Qualifying
+R|What R is the sport of scrums and tries, played with an oval ball?|Rugby
+R|What R is the surname of Portuguese football star Cristiano?|Ronaldo
+R|What R is the official with the whistle?|Referee
+R|What R is a race where team-mates pass a baton?|Relay
+R|What R is the cowboy contest of bull riding and roping?|Rodeo
+S|What S is the first name of tennis champion Williams, winner of 23 major singles titles?|Serena
+S|What S is the championship game of the NFL?|Super Bowl
+S|What S is Japan's sport of giant wrestlers in a ring?|Sumo
+S|What S is the basketball shot where a player jumps and jams the ball through the hoop?|Slam dunk
+S|What S is the sport of riding ocean waves on a board?|Surfing
+T|What T is the racket sport played at Wimbledon?|Tennis
+T|What T is a six-point score in American football?|Touchdown
+T|What T is the nickname of golfer Woods?|Tiger
+T|What T is the race that combines swimming, cycling and running?|Triathlon
+T|What T is the cycling race whose leader wears a yellow jersey?|Tour de France
+U|What U is the official behind home plate in baseball?|Umpire
+U|What U is an upward punch in boxing?|Uppercut
+U|What U is the mixed martial arts organisation that fights in an octagon?|UFC
+U|What U is the competitor nobody expects to win?|Underdog
+V|What V is the sport of spikes and digs over a high net?|Volleyball
+V|What V is the gymnastics event where athletes spring over a table?|Vault
+V|What V is the first name of Serena Williams's older sister?|Venus
+V|What V is Minnesota's NFL team?|Vikings
+V|What V is the banked arena for track cycling?|Velodrome
+W|What W is the tennis major played on grass in London?|Wimbledon
+W|What W is the combat sport of pins and takedowns?|Wrestling
+W|What W is the championship series of Major League Baseball?|World Series
+W|What W is the set of three stumps in cricket?|Wicket
+W|What W is the ball game played by teams in a swimming pool?|Water polo
+Y|What Y is New York's baseball team in pinstripes?|Yankees
+Y|What Y is the colour of a soccer referee's caution card?|Yellow
+Y|What Y is the kind of boat raced in the America's Cup?|Yacht
+Y|What Y is the unit used to measure an American football field?|Yard
+Z|What Z is the machine that resurfaces an ice rink?|Zamboni
+Z|What Z is the surname of French football great Zinedine?|Zidane
+Z|What Z is the kind of defence that guards an area instead of a player?|Zone
+Z|What Z is the first name of NBA forward Williamson?|Zion

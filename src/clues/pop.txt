@@ -1,0 +1,224 @@
+A|What A is the James Cameron film set on the moon Pandora?|Avatar
+A|What A is the British singer of "Hello" and "Rolling in the Deep"?|Adele
+A|What A is the Marvel superhero team that includes Iron Man and Thor?|Avengers
+A|What A is the Disney hero who finds a genie in a lamp?|Aladdin
+B|What B is the Dark Knight who protects Gotham City?|Batman
+B|What B is the "Single Ladies" singer who started out in Destiny's Child?|Beyoncé
+B|What B is the doll played by Margot Robbie in a 2023 hit film?|Barbie
+B|What B is the Liverpool band of John, Paul, George and Ringo?|Beatles
+C|What C is the band fronted by Chris Martin, known for "Yellow"?|Coldplay
+C|What C is Han Solo's furry Wookiee co-pilot?|Chewbacca
+C|What C is the fairy-tale heroine who loses a glass slipper?|Cinderella
+C|What C is the one-name singer of "Believe"?|Cher
+D|What D is the Canadian rapper behind "Hotline Bling"?|Drake
+D|What D is the headmaster of Hogwarts?|Dumbledore
+D|What D is the entertainment company whose mascot is Mickey Mouse?|Disney
+D|What D is the forgetful blue fish in "Finding Nemo"?|Dory
+E|What E is the queen with ice powers in "Frozen"?|Elsa
+E|What E is the rapper also known as Slim Shady?|Eminem
+E|What E is the singer known as the King of Rock and Roll?|Elvis
+E|What E is a small picture, like a smiley face, used in text messages?|Emoji
+F|What F is the sitcom about six pals who hang out at Central Perk?|Friends
+F|What F is the battle royale video game famous for its dances?|Fortnite
+F|What F is the Disney film that features the song "Let It Go"?|Frozen
+F|What F is the hobbit who carries the One Ring to Mordor?|Frodo
+G|What G is the grey wizard in "The Lord of the Rings"?|Gandalf
+G|What G is the music award shaped like an old gramophone?|Grammy
+G|What G is the giant monster of Japanese cinema who stomps through Tokyo?|Godzilla
+G|What G is the creature who calls the One Ring "my precious"?|Gollum
+H|What H is the school for witches and wizards attended by Harry Potter?|Hogwarts
+H|What H is the green Marvel giant that Bruce Banner turns into?|Hulk
+H|What H is the hip-hop stage musical about an American founding father?|Hamilton
+H|What H is the Simpson dad who says "D'oh!"?|Homer
+I|What I is the photo-sharing app owned by Meta?|Instagram
+I|What I is the Christopher Nolan film about dreams within dreams?|Inception
+I|What I is the Pixar family of superheroes in red suits?|Incredibles
+I|What I is the Apple smartphone first released in 2007?|iPhone
+J|What J is the clown-faced arch-enemy of Batman?|Joker
+J|What J is the 1975 Steven Spielberg film about a great white shark?|Jaws
+J|What J is the film about a board game that comes to life?|Jumanji
+J|What J is a lightsaber-wielding knight in "Star Wars"?|Jedi
+K|What K is the frog who leads the Muppets?|Kermit
+K|What K is the surname of reality TV sisters Kim, Khloé and Kourtney?|Kardashian
+K|What K is the first name of the heroine of "The Hunger Games"?|Katniss
+K|What K is singing along to a backing track with the lyrics on a screen?|Karaoke
+L|What L is the Danish toy brick with its own hit movies?|Lego
+L|What L is Mario's taller brother, who wears green?|Luigi
+L|What L is the Disney film about a cub named Simba?|Lion King
+L|What L is the "Poker Face" and "Bad Romance" singer?|Lady Gaga
+M|What M is the blocky building game with Creepers?|Minecraft
+M|What M is the "Like a Virgin" singer known as the Queen of Pop?|Madonna
+M|What M is Nintendo's moustached plumber in a red cap?|Mario
+M|What M is the 1999 film where Neo chooses between a red pill and a blue pill?|Matrix
+N|What N is the streaming service behind "Stranger Things"?|Netflix
+N|What N is the lost clownfish in a Pixar film?|Nemo
+N|What N is the Japanese company that makes the Switch console?|Nintendo
+N|What N is Kurt Cobain's band, known for "Smells Like Teen Spirit"?|Nirvana
+O|What O is the golden statuette handed out at the Academy Awards?|Oscar
+O|What O is the snowman who likes warm hugs in "Frozen"?|Olaf
+O|What O is the first name of talk show host Winfrey?|Oprah
+O|What O is the 2023 Christopher Nolan film about the father of the atomic bomb?|Oppenheimer
+P|What P is the yellow electric mouse who travels with Ash?|Pikachu
+P|What P is the animation studio that made "Toy Story"?|Pixar
+P|What P is the singer of "Purple Rain"?|Prince
+P|What P is the yellow arcade character who eats dots and runs from ghosts?|Pac-Man
+Q|What Q is the band fronted by Freddie Mercury?|Queen
+Q|What Q is the broomstick sport played in the Harry Potter stories?|Quidditch
+Q|What Q is the first name of film director Tarantino?|Quentin
+Q|What Q is the chess opening that names a Netflix series starring Anya Taylor-Joy?|Queen's Gambit
+R|What R is the "Umbrella" singer from Barbados?|Rihanna
+R|What R is the boxer played by Sylvester Stallone?|Rocky
+R|What R is the Pixar film about a rat who becomes a chef in Paris?|Ratatouille
+R|What R is the online platform where players build and play each other's games?|Roblox
+S|What S is the green ogre who lives in a swamp?|Shrek
+S|What S is the Swedish music streaming app with a green logo?|Spotify
+S|What S is the cartoon family that lives in Springfield?|Simpsons
+S|What S is the hero whose secret identity is Clark Kent?|Superman
+T|What T is the app known for short dance and lip-sync videos?|TikTok
+T|What T is the 1997 film in which Jack and Rose meet on a doomed ship?|Titanic
+T|What T is the Marvel god of thunder who carries a hammer?|Thor
+T|What T is the puzzle video game of falling blocks?|Tetris
+U|What U is the R&B singer of "Yeah!"?|Usher
+U|What U is the Pixar film in which a house floats away on balloons?|Up
+U|What U is the sea witch in "The Little Mermaid"?|Ursula
+U|What U is the card game where you shout its name when you have one card left?|Uno
+V|What V is the dark wizard known as He Who Must Not Be Named?|Voldemort
+V|What V is the masked "Star Wars" villain who says "I am your father"?|Vader
+V|What V is the Marvel alien symbiote played by Tom Hardy?|Venom
+V|What V is the fashion magazine long edited by Anna Wintour?|Vogue
+W|What W is the X-Men hero with metal claws?|Wolverine
+W|What W is the Addams Family daughter who got her own Netflix series?|Wednesday
+W|What W is the African nation that is home to Black Panther?|Wakanda
+W|What W is the musical about the witches of Oz, featuring "Defying Gravity"?|Wicked
+Y|What Y is the small green Jedi master who speaks in a backwards way?|Yoda
+Y|What Y is the video site where creators ask you to like and subscribe?|YouTube
+Y|What Y is the green dinosaur that Mario rides?|Yoshi
+Y|What Y is the Kevin Costner ranch drama named after a national park?|Yellowstone
+Z|What Z is the princess in Nintendo's "Legend of" games?|Zelda
+Z|What Z is the star of "Euphoria" who plays MJ in the Spider-Man films?|Zendaya
+Z|What Z is the Disney film about a rabbit police officer in a city of animals?|Zootopia
+Z|What Z is an undead creature, like those in "The Walking Dead"?|Zombie
+A|What A is the first name of "Thank U, Next" singer Grande?|Ariana
+A|What A is the DC hero and king of Atlantis played by Jason Momoa?|Aquaman
+A|What A is the spooky family headed by Gomez and Morticia?|Addams
+A|What A is the mobile game where you catapult birds at green pigs?|Angry Birds
+A|What A is the Swedish group behind "Dancing Queen"?|Abba
+B|What B is the Australian cartoon about a blue heeler puppy?|Bluey
+B|What B is the first name of space ranger Lightyear in "Toy Story"?|Buzz
+B|What B is the surname of "Baby" singer Justin?|Bieber
+B|What B is the skateboarding Simpson son?|Bart
+B|What B is the surname of British secret agent 007?|Bond
+C|What C is the "Friends" character with the surname Bing?|Chandler
+C|What C is the villain who wants a coat made of Dalmatian puppies?|Cruella
+C|What C is the rapper behind "Bodak Yellow"?|Cardi B
+C|What C is the mobile game where you match rows of sweets?|Candy Crush
+C|What C is the feline burglar also known as Selina Kyle?|Catwoman
+D|What D is the wise-cracking Marvel mercenary played by Ryan Reynolds?|Deadpool
+D|What D is the British singer of "Levitating" and "New Rules"?|Dua Lipa
+D|What D is the house-elf freed by a sock in the Harry Potter stories?|Dobby
+D|What D is Shrek's talkative sidekick, voiced by Eddie Murphy?|Donkey
+D|What D is the Mother of Dragons in "Game of Thrones"?|Daenerys
+E|What E is the red furry monster on "Sesame Street"?|Elmo
+E|What E is the Disney film with the song "We Don't Talk About Bruno"?|Encanto
+E|What E is the first name of "Rocket Man" singer John?|Elton
+E|What E is the girl with powers in "Stranger Things", named after a number?|Eleven
+E|What E is a small furry forest creature from "Return of the Jedi"?|Ewok
+F|What F is the first name of the teen who takes a famous day off in a 1986 film?|Ferris
+F|What F is the DC hero known as the fastest man alive?|Flash
+F|What F is the social network founded by Mark Zuckerberg?|Facebook
+F|What F is the princess who marries Shrek?|Fiona
+F|What F is the 1984 film where Kevin Bacon fights a town's ban on dancing?|Footloose
+G|What G is the tree-like Guardian of the Galaxy who only says his own name?|Groot
+G|What G is the 1978 musical film about Danny and Sandy?|Grease
+G|What G is the lasagne-loving orange cartoon cat?|Garfield
+G|What G is the film team you call when there's something strange in your neighbourhood?|Ghostbusters
+G|What G is the search engine whose name became a verb?|Google
+H|What H is the first name of Harry Potter's clever friend Granger?|Hermione
+H|What H is the first name of the Joker's partner in crime, Quinn?|Harley
+H|What H is the first name of Miley Cyrus's Disney pop star character, Montana?|Hannah
+H|What H is the Xbox shooter series starring Master Chief?|Halo
+H|What H is the first name of former One Direction singer Styles?|Harry
+I|What I is the armoured alter ego of Tony Stark?|Iron Man
+I|What I is the first name of whip-cracking archaeologist Jones?|Indiana
+I|What I is the band behind "Believer" and "Radioactive"?|Imagine Dragons
+I|What I completes the title of the TV singing contest "American ..."?|Idol
+I|What I is the Pixar film set in a girl's mind, with Joy and Sadness?|Inside Out
+J|What J is the rapper and mogul married to Beyoncé?|Jay-Z
+J|What J is the 1993 film about a dinosaur theme park?|Jurassic Park
+J|What J is the "Friends" character who says "How you doin'?"|Joey
+J|What J is the princess who falls for Aladdin?|Jasmine
+J|What J is the quiz show where answers must be given as questions?|Jeopardy
+K|What K is the first name of rapper West?|Kanye
+K|What K is the first name of "Humble" rapper Lamar?|Kendrick
+K|What K is the giant ape who climbs the Empire State Building?|King Kong
+K|What K is the surname of Jedi master Obi-Wan?|Kenobi
+K|What K is Nintendo's round pink hero who inhales his enemies?|Kirby
+L|What L is Thor's trickster brother?|Loki
+L|What L is the flute-playing singer of "Truth Hurts"?|Lizzo
+L|What L is the first name of race car McQueen in "Cars"?|Lightning
+L|What L is the princess who is Luke Skywalker's twin sister?|Leia
+L|What L is the New Zealand singer of "Royals"?|Lorde
+M|What M is the Disney heroine who sails the Pacific with the demigod Maui?|Moana
+M|What M is the first name of Disney's most famous mouse?|Mickey
+M|What M is the Star Wars series about a bounty hunter and little Grogu?|Mandalorian
+M|What M is the heavy metal band behind "Enter Sandman"?|Metallica
+M|What M is the first name of "Wrecking Ball" singer Cyrus?|Miley
+N|What N is the lioness who is Simba's best friend?|Nala
+N|What N is the first name of rapper Minaj?|Nicki
+N|What N is the magical land reached through a wardrobe?|Narnia
+N|What N is the anime ninja who wears orange?|Naruto
+N|What N is the kids' TV channel that is home to SpongeBob?|Nickelodeon
+O|What O is the first name of "Drivers License" singer Rodrigo?|Olivia
+O|What O is the first name of Transformers leader Prime?|Optimus
+O|What O is the band of the Gallagher brothers?|Oasis
+O|What O completes the name of the sitcom set at Dunder Mifflin, "The ..."?|Office
+O|What O is the magical land Dorothy visits after a tornado?|Oz
+P|What P is the surname of boy wizard Harry?|Potter
+P|What P is Sony's video game console?|PlayStation
+P|What P is the Disney heroine who sings "Colors of the Wind"?|Pocahontas
+P|What P is the cartoon pig who loves muddy puddles?|Peppa
+P|What P is the "Friends" character who sings "Smelly Cat"?|Phoebe
+Q|What Q is the bell-ringer in Disney's "The Hunchback of Notre Dame"?|Quasimodo
+Q|What Q is the surname of Star-Lord Peter in "Guardians of the Galaxy"?|Quill
+Q|What Q is the "Family Guy" neighbour who says "Giggity"?|Quagmire
+Q|What Q is the Jedi master played by Liam Neeson in "The Phantom Menace"?|Qui-Gon
+R|What R is the long-haired princess in "Tangled"?|Rapunzel
+R|What R is the "Friends" character who is a palaeontologist?|Ross
+R|What R is the first name of the raccoon in "Guardians of the Galaxy"?|Rocket
+R|What R is the mad scientist grandfather of Morty?|Rick
+R|What R is Mick Jagger's band?|Rolling Stones
+S|What S is the yellow sea sponge who lives in a pineapple?|SpongeBob
+S|What S is the surname of "Shake It Off" singer Taylor?|Swift
+S|What S is Sega's speedy blue hedgehog?|Sonic
+S|What S is the web-slinging hero who is really Peter Parker?|Spider-Man
+S|What S is the Korean Netflix hit about deadly children's games?|Squid Game
+T|What T is the Pixar film starring Woody and his fellow toys?|Toy Story
+T|What T is the vampire romance saga about Bella and Edward?|Twilight
+T|What T is the jungle hero raised by apes?|Tarzan
+T|What T is the surname of "SexyBack" singer Justin?|Timberlake
+T|What T is the film series about robots in disguise?|Transformers
+U|What U is the Irish band fronted by Bono?|U2
+U|What U is the pink-wearing Hogwarts professor Dolores?|Umbridge
+U|What U is the robot villain in the second Avengers film?|Ultron
+U|What U is the PlayStation series starring treasure hunter Nathan Drake?|Uncharted
+U|What U is the dark mirror dimension in "Stranger Things"?|Upside Down
+V|What V is the villain of season four of "Stranger Things"?|Vecna
+V|What V is the first name of "Fast & Furious" star Diesel?|Vin
+V|What V is the brainy member of the Scooby-Doo gang who keeps losing her glasses?|Velma
+V|What V is the Marvel android who falls in love with Wanda?|Vision
+V|What V completes the name of the singing show with spinning red chairs, "The ..."?|Voice
+W|What W is the cowboy doll in "Toy Story"?|Woody
+W|What W is the Amazon hero Diana, who carries a lasso of truth?|Wonder Woman
+W|What W completes the stage name of the "Blinding Lights" singer, "The ..."?|Weeknd
+W|What W is the Pixar robot left to clean up Earth?|Wall-E
+W|What W is the surname of chocolate factory owner Willy?|Wonka
+Y|What Y is the cartoon bear who steals picnic baskets?|Yogi
+Y|What Y is the Beatles song that begins "all my troubles seemed so far away"?|Yesterday
+Y|What Y is the Village People song you spell out with your arms?|YMCA
+Y|What Y is the Japanese trading card game and anime about duelling monsters?|Yu-Gi-Oh
+Y|What Y is the villain in "The Emperor's New Groove"?|Yzma
+Z|What Z is the surname of Facebook founder Mark?|Zuckerberg
+Z|What Z is the first name of "High School Musical" star Efron?|Zac
+Z|What Z is the masked swordsman who leaves his initial as his mark?|Zorro
+Z|What Z is the hornbill adviser in "The Lion King"?|Zazu
+Z|What Z is the Ben Stiller comedy about a male model with a look called Blue Steel?|Zoolander

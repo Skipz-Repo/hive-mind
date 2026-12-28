@@ -1,0 +1,114 @@
+A|What A is the kind of calendar that counts down to Christmas?|Advent
+A|What A is the month that begins with Fools' Day?|April
+A|What A is the winged figure placed on top of a Christmas tree?|Angel
+A|What A is the first word of the song sung at midnight on New Year's Eve?|Auld
+A|What A is the day set aside for planting trees?|Arbor Day
+B|What B is the animal that delivers Easter eggs?|Bunny
+B|What B is the reindeer usually named alongside Donner?|Blitzen
+B|What B is the name for December 26th in Britain and Canada?|Boxing Day
+B|What B is the town where the Christmas story is set?|Bethlehem
+B|What B is the shopping day that follows Thanksgiving?|Black Friday
+C|What C is the red-and-white striped Christmas sweet?|Candy cane
+C|What C is the winged archer of Valentine's Day?|Cupid
+C|What C is the outfit you wear to go trick-or-treating?|Costume
+C|What C is a song sung door to door at Christmas?|Carol
+C|What C is the tart red berry made into sauce for Thanksgiving turkey?|Cranberry
+D|What D is the month of Christmas and New Year's Eve?|December
+D|What D is the spinning top played with at Hanukkah?|Dreidel
+D|What D is the Hindu festival of lights?|Diwali
+D|What D is the vampire count who is a classic Halloween costume?|Dracula
+D|What D is the first reindeer named in "A Visit from St. Nicholas"?|Dasher
+E|What E is the spring holiday of eggs and chocolate?|Easter
+E|What E is one of Santa's little helpers?|Elf
+E|What E is the creamy Christmas drink dusted with nutmeg?|Eggnog
+E|What E is the name for the night before Christmas or New Year?|Eve
+E|What E is the first name of the miser Scrooge?|Ebenezer
+F|What F is the display that lights up the sky on the Fourth of July?|Fireworks
+F|What F is the snowman with a corncob pipe and a button nose?|Frosty
+F|What F is the doctor whose monster is a Halloween favourite?|Frankenstein
+F|What F is the month of Valentine's Day?|February
+F|What F is the dense Christmas cake nobody admits to liking?|Fruitcake
+G|What G is the green grump who stole Christmas?|Grinch
+G|What G is the spiced cookie dough used to build little houses?|Gingerbread
+G|What G is the spirit under a white sheet at Halloween?|Ghost
+G|What G is the animal that predicts the weather on February 2nd?|Groundhog
+G|What G is the sauce poured over turkey and mashed potatoes?|Gravy
+H|What H is the holiday on October 31st?|Halloween
+H|What H is the Jewish festival that lasts eight nights?|Hanukkah
+H|What H is the prickly plant with red berries used in Christmas decorations?|Holly
+H|What H is the shape of a Valentine's Day chocolate box?|Heart
+H|What H is the spooky attraction you walk through in October, a "... house"?|Haunted
+I|What I is the American holiday on July 4th?|Independence Day
+I|What I is the climbing plant paired with holly in a Christmas carol?|Ivy
+I|What I is a hanging spike of frozen water?|Icicle
+I|What I is the country whose patron saint is celebrated on March 17th?|Ireland
+I|What I is the 1946 James Stewart Christmas film?|It's a Wonderful Life
+J|What J is a carved pumpkin with a candle inside?|Jack-o'-lantern
+J|What J is the song about dashing through the snow?|Jingle Bells
+J|What J is the June 19th holiday marking the end of slavery in the USA?|Juneteenth
+J|What J is the month that begins with New Year's Day?|January
+J|What J is the word for cheerful often used to describe Santa?|Jolly
+K|What K is the celebration held from December 26th to January 1st?|Kwanzaa
+K|What K is what couples do under the mistletoe?|Kiss
+K|What K is another name for Santa Claus?|Kris Kringle
+K|What K is the first name of the boy left "Home Alone"?|Kevin
+K|What K is the surname of the civil rights leader honoured with a holiday each January?|King
+L|What L is the holiday on the first Monday of September?|Labor Day
+L|What L is the little Irish fairy with a pot of gold?|Leprechaun
+L|What L is the forty-day period before Easter?|Lent
+L|What L is the potato pancake eaten at Hanukkah?|Latke
+L|What L are the strings of bulbs wrapped around a Christmas tree?|Lights
+M|What M is the plant people kiss beneath at Christmas?|Mistletoe
+M|What M is the nine-branched Hanukkah candle holder?|Menorah
+M|What M is the New Orleans carnival whose name means "Fat Tuesday"?|Mardi Gras
+M|What M is the holiday on the last Monday of May?|Memorial Day
+M|What M is the bandage-wrapped Halloween monster from Egypt?|Mummy
+N|What N is the place where Santa lives?|North Pole
+N|What N is the Christmas ballet with music by Tchaikovsky?|Nutcracker
+N|What N is the month of Thanksgiving in the USA?|November
+N|What N is the list you do not want to be on at Christmas?|Naughty
+N|What N is the French word for Christmas, sung in "The First ..."?|Noel
+O|What O is the month of Halloween?|October
+O|What O is a decoration hung on a Christmas tree?|Ornament
+O|What O is the Munich beer festival?|Oktoberfest
+O|What O is the colour paired with black at Halloween?|Orange
+P|What P is the vegetable carved at Halloween?|Pumpkin
+P|What P is the name for the Plymouth settlers of the first Thanksgiving?|Pilgrims
+P|What P is the Jewish holiday marked with a Seder meal?|Passover
+P|What P is the Thanksgiving Day event with giant balloons in New York?|Parade
+P|What P is the red-leafed plant sold at Christmas?|Poinsettia
+Q|What Q is the Latin American celebration of a girl's fifteenth birthday?|Quinceañera
+Q|What Q is the British monarch who gave a Christmas Day broadcast for decades until 2021?|Queen
+R|What R is the reindeer with the red nose?|Rudolph
+R|What R is a promise you make on New Year's Day?|Resolution
+R|What R is the Islamic holy month of fasting?|Ramadan
+R|What R are the first two words of the name of the Jewish New Year?|Rosh Hashanah
+R|What R are the flowers most often given on Valentine's Day?|Roses
+S|What S is the sock hung by the fireplace at Christmas?|Stocking
+S|What S is the three-leafed symbol of St. Patrick's Day?|Shamrock
+S|What S is Santa's flying vehicle?|Sleigh
+S|What S is the bread mixture cooked inside a turkey?|Stuffing
+S|What S is the set of bones that is a Halloween decoration?|Skeleton
+T|What T is the bird at the centre of Thanksgiving dinner?|Turkey
+T|What T is the American holiday on the fourth Thursday of November?|Thanksgiving
+T|What T is the shiny strand decoration draped on a Christmas tree?|Tinsel
+T|What T is what children say at the door on Halloween?|Trick or treat
+T|What T is the New York square where the ball drops on New Year's Eve?|Times Square
+U|What U is the star-spangled figure in a top hat who stands for the USA?|Uncle Sam
+U|What U is the kind of Christmas sweater worn to parties as a joke?|Ugly
+U|What U is what you do to a present?|Unwrap
+V|What V is the saint of the holiday on February 14th?|Valentine
+V|What V is the blood-drinking Halloween monster?|Vampire
+V|What V is the American holiday on November 11th?|Veterans Day
+V|What V is the reindeer whose name also means a female fox?|Vixen
+W|What W is the Halloween figure with a broomstick and pointed hat?|Witch
+W|What W is the ring of greenery hung on a door at Christmas?|Wreath
+W|What W is the monster that transforms at the full moon?|Werewolf
+W|What W are the three visitors who brought gold, frankincense and myrrh?|Wise Men
+W|What W is the Christmas song Bing Crosby is dreaming of?|White Christmas
+Y|What Y is the log, or chocolate log cake, of Christmas?|Yule
+Y|What Y are the two words for the Jewish Day of Atonement?|Yom Kippur
+Y|What Y are the orange tubers served candied at Thanksgiving?|Yams
+Z|What Z is the set of twelve animals that names each Chinese New Year?|Zodiac
+Z|What Z is Jack Skellington's ghost dog in "The Nightmare Before Christmas"?|Zero
+Z|What Z is the undead Halloween monster that shuffles and groans?|Zombie

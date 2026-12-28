@@ -1,0 +1,123 @@
+A|What A is the vegetable of green spears?|Asparagus
+A|What A is the nut used to make marzipan?|Almond
+A|What A is the small salty fish found on pizzas?|Anchovy
+A|What A is the thistle-like vegetable with a prized heart?|Artichoke
+A|What A is garlic mayonnaise?|Aioli
+B|What B is the ring-shaped bread that is boiled before baking?|Bagel
+B|What B is a tortilla wrapped around rice, beans and meat?|Burrito
+B|What B is the herb that is the main ingredient of pesto?|Basil
+B|What B is the soft French cheese with a white rind?|Brie
+B|What B is the fudgy chocolate square?|Brownie
+C|What C is the crescent-shaped French pastry?|Croissant
+C|What C is the cheese named after a village in Somerset, England?|Cheddar
+C|What C is the spice that comes from tree bark?|Cinnamon
+C|What C is the fried dough stick rolled in sugar?|Churro
+C|What C is the coffee topped with steamed milk foam?|Cappuccino
+D|What D is the fried ring of dough, often glazed?|Doughnut
+D|What D is a small parcel of dough with a filling, steamed or boiled?|Dumpling
+D|What D is the French city famous for mustard?|Dijon
+D|What D is the sweet fruit of a palm tree?|Date
+D|What D is the Cantonese meal of small plates served with tea?|Dim sum
+E|What E is the strong Italian coffee served in a tiny cup?|Espresso
+E|What E is the purple vegetable also called aubergine?|Eggplant
+E|What E is a rolled tortilla baked in chilli sauce?|Enchilada
+E|What E is the Japanese snack of young soybeans in the pod?|Edamame
+E|What E is the long choux pastry filled with cream and topped with chocolate?|Éclair
+F|What F is the Tex-Mex dish of sizzling strips served with tortillas?|Fajita
+F|What F is the crumbly Greek cheese kept in brine?|Feta
+F|What F is the fried ball of ground chickpeas?|Falafel
+F|What F is the Swiss pot of melted cheese for dipping?|Fondue
+F|What F is the Italian flatbread baked with olive oil?|Focaccia
+G|What G is the dip made from mashed avocado?|Guacamole
+G|What G is the bulb of cloves said to repel vampires?|Garlic
+G|What G is the Italian potato dumpling?|Gnocchi
+G|What G is the root served pickled with sushi?|Ginger
+G|What G is the Dutch cheese with a wax coating?|Gouda
+H|What H is the dip made from chickpeas and tahini?|Hummus
+H|What H is the sweet food made by bees?|Honey
+H|What H is the nut in Nutella?|Hazelnut
+H|What H is the squeaky grilling cheese from Cyprus?|Halloumi
+H|What H is the sausage in a bun sold at ballparks?|Hot dog
+I|What I is the frozen dessert sold in scoops and cones?|Ice cream
+I|What I is the sweet coating on a cake?|Icing
+I|What I is the crisp, pale variety of lettuce?|Iceberg
+I|What I is the country that gave us pizza and pasta?|Italy
+I|What I is the US state famous for potatoes?|Idaho
+J|What J is the green chilli pepper named after a Mexican city?|Jalapeño
+J|What J is the fruit spread Americans pair with peanut butter?|Jelly
+J|What J is the snack of dried strips of meat?|Jerky
+J|What J is the Louisiana rice dish with sausage and shrimp?|Jambalaya
+J|What J is the giant tropical fruit used as a vegan pulled pork?|Jackfruit
+K|What K is the tomato sauce squeezed onto fries?|Ketchup
+K|What K is the fuzzy brown fruit that is green inside?|Kiwi
+K|What K is the curly dark green leaf baked into chips?|Kale
+K|What K is meat grilled on a skewer?|Kebab
+K|What K is Korea's spicy fermented cabbage?|Kimchi
+L|What L is the baked dish of layered pasta sheets?|Lasagne
+L|What L is the shellfish with large claws, served with butter?|Lobster
+L|What L is the small pulse used to make dal?|Lentil
+L|What L is the green citrus fruit in a margarita?|Lime
+L|What L is the coffee made with lots of steamed milk?|Latte
+M|What M is the stretchy cheese on a pizza?|Mozzarella
+M|What M is the tropical stone fruit with orange flesh?|Mango
+M|What M is the tree whose syrup is poured on pancakes?|Maple
+M|What M is the Japanese soybean paste used in soup?|Miso
+M|What M is the baked mix of whipped egg whites and sugar?|Meringue
+N|What N is the Tex-Mex snack of tortilla chips and melted cheese?|Nachos
+N|What N is the long thin food found in ramen and pad thai?|Noodles
+N|What N is the spice grated over eggnog?|Nutmeg
+N|What N is the Indian flatbread baked in a tandoor?|Naan
+N|What N is the smooth-skinned cousin of the peach?|Nectarine
+O|What O is the dish of beaten eggs folded in a pan?|Omelette
+O|What O is the small fruit pressed for oil and dropped in a martini?|Olive
+O|What O is the herb sprinkled on pizza?|Oregano
+O|What O is the shellfish that can make a pearl?|Oyster
+O|What O is the black-and-white sandwich cookie?|Oreo
+P|What P is the Spanish rice dish coloured with saffron?|Paella
+P|What P is the knot-shaped salted snack?|Pretzel
+P|What P is the green sauce of basil, pine nuts and cheese?|Pesto
+P|What P is the hard Italian cheese grated over pasta?|Parmesan
+P|What P is the spiky tropical fruit some people put on pizza?|Pineapple
+Q|What Q is the savoury egg tart, as in Lorraine?|Quiche
+Q|What Q is the protein-rich seed from the Andes cooked like a grain?|Quinoa
+Q|What Q is a tortilla folded around melted cheese?|Quesadilla
+Q|What Q is the hard yellow fruit cooked into a paste to eat with cheese?|Quince
+Q|What Q is the Spanish word for cheese, also a Tex-Mex dip?|Queso
+R|What R is the Japanese noodle soup?|Ramen
+R|What R is the creamy Italian rice dish?|Risotto
+R|What R is a dried grape?|Raisin
+R|What R is the sour pink stalk baked into pies and crumbles?|Rhubarb
+R|What R is the pasta of little stuffed pillows?|Ravioli
+S|What S is the Japanese dish of vinegared rice and raw fish?|Sushi
+S|What S is the long thin pasta served with meatballs?|Spaghetti
+S|What S is the tomato and chilli dip for tortilla chips?|Salsa
+S|What S is the bread made with a fermented starter?|Sourdough
+S|What S is the world's most expensive spice, taken from a crocus?|Saffron
+T|What T is the folded Mexican tortilla with a filling?|Taco
+T|What T is the block of soybean curd?|Tofu
+T|What T is the Italian dessert of coffee-soaked sponge and mascarpone?|Tiramisu
+T|What T is the prized fungus sniffed out by dogs and pigs?|Truffle
+T|What T is the Spanish style of eating small shared plates?|Tapas
+U|What U is the thick Japanese wheat noodle?|Udon
+U|What U is the savoury "fifth taste"?|Umami
+U|What U is the kind of cake baked with pineapple rings at the bottom?|Upside-down
+U|What U is the general word for a fork, knife or spoon?|Utensil
+V|What V is the flavour that comes from an orchid pod?|Vanilla
+V|What V is the sour liquid shaken onto chips and into salad dressing?|Vinegar
+V|What V is a diet with no animal products at all?|Vegan
+V|What V is the fiery curry from Goa?|Vindaloo
+V|What V is the very thin pasta whose name means "little worms"?|Vermicelli
+W|What W is the grid-patterned breakfast cake made in an iron?|Waffle
+W|What W is the hot green paste served with sushi?|Wasabi
+W|What W is the big green fruit with red flesh and black seeds?|Watermelon
+W|What W is the nut that looks like a little brain?|Walnut
+W|What W is the Chinese dumpling often served in soup?|Wonton
+Y|What Y is the creamy food made from fermented milk?|Yogurt
+Y|What Y is the yellow part of an egg?|Yolk
+Y|What Y is the starchy tuber often confused with a sweet potato?|Yam
+Y|What Y is the ingredient that makes bread rise?|Yeast
+Y|What Y is the English county that names a pudding served with roast beef?|Yorkshire
+Z|What Z is the green summer squash also called courgette?|Zucchini
+Z|What Z is the tube-shaped pasta often baked with cheese?|Ziti
+Z|What Z is the grated outer peel of a lemon or orange?|Zest
+Z|What Z is the California wine grape that makes a famous "white" rosé?|Zinfandel
