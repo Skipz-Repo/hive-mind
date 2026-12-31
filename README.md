@@ -20,3 +20,11 @@ Extras: **Undo**, **New question** (swap the clue), **Your own clues** (paste `l
 One static page (`docs/index.html`). Phones talk to the host through a free public MQTT broker over secure websockets (HiveMQ, with EMQX and Mosquitto as fallbacks). Answers never leave the host device. The host decides who was first by the order buzzes arrive.
 
 Edit `src/index.src.html`, then run `node build.js` to rebuild `docs/index.html`.
+
+## Talk Fast (Gilmore Girls trivia)
+
+**Play:** https://skipz-repo.github.io/hive-mind/gilmore/
+
+A category-and-points quiz for one host and up to six players on phones, with the same buzzer system. Round one is worth 100 to 500, round two 200 to 1000, then everyone bets on one final question. "Double Shot" clues (one in round one, two in round two) let the player who picked them bet and answer alone.
+
+Source is `src/gilmore/index.src.html`; clues are in `src/gilmore/clues.txt` (`# round | Category`, then five `question | answer` lines from easiest to hardest; round `F` holds final questions with one line each). `node build.js` builds both games.
