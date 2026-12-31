@@ -293,7 +293,7 @@ addEventListener('online',()=>{if(role)revive(true)});
 function show(v){for(const s of['home','join','host','tv','play'])$(s).classList.toggle('hidden',s!==v);document.body.classList.toggle('tvm',v==='tv');$('net').classList.toggle('hidden',!role);$('leave').classList.toggle('hidden',v==='home');$('logo').classList.toggle('hidden',v==='home');ground(null);scrollTo(0,0)}
 $('leave').onclick=()=>{
   if(role==='host'&&!confirm('Leave and end this game for everyone?'))return;
-  if(role==='host')store.set('host',null);
+  if(role==='host'){putBack()();store.set('host',null)}
   clearInterval(hb);disconnect();role=null;store.set('role',null);history.replaceState(null,'',location.pathname+(TEST?'?broker='+TEST:''));show('home')};
 const inviteURL=c=>location.origin+location.pathname+'?join='+c+(TEST?'&broker='+TEST:'');
 function qrInto(img,c){try{const q=qrcode(0,'M');q.addData(inviteURL(c));q.make();img.src=q.createDataURL(8,2)}catch{img.remove()}}
@@ -339,6 +339,8 @@ let S=null,undo=[],seen=new Map(),pend=null,showQ=store.get('showQ',false),hideA
 const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
 function roundOf(r){const n=r===1?1:2,w=[];while(w.length<n){const i=Math.floor(Math.random()*6)*5+1+Math.floor(Math.random()*4);if(!w.some(x=>Math.floor(x/5)===Math.floor(i/5)))w.push(i)}return{r,board:deal(r,6),done:'.'.repeat(30),ds:w,cur:-1}}
 function fresh(prev){const pl={};for(const k in prev?.pl||{})pl[k]={...prev.pl[k],s:0};return{code:prev?.code||newCode(),gid:Date.now(),...roundOf(1),phase:'lobby',arm:prev?.arm||0,buzz:null,locked:[],turn:null,bet:0,pl,last:null,fin:null,fa:{},order:[],ri:0,rs:0,ok:null,v:0}}
+/* A board nobody played goes back in the pile, so dealing again doesn't use up clues. */
+function putBack(){if(S&&S.r<3&&!S.done.includes('x')){const n=S.board.map(b=>S.r+b.n);return()=>store.set('used',store.get('used',[]).filter(u=>!n.includes(u)))}return()=>{}}
 const ids=()=>Object.keys(S.pl),clue=()=>S.cur<0?null:S.board[Math.floor(S.cur/5)].q[S.cur%5];
 const worth=()=>S.phase==='solo'||S.solo?S.bet:val(S.r,S.cur);
 const isFin=()=>/^f/.test(S.phase);
@@ -425,7 +427,7 @@ function round2(){snap();const low=[...ids()].sort((a,b)=>S.pl[a].s-S.pl[b].s)[0
 function goFinal(){snap();Object.assign(S,{r:3,fin:deal('F',1)[0],fa:{},phase:'fcat',cur:-1,last:null,turn:null});play('ds');save()}
 function toReveal(){snap();S.order=ids().sort((a,b)=>S.pl[a].s-S.pl[b].s);S.ri=0;S.rs=0;S.phase='freveal';save()}
 function nextRev(){snap();S.ri++;S.rs=0;while(S.ri<S.order.length&&!S.pl[S.order[S.ri]])S.ri++;if(S.ri>=S.order.length){S.phase='over';play('win');beans()}save()}
-function redeal(){snap();const r=roundOf(S.r);S.board=r.board;S.ds=r.ds;save();toast('New categories')}
+function redeal(){snap();const back=putBack(),r=roundOf(S.r);back();S.board=r.board;S.ds=r.ds;save();toast('New categories')}
 
 function renderPlayers(){
   const b=$('hpl');b.textContent='';if(!ids().length)b.append(el('p','','Nobody has joined yet.'));
@@ -481,7 +483,7 @@ function renderHost(){
   $('host').classList.toggle('asking',!/^(pick|lobby|end)$/.test(P));$('host').classList.toggle('lobby',P==='lobby');
   ground(P==='buzzed'?S.buzz.c:null);renderPlayers();
 }
-function newGame(){undo=[];S=Object.assign(fresh(S),{v:S.v,gone:S.gone});for(const k in vals)delete vals[k];save()}
+function newGame(){undo=[];putBack()();S=Object.assign(fresh(S),{v:S.v,gone:S.gone});for(const k in vals)delete vals[k];save()}
 $('jr').onclick=()=>judge(true);$('jw').onclick=()=>judge(false);
 $('newG').onclick=()=>{if(confirm('Start over with new clues and all scores at 0?'))newGame()};
 $('showQ').onchange=()=>{showQ=$('showQ').checked;store.set('showQ',showQ);save()};
